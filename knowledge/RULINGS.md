@@ -104,6 +104,7 @@ stayed when cells changed**, so match an old printout by its fingerprint.
 | 8 Dec | **Balanced V6 won the vote and is the new CEA link.** The record does not say why people chose it. Do not supply a reason | decisions.md |
 | 22 Dec | Link design moves to this repository. The app's paused page stays until February 2027 at the earliest | move-plan.md |
 | 22 Dec | This repository is public, by choice, though the move plan had recommended a private one: "I chose that." | session |
+| 22 Dec | The app keeps its copy of these files (`docs/links-26`) until Balanced V6 is live in the roster; remove it after that: "Wait until Balanced V6 is live" | session |
 
 ## 6. The bilingual link (27 Nov, a discussion draft; nothing decided)
 
