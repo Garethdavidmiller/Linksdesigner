@@ -15,8 +15,6 @@
 //      the one-page summary (summary-sheet.mjs) is where the drafts are set side by side, for the owner.
 //   3. ANSWER, THEN PROOF. Each question is answered in a word or two, with one line of evidence beside it. The
 //      codes, the fit arithmetic and the ORR wording stay in the appendix for whoever asks to see the workings.
-//
-// `TECH=1` renders the ten-page technical sheet instead (render.mjs), unchanged.
 import { LINES, COVER_WEEKS, WORKING_LINES, CONTRACT_MINUTES, DAYS_CEILING, daysAYear } from '../../../tools/link.mjs';
 import { dutyMinutes, startMinutes, endMinutes, fitCmp } from '../../../tools/report-data.mjs';
 import { WAIVERS } from './fresh.mjs';
@@ -555,427 +553,6 @@ function methodPage({ meta, pages }) {
 </section>`;
 }
 
-const CSS = `
-.plain .plead { font-size: 11.5px; margin: 10px 0 8px; }
-.pq { display: grid; grid-template-columns: 31% 30% 1fr; gap: 10px; align-items: center; border-bottom: 1px solid var(--border-light); padding: 7px 2px; }
-.pq-q { font-weight: 700; font-size: 12px; color: var(--primary-blue); }
-.pq-p { font-size: 10.5px; color: var(--text-mid); }
-.pv { display: inline-block; font-weight: 800; font-size: 12px; padding: 3px 10px; border-radius: 12px; }
-.pv-good { background: color-mix(in srgb, var(--success-green) 14%, white); color: var(--success-green); }
-.pv-warn, .pv-mid { background: color-mix(in srgb, var(--warning-amber) 16%, white); color: var(--warning-amber); }
-.pv-bad { background: color-mix(in srgb, var(--danger-red, #b3261e) 14%, white); color: var(--danger-red, #b3261e); }
-.pv-info { background: var(--surface-sunken); color: var(--primary-blue); }
-.cover.plain .plead { font-size: 10.5px; margin: 10px 0 4px; line-height: 1.45; }
-.ptile { border-top: 4px solid var(--border-mid); } .ptile-good { border-top-color: var(--success-green); } .ptile-warn { border-top-color: var(--warning-amber); } .ptile-bad { border-top-color: var(--danger-red, #b3261e); } .ptile-info { border-top-color: var(--primary-blue); }
-.ptile-good b { color: var(--success-green); } .ptile-warn b { color: color-mix(in srgb, var(--warning-amber) 70%, black); } .ptile-bad b { color: var(--danger-red, #b3261e); }
-.cover.plain .head5 .tile .q { min-height: 30px; } .cover.plain .head5 .tile b { font-size: 21px; }
-.tiles.pfeel { margin: 0 0 4px; } .pfeel .tile b { font-size: 18px; } .pfeel .tile .l { font-size: 9.5px; } .pfeel .tile .s { font-size: 8.8px; }
-.cover.plain .pbox ul { font-size: 10.2px; line-height: 1.45; } .cover.plain .pbox h3 { font-size: 11.5px; }
-.pcols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
-.pbox { border-radius: var(--radius); padding: 9px 14px; background: var(--surface-sunken); border-left: 4px solid var(--primary-blue); }
-.pbox h3 { margin: 0 0 4px; font-size: 12.5px; }
-.pbox ul { margin: 0 0 0 16px; padding: 0; font-size: 11px; line-height: 1.5; }
-.pbox-good { border-left-color: var(--success-green); } .pbox-good h3 { color: var(--success-green); }
-.pbox-warn { border-left-color: var(--warning-amber); } .pbox-warn h3 { color: var(--warning-amber); }
-.pbox-decide { margin-top: 12px; border-left-color: var(--accent-gold); } .pdecide1 { font-size: 10px; padding: 7px 14px; } .pdecide1 b { color: var(--primary-blue); } .pbox-decide h3 { color: var(--primary-blue); }
-/* polish (owner, 29 Sep 2026: "aesthetic polish with screenshots throughout") */
-table.pcmp tbody tr:nth-child(even) td { background-color: color-mix(in srgb, var(--surface-sunken) 60%, white); }
-table.pcmp tbody tr:nth-child(even) td.up { background-color: color-mix(in srgb, var(--success-green) 14%, white); }
-table.pcmp tbody tr:nth-child(even) td.down { background-color: color-mix(in srgb, var(--warning-amber) 18%, white); }
-.gloss { display: block; column-count: 2; column-gap: 20px; } .gloss > div { break-inside: avoid; margin: 0 0 5px; }
-tr.gone td { text-decoration: none; color: var(--text-light); font-style: italic; }
-dl.pmethod { column-count: 2; column-gap: 22px; } dl.pmethod .pmi { break-inside: avoid; margin-bottom: 6px; } dl.pmethod dt { margin-top: 0; }
-ul.p5key { margin: 6px 0 4px 16px; padding: 0; font-size: 9.6px; line-height: 1.4; } ul.p5key li { margin: 1px 0; } h2.p5gtk { font-size: 12px; margin: 10px 0 2px; } ul.p5notes { margin: 2px 0 6px 16px; padding: 0; font-size: 9.2px; line-height: 1.4; color: var(--text-mid); } ul.p5notes li { margin: 2px 0; } ul.p5notes b { color: var(--text-dark, #1a1a2e); }
-/* PAGE 5, THE HOUR-BY-HOUR TABLES (owner, 29 Sep 2026: "needs a lot of aesthetic polish"). One grid for all three
-   tables — a fixed label column and equal hour columns, so an hour sits in the same place down the whole page — with
-   heatmap cells rather than ruled boxes, labels in sentence case, today's block on a grey bar and the proposal's on
-   gold, and a gap before the trains. Every number is unchanged; only the drawing is. */
-.p5 h2 { margin: 11px 0 3px; }
-.p5legend { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 18px; margin: 8px 0 4px; font-size: 9px; line-height: 1.35; color: var(--text-mid); }
-.p5legend b { color: var(--text-dark, #1a1a2e); }
-.p5legend .sw { display: inline-block; width: 34px; height: 9px; border-radius: 2px; vertical-align: -1px; margin-right: 5px; }
-.p5legend .sw-blue { background: linear-gradient(90deg, color-mix(in srgb, var(--cov-early) 14%, white), color-mix(in srgb, var(--cov-early) 92%, black)); }
-.p5legend .sw-orange { background: linear-gradient(90deg, color-mix(in srgb, var(--cov-late) 12%, white), color-mix(in srgb, var(--cov-late) 78%, black)); }
-table.p5t { table-layout: fixed; width: calc(100% + 4px); border-collapse: separate; border-spacing: 2px; margin: 0 -2px; }
-table.p5t th, table.p5t td { border: 0 !important; }
-table.p5t th.cov-heat-hour { background: none; font-size: 8px; font-weight: 700; color: var(--text-mid); padding: 0 0 1px; }
-table.p5t th.cov-heat-hour:first-child { width: 28%; }
-table.p5t th.cov-fit-h { width: 40px; text-transform: none; letter-spacing: 0; font-size: 8px; color: var(--primary-blue); }
-table.p5t .cov-heat-day { background: none; text-transform: none; letter-spacing: 0; font-size: 9px !important; font-weight: 700; color: var(--text-dark, #1a1a2e); padding: 0 6px 0 7px; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-left: 3px solid var(--border-mid) !important; }
-table.p5t .office-day, table.p5t .floor-day { font-weight: 500; color: var(--text-mid); padding-left: 15px; font-size: 8.4px !important; }
-table.p5t th.prop-row, table.p5t tr:has(> th.prop-row) ~ tr > th.cov-heat-day:not(.dem-day) { border-left-color: var(--accent-gold) !important; }
-table.p5t th.prop-row { color: var(--primary-blue); }
-table.p5t th.dem-day { border-left-color: var(--cov-late) !important; }
-table.p5t .cov-heat-cell { height: 15px !important; min-width: 0; font-size: 8.5px !important; border-radius: 2px; font-variant-numeric: tabular-nums; }
-table.p5t tr:has(> .office-day) .cov-heat-cell, table.p5t tr:has(> .floor-day) .cov-heat-cell { height: 12px !important; font-size: 7.8px !important; font-weight: 600; }
-table.p5t .cov-heat-cell.heat-b0 { background: color-mix(in srgb, var(--surface-sunken) 55%, white); }
-table.p5t tr.p5gap td { height: 3px; padding: 0; background: none; }
-table.p5t td.cov-fit { background: color-mix(in srgb, var(--primary-blue) 8%, white); border-radius: 2px; font-size: 9px; color: var(--primary-blue); }
-table.p5t td.cov-fit:empty { background: none; }
-/* a weekday table with a row per day (Cover at Seventeen has five) keeps the grid but tightens it to fit the page */
-table.p5t.cov-heat--dense { border-spacing: 2px 1.5px; }
-table.p5t.cov-heat--dense .cov-heat-cell { height: 13px !important; font-size: 8px !important; }
-table.p5t.cov-heat--dense tr:has(> .office-day) .cov-heat-cell, table.p5t.cov-heat--dense tr:has(> .floor-day) .cov-heat-cell { height: 10.5px !important; font-size: 7.4px !important; }
-table.p5t.cov-heat--dense .cov-heat-day { font-size: 8.4px !important; } table.p5t.cov-heat--dense .office-day, table.p5t.cov-heat--dense .floor-day { font-size: 7.8px !important; }
-.p5 ul.p5notes { column-count: 2; column-gap: 20px; margin-left: 14px; font-size: 8.7px; line-height: 1.34; } .p5 ul.p5notes li { break-inside: avoid; margin: 0 0 3px; } .p5 ul.p5notes.p5notes--dense { line-height: 1.24; } .p5 ul.p5notes.p5notes--dense li { margin: 0 0 2px; }
-.p5 h2.p5gtk { margin: 6px 0 2px; font-size: 11px; } .p5 .p5legend { font-size: 8.6px; margin: 5px 0 1px; gap: 2px 18px; } .p5 h2 { margin: 7px 0 2px; }
-.p5 .callout { margin-top: 6px; padding-top: 6px; padding-bottom: 6px; font-size: 9.2px; }
-/* THE WHOLE SHEET IN PAGE 5'S LANGUAGE (owner, 29 Sep 2026: "the other pages … still lots of rough edges"). One card:
-   a quiet sunken panel with ONE accent — a straight bar, square on its own side and rounded elsewhere, never the
-   curved bracket a radius puts on a side border — and the accent's colour always means the same thing: green good,
-   amber a concern, red a hard limit broken, navy plain information. Tables stripe like page 2's, ticks and crosses
-   carry their meaning in colour, and loose notes sit in a card of their own. No figure or word changes. */
-.cover.plain .head5 .tile, .cover.plain .pfeel .tile { border: 0 !important; border-radius: 8px; background: var(--surface-sunken); box-shadow: inset 0 3px 0 var(--bar, var(--border-mid)); padding: 8px 10px 6px; }
-.cover.plain .ptile-good { --bar: var(--success-green); } .cover.plain .ptile-warn { --bar: var(--warning-amber); }
-.cover.plain .ptile-bad { --bar: var(--danger-red, #b3261e); } .cover.plain .ptile-info { --bar: var(--primary-blue); }
-.cover.plain .pfeel .tile { --bar: color-mix(in srgb, var(--primary-blue) 35%, white); }
-.cover.plain .tiles.head5 { gap: 8px; } .cover.plain .tiles.pfeel { gap: 8px; margin-top: 6px; }
-.pbox, .check-row, .callout { border-radius: 0 8px 8px 0 !important; }
-.cover.plain .pcols { gap: 12px; align-items: stretch; }
-.cover.plain .pbox { padding: 8px 14px; }
-/* tables: page 2's stripe, one header style */
-table.t.kept tbody tr:nth-child(even) td, table.t.changed tbody tr:nth-child(even) td, table.t.dutyt tbody tr:nth-child(even) td:not(.up):not(.down), table.t.rules tbody tr:nth-child(even):not(.rule-miss) td, table.ff tbody tr:nth-child(even):not(.ff-na-note) td { background-color: color-mix(in srgb, var(--surface-sunken) 60%, white); }
-table.t th { border-bottom: 0 !important; } table.t thead tr:last-child th { box-shadow: inset 0 -1px 0 var(--border-mid); }
-.stack table.t td { padding: 2.5px 6px; }
-.stack table.t.kept { table-layout: fixed; } .stack table.t.kept th:nth-child(1) { width: 40%; } .stack table.t.kept th:nth-child(2) { width: 27%; } .stack table.t.kept th:nth-child(3) { width: 33%; }
-.stack table.t td { white-space: normal !important; overflow-wrap: anywhere; } .stack table.t td.num { white-space: nowrap !important; overflow-wrap: normal; }
-.stack table.t.changed { table-layout: fixed; } .stack table.t.changed th:nth-child(1) { width: 27%; } .stack table.t.changed th:nth-child(2) { width: 15%; } .stack table.t.changed th:nth-child(3) { width: 19%; } .stack table.t.changed th:nth-child(4) { width: 39%; }
-/* the duty table's notes: a card beside the table, not text floating in the margin */
-.cols.duty > div:last-child { background: var(--surface-sunken); border-radius: 8px; padding: 9px 11px; align-self: start; }
-.cols.duty > div:last-child p { margin: 0 0 6px; } .cols.duty > div:last-child p:last-child { margin: 0; }
-/* ticks and crosses */
-.mk { display: inline-block; width: 1.05em; font-weight: 800; } .mk-ok { color: var(--success-green); } .mk-no { color: var(--danger-red, #b3261e); } .mk-wv { color: var(--text-mid); }
-.check-row .check-icon { align-self: flex-start; margin-top: 1px; }
-/* the fatigue table: a factor's name is read in one colour; the verdict columns carry the colour */
-td.ff-title { color: var(--text-dark, #1a1a2e) !important; }
-ul.p8list { margin: 8px 0 0 16px; padding: 0; font-size: 9.2px; line-height: 1.45; color: var(--text-dark, #1a1a2e); } ul.p8list li { margin: 3px 0; }
-/* PAGE 7'S NOTES IN TWO COLUMNS, as page 5's Good to know (whole-pack polish, 9 Nov 2026): set full width they ran about 160
-   characters a line, twice a comfortable measure. An item may run on into the second column, or the long cover-week note
-   would leave the first one short */
-ul.p8list { column-count: 2; column-gap: 20px; } ul.p8list li { margin: 0 0 4px; } tr.ff-na-note td { font-size: 9px; color: var(--text-mid); padding-top: 5px; border-bottom: 0; }
-table.pcmp { font-size: 9.8px; margin-top: 5px; } table.pcmp td { padding: 2.2px 6px; line-height: 1.28; } table.pcmp td.num, table.pcmp th.num { text-align: center; } table.pcmp { table-layout: fixed; width: 100%; } table.pcmp th:nth-child(1) { width: 29%; } table.pcmp th:nth-child(2) { width: 16%; } table.pcmp th:nth-child(3) { width: 19%; } table.pcmp th:nth-child(4) { width: 36%; }
-table.pcontents td { font-size: 10px; padding: 1.8px 6px; } table.pcontents td.num { width: 24px; font-weight: 800; color: var(--primary-blue); }
-dl.pmethod { margin: 10px 0; } dl.pmethod dt { font-weight: 800; color: var(--primary-blue); font-size: 11.5px; margin-top: 7px; } dl.pmethod dd { margin: 2px 0 0; font-size: 10.2px; line-height: 1.42; max-width: 175mm; }
-
-/* SECOND PLAIN EDITION (30 Sep 2026) — answer first, one home per figure, one meaning per colour */
-.cover.plain .pbottom { font-size: 12.2px; line-height: 1.5; margin: 12px 0 4px; padding: 9px 14px; background: color-mix(in srgb, var(--accent-gold) 13%, white); border-radius: 0 8px 8px 0; box-shadow: inset 4px 0 0 var(--accent-gold); color: var(--text-dark, #1a1a2e); }
-.cover.plain .pbottom .pb-k { display: block; font-size: 8.6px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--primary-blue); margin-bottom: 2px; }
-.cover.plain .pshort { font-size: 9.6px; color: var(--text-mid); margin: 5px 0 2px; line-height: 1.4; } .cover.plain .pshort b { color: var(--text-dark, #1a1a2e); }
-/* page 1 head, compacted (30 Sep 2026): the space goes to the positives and concerns, which are now shown in full */
-.cover.plain .mast { padding: 12px 24px 11px; } .cover.plain .mast h1 { font-size: 24px; } .cover.plain .mast img { width: 40px; height: 40px; }
-.cover.plain .ident { margin-top: 9px; } .cover.plain .ident-name { font-size: 26px; }
-.cover.plain .pbottom { font-size: 12.2px; line-height: 1.5; margin-top: 10px; padding: 8px 14px; }
-.cover.plain h2.psec { margin: 10px 0 5px !important; }
-.cover.plain .pcols { margin-top: 8px; } .cover.plain .pdecide1 { margin-top: 8px; } .cover.plain .pbox-bad { margin-top: 6px; }
-table.p4shape { margin-top: 4px; font-size: 9.4px; table-layout: fixed; width: 100%; } table.p4shape td, table.p4shape th { padding: 2px 6px; line-height: 1.3; } table.p4shape th:nth-child(1) { width: 26%; } table.p4shape th:nth-child(2) { width: 30%; } table.p4shape th:nth-child(3) { width: 21%; } table.p4shape td:nth-child(2), table.p4shape td:nth-child(3) { white-space: nowrap; } table.p4shape td.p4wrap { white-space: normal; } table.p4shape .p4nw { white-space: nowrap; }
-h2.p4shape-h { margin-top: 7px; }
-.cover.plain .pwaived { margin-top: 6px; font-size: 9.6px; line-height: 1.4; padding: 6px 14px; } .cover.plain .pwaived b { color: var(--primary-blue); }
-.cover.plain .head4 .tile .s { font-size: 9.5px; line-height: 1.35; }
-.cover.plain .pbw { margin: 5px 0 0; padding-top: 4px; border-top: 1px dashed color-mix(in srgb, var(--danger-red, #b3261e) 30%, white); font-size: 9.4px; line-height: 1.35; color: var(--text-mid); } .cover.plain .pbw b { color: var(--primary-blue); }
-.cover.plain .pcaveat { font-size: 10.4px; line-height: 1.45; margin: 7px 0 0; color: var(--text-dark, #1a1a2e); } .cover.plain .pcaveat b { color: var(--danger-red, #b3261e); }
-.cover.plain .pbox li.pmore { list-style: none; margin-left: -16px; font-style: italic; color: var(--text-mid); }
-table.ff .ff-plain { display: block; font-weight: 700; } table.ff .ff-orr { display: block; font-size: 8.4px; color: var(--text-mid); margin-top: 1px; }
-.cover.plain .ptakes { font-size: 10.4px; margin: 6px 0 0; line-height: 1.4; color: var(--text-dark, #1a1a2e); } .cover.plain .ptakes b { color: var(--primary-blue); }
-.cover.plain .pcols .pbox ul { font-size: 10.2px; line-height: 1.42; }
-/* a long concerns list (Fifteen Turns: every concern shown, never capped) ran its panel onto the footer — tighten it,
-   never cut it (screenshot check, 30 Sep 2026) */
-.cover.plain .pcols--dense .pbox ul { font-size: 9.8px; line-height: 1.3; }
-.cover.plain h2.psec { font-size: 12.5px; margin: 11px 0 5px; color: var(--primary-blue); letter-spacing: .01em; }
-/* PAGE 1 BREATHES (3 Oct 2026, aesthetic pass from screenshots): the cover ended a third of the way up the page on every
-   26-line sheet, so the blocks a reader meets first were the smallest type on the sheet. Scaled up ~12% and spaced; the
-   dense variant (.pcols--dense) keeps its own size so a long concerns list still fits. */
-.cover.plain .pbottom { font-size: 13.4px; line-height: 1.52; margin-top: 14px; padding: 11px 16px; }
-.cover.plain .pcaveat { font-size: 11.4px; line-height: 1.5; margin-top: 10px; }
-.cover.plain .ptakes { font-size: 11.4px; line-height: 1.5; margin-top: 8px; }
-.cover.plain h2.psec { font-size: 14px; margin: 16px 0 7px !important; }
-.cover.plain .tiles.head4 .ptile { padding: 12px 14px 13px; }
-.cover.plain .tiles.head4 .ptile b { font-size: 26px; }
-.cover.plain .tiles.head4 .ptile p, .cover.plain .tiles.head4 .ptile .q, .cover.plain .tiles.head4 .ptile small, .cover.plain .tiles.head4 .ptile span { font-size: 10.6px; line-height: 1.42; }
-.cover.plain .ptile .tri { white-space: nowrap; }   /* the trains tile's three figure lines, each whole (whole-pack polish, 9 Nov 2026) */
-.cover.plain .pcols { margin-top: 12px; gap: 14px; }
-.cover.plain .pcols .pbox { padding: 12px 16px 13px; }
-.cover.plain .pcols .pbox h3, .cover.plain .pcols .pbox .pbox-h { font-size: 12px; }
-.cover.plain .pcols .pbox ul { font-size: 11.3px; line-height: 1.5; }
-.cover.plain .pcols--dense .pbox ul { font-size: 10.2px; line-height: 1.36; }
-.cover.plain .tiles.head4, .cover.plain .tiles.pfeel.four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.cover.plain .head4 .tile .q { min-height: 26px; } .cover.plain .head4 .tile b { font-size: 22px; }
-.cover.plain .pfeel .tile .ab { font-size: 11px; font-weight: 600; color: var(--text-mid); }
-.pbox-bad { margin-top: 8px; border-left-color: var(--danger-red, #b3261e); background: color-mix(in srgb, var(--danger-red, #b3261e) 6%, white); } .pbox-bad h3 { color: var(--danger-red, #b3261e); }
-.pbox-bad ul li::marker { content: '✕  '; color: var(--danger-red, #b3261e); font-weight: 800; }
-.pbox-info { margin-top: 8px; border-left-color: var(--primary-blue); } .pbox-info h3 { color: var(--primary-blue); }
-.cover.plain .pbox-bad ul, .cover.plain .pbox-info ul { font-size: 9.6px; } .cover.plain .pbox-bad ul { column-count: 2; column-gap: 22px; } .cover.plain .pbox-bad li { break-inside: avoid; }
-p.pmore { margin: 5px 0 0; font-size: 9.2px; color: var(--text-mid); font-style: italic; }
-/* page 2 — groups and marks */
-table.pcmp tr.pgrp td { background: none !important; font-weight: 800; font-size: 9.2px; letter-spacing: .07em; text-transform: uppercase; color: var(--primary-blue); padding: 4px 6px 2px; border-bottom: 1.5px solid color-mix(in srgb, var(--primary-blue) 35%, white); }
-table.pcmp tr.pgrp:first-child td { padding-top: 3px; }
-.pm { display: inline-block; font-weight: 800; margin-right: 4px; font-size: 9px; } .pm-no { color: var(--danger-red, #b3261e); } table.pcmp td.no { background-color: color-mix(in srgb, var(--danger-red, #b3261e) 10%, white) !important; } .pm-up { color: var(--success-green); } .pm-down { color: color-mix(in srgb, var(--warning-amber) 75%, black); }
-p.pnext { font-size: 9.4px; color: var(--text-mid); margin: 10px 0 0; } p.pnext b { color: var(--primary-blue); }
-/* page 3 — the summary line */
-.p3sum { margin: 6px 0 -4px; padding: 4px 12px; font-size: 9.6px; white-space: nowrap; background: var(--surface-sunken); border-radius: 8px; color: var(--text-dark, #1a1a2e); }
-.p3sum .dot { color: var(--text-light); margin: 0 7px; } .p3sum b { color: var(--primary-blue); }
-/* page 4 — the times to learn */
-.p4learn { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 4px; }
-.p4n { background: var(--surface-sunken); border-radius: 8px; padding: 9px 12px; box-shadow: inset 0 3px 0 color-mix(in srgb, var(--primary-blue) 35%, white); }
-.p4n b { display: block; font-size: 24px; line-height: 1.05; color: var(--primary-blue); } .p4n span { font-size: 10px; color: var(--text-mid); }
-.p4n-new { box-shadow: inset 0 3px 0 var(--primary-blue); } .p4n-new b { color: var(--primary-blue); }
-/* the new times to learn: up to three in a row, four as two pairs, five or six three to a row, more four to a row (three
-   for nine, five for thirteen, so no card is left alone; 30 Oct 2026 review) — and the last row's cards share its width. A fixed three-column grid left one card alone beside two empty cells (four times) or a
-   gap at the end (two, five or seven); four across wrapped "weekdays and Saturdays" in half the cards (Both Ways, measured).
-   --n, set where the cards are built, is the cards a full row holds; border-box so the padding is inside the share */
-.p4new { display: flex; flex-wrap: wrap; gap: 5px 10px; margin: 4px 0 6px; }
-.p4new > .p4t { box-sizing: border-box; flex: 1 1 calc((100% - (var(--n, 3) - 1) * 10px) / var(--n, 3)); }
-.p4t { background: color-mix(in srgb, var(--primary-blue) 6%, white); border-radius: 6px; padding: 5px 9px; font-size: 9.4px; line-height: 1.35; color: var(--text-mid); }
-.p4t .tt { display: block; font-size: 11.5px; font-weight: 800; color: var(--primary-blue); }
-p.p4gone, p.p4none { font-size: 9.6px; color: var(--text-mid); margin: 4px 0 8px; } p.p4gone .tt { color: var(--text-dark, #1a1a2e); }
-.tag { display: inline-block; margin-left: 5px; padding: 0 5px; border-radius: 3px; font-size: 7.4px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; vertical-align: 1px; font-style: normal; }
-.tag-new { background: var(--primary-blue); color: white; } .tag-gone { background: color-mix(in srgb, var(--text-light) 30%, white); color: var(--text-mid); }
-table.dutyt td.chg { background: none !important; } table.dutyt td.chg .delta { color: var(--text-mid); }
-table.dutyt tr.isnew td.tt { font-weight: 700; }
-/* page 5 — the answer box, and the two compared rows drawn strongest */
-.p5res { display: grid; grid-template-columns: 56% 1fr; gap: 12px; align-items: center; margin: 7px 0 0; padding: 5px 12px; background: var(--surface-sunken); border-radius: 8px; }
-table.p5r { width: 100%; border-collapse: collapse; font-size: 9.6px; } table.p5r th { font-size: 8.4px; color: var(--text-mid); text-align: center; font-weight: 700; padding: 2px 4px; }
-table.p5r th:first-child { text-align: left; color: var(--primary-blue); } table.p5r td { text-align: center; padding: 2px 4px; font-variant-numeric: tabular-nums; } table.p5r td:first-child { text-align: left; }
-table.p5r tr.p5r-p td { font-weight: 800; } table.p5r td.up { color: var(--success-green); } table.p5r td.down { color: color-mix(in srgb, var(--warning-amber) 75%, black); }
-.p5res p { margin: 0; font-size: 9.2px; line-height: 1.4; color: var(--text-mid); } .p5res p b { color: var(--text-dark, #1a1a2e); }
-/* THE SCORE BOX'S MARK HANGS (whole-pack polish, 9 Nov 2026): centred together with its figure, the ✓ pushed each of the
-   proposal's figures 4.5pt right of today's above it. Taken out of the flow, the figure alone is centred, under today's, and
-   the mark sits at its static place, the figure's left edge, moved one mark-width and a gap further left */
-table.p5r td:has(> .pm) { position: relative; } table.p5r td > .pm { position: absolute; margin: 0; transform: translateX(calc(-100% - 3px)); }
-table.p5t tr:has(> th.floor-day) th { font-weight: 800 !important; color: var(--primary-blue) !important; }
-table.p5t tr:has(> th.floor-day) .cov-heat-cell { font-weight: 800; }
-/* THE TWO ROWS THE MATCH DOES NOT COMPARE STAY READABLE (visual review, 6 Nov 2026). Faded with opacity, their figures
-   faded too, to about 2.5:1 on the darker hours, and printed faint. The COLOUR is faded instead, on a lighter scale of the
-   same blue (all on duty a step stronger than the ticket office, as the opacities were), and the figures keep the mid grey:
-   4.7:1 or better on every hour */
-table.p5t tr:has(> th.office-day) .cov-heat-cell, table.p5t tr:has(> th.cov-heat-day:not(.office-day):not(.floor-day):not(.dem-day)) .cov-heat-cell { color: var(--text-mid); }
-table.p5t tr:has(> th.cov-heat-day:not(.office-day):not(.floor-day):not(.dem-day)) .heat-b1 { background: color-mix(in srgb, var(--cov-early) 8%, white); } table.p5t tr:has(> th.cov-heat-day:not(.office-day):not(.floor-day):not(.dem-day)) .heat-b2 { background: color-mix(in srgb, var(--cov-early) 14%, white); } table.p5t tr:has(> th.cov-heat-day:not(.office-day):not(.floor-day):not(.dem-day)) .heat-b3 { background: color-mix(in srgb, var(--cov-early) 21%, white); } table.p5t tr:has(> th.cov-heat-day:not(.office-day):not(.floor-day):not(.dem-day)) .heat-b4 { background: color-mix(in srgb, var(--cov-early) 28%, white); } table.p5t tr:has(> th.cov-heat-day:not(.office-day):not(.floor-day):not(.dem-day)) .heat-b5 { background: color-mix(in srgb, var(--cov-early) 34%, white); } 
-table.p5t tr:has(> th.office-day) .heat-b1 { background: color-mix(in srgb, var(--cov-early) 6%, white); } table.p5t tr:has(> th.office-day) .heat-b2 { background: color-mix(in srgb, var(--cov-early) 11%, white); } table.p5t tr:has(> th.office-day) .heat-b3 { background: color-mix(in srgb, var(--cov-early) 17%, white); } table.p5t tr:has(> th.office-day) .heat-b4 { background: color-mix(in srgb, var(--cov-early) 23%, white); } table.p5t tr:has(> th.office-day) .heat-b5 { background: color-mix(in srgb, var(--cov-early) 29%, white); } 
-table.p5t tr:has(> th.dem-day) th { font-weight: 800 !important; }
-/* page 6 — hard limits as cards, the rules as a count */
-.hl-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 0 6px; }
-.hl { background: var(--surface-sunken); border-radius: 8px; padding: 8px 11px 9px; box-shadow: inset 0 3px 0 var(--success-green); }
-.hl-no { box-shadow: inset 0 3px 0 var(--danger-red, #b3261e); }
-.hl-k { font-size: 9px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--text-mid); }
-.hl-v { font-size: 22px; font-weight: 800; color: var(--primary-blue); line-height: 1.15; margin: 2px 0 1px; }
-.hl-l { font-size: 9.2px; font-weight: 700; color: var(--text-dark, #1a1a2e); } .hl-s { font-size: 8.4px; line-height: 1.38; color: var(--text-mid); margin-top: 5px; }
-.rpill { display: inline-block; margin-left: 8px; padding: 1px 9px; border-radius: 10px; font-size: 9.6px; font-weight: 800; vertical-align: 1px; }
-.rpill-ok { background: color-mix(in srgb, var(--success-green) 14%, white); color: var(--success-green); } .rpill-no { background: color-mix(in srgb, var(--danger-red, #b3261e) 12%, white); color: var(--danger-red, #b3261e); }
-/* page 7 — the count first */
-.fcards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 9px 0 4px; }
-.fc { background: var(--surface-sunken); border-radius: 8px; padding: 7px 12px; box-shadow: inset 0 3px 0 var(--primary-blue); display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; }
-.fc-ok { box-shadow: inset 0 3px 0 var(--success-green); } .fc-warn { box-shadow: inset 0 3px 0 var(--warning-amber); }
-.fc-k { grid-column: 1 / -1; font-size: 9px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--text-mid); }
-.fc-v { font-size: 26px; font-weight: 800; color: var(--primary-blue); line-height: 1.1; } .fc-l { font-size: 9.2px; line-height: 1.35; color: var(--text-mid); }
-/* page 8 — how firm each figure is, then short cards */
-.tboxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 12px 0 6px; }
-.tbox { background: var(--surface-sunken); border-radius: 8px; padding: 9px 12px; box-shadow: inset 0 4px 0 var(--bar); }
-.tbox-firm { --bar: var(--success-green); } .tbox-guide { --bar: var(--primary-blue); } .tbox-unknown { --bar: var(--text-light); }
-/* ONE HEADING COLOUR FOR THE THREE BOXES (whole-pack polish, 9 Nov 2026): "Firm" alone wore its rule's green, so one heading
-   of three read as a verdict. The coloured rule above each box carries the scale; the headings are all navy, as every
-   heading on the page is. The leads are fixed words, two lines in two boxes and one in the third, so each lead takes two
-   lines' room and the three lists start level */
-.tbox h3 { margin: 0 0 3px; font-size: 13px; color: var(--primary-blue); } .tbox p { min-height: 2.7em; }
-.tbox p { margin: 0 0 4px; font-size: 9.4px; color: var(--text-mid); line-height: 1.35; } .tbox ul { margin: 0 0 0 14px; padding: 0; font-size: 10px; line-height: 1.45; }
-h2.pmh { font-size: 12.5px; margin: 12px 0 5px; }
-.pcards { column-count: 2; column-gap: 12px; } .pcard { break-inside: avoid; background: var(--surface-sunken); border-radius: 0 8px 8px 0; box-shadow: inset 3px 0 0 color-mix(in srgb, var(--primary-blue) 35%, white); padding: 6px 11px; margin: 0 0 7px; }
-.pcard h4 { margin: 0 0 2px; font-size: 10.6px; color: var(--primary-blue); } .pcard p { margin: 0; font-size: 9.6px; line-height: 1.42; }
-p.pimport { font-size: 9px; margin-top: 8px; }
-/* the closing note about the import file sat 6px under the right-hand column, as though it were that column's last card:
-   a hairline above it says it is the page's own last word (whole-pack polish, 9 Nov 2026) */
-p.pimport { border-top: 1px solid var(--border-light); padding-top: 5px; }
-@media print { .pm, .mk, .tag, .rpill { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
-/* POLISH PASS (1 Oct 2026, owner: "aesthetic polish, using screenshots"). Nothing here moves a figure or a word.
-   ONE ACCENT PER CARD, as the rule above says: page 1's "Can it work?" tiles were the one set it missed — a gold side
-   bar from the technical edition's .tile under a status bar on top, two accents meeting at a rounded corner. And a
-   top bar is SQUARE on its own side: an inset bar on a card rounded at the top bends down into both corners, which at
-   print size reads as a bracket, not a bar. */
-.cover.plain .head4 .tile { border: 0 !important; background: var(--surface-sunken); box-shadow: inset 0 3px 0 var(--bar, var(--border-mid)); padding: 8px 10px 7px; }
-.cover.plain .head4 .tile, .cover.plain .head5 .tile, .cover.plain .pfeel .tile, .hl, .fc, .p4n, .tbox { border-radius: 0 0 8px 8px !important; }
-/* line breaks: no paragraph ends on a lone word, and no heading leaves one behind */
-p, li, td, dd, .s, .l, .q, .sub, .hl-s, .fc-l, .pcard p, .plead, .pbottom { text-wrap: pretty; }
-h1, h2, h3, h4 { text-wrap: balance; } .mast .sub { text-wrap: pretty; }
-/* page 6 used two-thirds of its page: the rules table and the limit cards take the room, at a size read without effort */
-table.t.rules { font-size: 10.8px; } table.t.rules td { padding: 5.5px 8px; line-height: 1.4; } table.t.rules th { padding: 5px 8px; }
-.hl { padding: 10px 13px 11px; } .hl-l { font-size: 9.8px; } .hl-s { font-size: 9.2px; line-height: 1.42; }
-/* page 2: the day key under a question is a second line of its own, never a word or two wrapped off the first */
-table.pcmp td { padding-top: 1.9px; padding-bottom: 1.9px; }
-table.pcmp td .psub { display: block; font-size: 8.6px; color: var(--text-mid); line-height: 1.2; margin-top: 1px; }
-/* SECOND POLISH PASS (1 Oct 2026, owner: "use screenshots to aesthetic polish the proposal sheets"). Spacing, colour
-   and alignment only — no figure and no word moves except the one tile line noted where it is built.
-   Page 4: every row of the duty table gives its time, its tag slot and its length in three fixed columns. A row with no
-   NEW or DROPPED tag had its length jammed against the time, so the lengths zig-zagged down the table. */
-table.dutyt td.tt .tm { display: inline-block; font-variant-numeric: tabular-nums; margin-right: 5px; white-space: nowrap; }
-table.dutyt td.tt .tag { width: 46px; margin-left: 0; margin-right: 4px; padding: 0; text-align: center; box-sizing: border-box; }
-table.dutyt td.tt .tag-none { visibility: hidden; }
-/* page 4's shape-of-a-week table: TODAY was the widest column for the shortest words, and IN PLAIN WORDS wrapped */
-table.p4shape th:nth-child(1) { width: 25% !important; } table.p4shape th:nth-child(2) { width: 25% !important; } table.p4shape th:nth-child(3) { width: 21% !important; }
-/* page 6: two rules missed in a row read as one shaded block — a hairline keeps them two rows */
-table.t.rules tr.rule-miss + tr.rule-miss td { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--warning-amber) 32%, white); }
-/* page 3's word list ended 2mm above the footer rule on every sheet: a touch less leading gives it the margin the
-   other pages have */
-section.page .gloss { line-height: 1.33; } section.page .gloss > div { margin-bottom: 4px; }
-/* page 3 at 26 lines (render.mjs measures and adds these only when the word list would cross the footer) */
-section.page.rota-tight .gloss { font-size: 8.9px; line-height: 1.27; } section.page.rota-tight .gloss > div { margin-bottom: 2px; } section.page.rota-tight h2 { margin-top: 8px !important; }
-section.page.rota-tighter .print-grid .shift-cell { height: 18px; } section.page.rota-tighter .print-grid .shift-cell-btn { line-height: 1.05; font-size: 8.2px; }
-/* page 3: a cover week's days were a pale gold within a shade of an early turn's peach, in the grid and in its key.
-   A light diagonal hatch on the same gold says "not yet given a turn" at a glance, in colour or not. The app's own
-   Link Designer page is untouched: this is the sheet's stylesheet. */
-.print-grid .shift-cell-btn.type-spare, .legend i.lg-cover { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--accent-gold) 26%, white) 0 3px, color-mix(in srgb, var(--accent-gold) 9%, white) 3px 6px) !important; }
-/* page 3 IN BLACK AND WHITE (whole-pack review, 5 Nov 2026): an early's peach, a late's pale blue and a rest day's grey all
-   printed as the same light grey, so on an office printer the grid was a wall of one tone. A rest day is now white — nothing
-   to work — and a late a deeper blue than an early's peach, so the three read apart in grey as well as in colour; the cover
-   week keeps its hatch. The key beneath the grid follows. The app's own Link Designer page is untouched. */
-.print-grid .shift-cell-btn.type-rd, .legend i.lg-rd { background: white !important; }
-.print-grid .shift-cell-btn.type-late, .legend i.lg-late { background: color-mix(in srgb, var(--shift-late-fill) 34%, white) !important; }
-/* THIRD POLISH PASS (4 Oct 2026, two visual reviews of all 80 pages). Spacing, widths and sizes only; the words that move are
-   noted where they are built. The first rule is the one that matters: NOTHING IS WIDER THAN THE PAGE (render.mjs says why),
-   and page 5's table was 2px wider than it by design — the negative margin that hung its cell edges on the text edge. */
-table.p5t { width: 100%; margin: 0; }
-/* page 1: one style for the four labels in the proposal box (two were bold caps, two regular with wider tracking) */
-.cover.plain .ident-row.ident-minor .ident-k { font-size: 8.5px; font-weight: 800; letter-spacing: .4px; color: var(--text-light); } .cover.plain .ident-row { grid-template-columns: 70px 1fr; }
-/* page 1: a card WAS as tall as its own content here (a two-line tile beside a four-line one, a three-item list beside a six).
-   The pack polish below reverses that and says why; the rule is gone rather than left to be overridden. */
-/* page 2: the longest page — the mast's sub-line is two lines (worded for it), the closing-shift triples are one unit each,
-   and the two figure columns are a touch wider for them. The floor between the last row and the footer is 24px.
-   MEASURED ON ALL THIRTEEN SHEETS (30 Oct 2026): at 17% today's triple ran 5px into its cell's padding and all but touched
-   the border. These widths leave both triples about 3px inside the padding, and 34.5% is the narrowest words column that
-   keeps every row of every sheet on the lines it had (at 34% Second Nature's weekends row wraps and its floor drops to 14). */
-table.pcmp th:nth-child(1) { width: 27%; } table.pcmp th:nth-child(2) { width: 18.2%; } table.pcmp th:nth-child(3) { width: 20.3%; } table.pcmp th:nth-child(4) { width: 34.5%; }
-table.pcmp .trio { font-size: 9px; } table.pcmp .trio > span { white-space: nowrap; }
-.rng { white-space: nowrap; }
-table.pcmp td { padding-top: 1.5px; padding-bottom: 1.5px; }
-p.pnext { margin-top: 7px; }
-/* page 3: the stat strip wraps between its figures if it must, never off the page (that overflow shrank four sheets) */
-.p3sum { white-space: normal; line-height: 1.5; font-size: 9.2px; padding: 4px 10px; } .p3sum .bit { white-space: nowrap; } .p3sum .dot { margin: 0 2px; }
-/* page 4: the right-hand column is two cards — the notes, then the shape of the week — so it runs the height of the duty
-   table. (Seven or eight new times went four to a row here; .p4new's --n now decides every count.) */
-.cols.duty > div.p4side { background: none; padding: 0; }
-.p4side .p4note { background: var(--surface-sunken); border-radius: 8px; padding: 9px 11px; } .p4side .p4note p { margin: 0 0 6px; } .p4side .p4note p:last-child { margin: 0; }
-.p4shape2 { margin-top: 10px; background: var(--surface-sunken); border-radius: 8px; padding: 8px 11px 9px; } .p4shape2 h3 { margin: 0 0 4px; font-size: 11.5px; }
-.p4shape2 table.p4shape { margin: 0; table-layout: fixed; } .p4shape2 table.p4shape th:nth-child(1) { width: 44% !important; } .p4shape2 table.p4shape th:nth-child(2), .p4shape2 table.p4shape th:nth-child(3) { width: 28% !important; }
-.p4shape2 table.p4shape td, .p4shape2 table.p4shape th { padding: 3px 4px; } .p4shape2 table.p4shape td:first-child { padding-left: 0; } .p4shape2 table.p4shape th:first-child { padding-left: 0; }
-.p4shape2 table.p4shape td.num { white-space: normal; text-align: left; } .p4shape2 table.p4shape th.num { text-align: left; } .p4shape2 table.p4shape .p4nw { display: block; white-space: normal; }   /* outranks the full-width table's nowrap: a nowrap aside here ran off the page (Second Nature) */
-.p4shape2 .psub { display: block; font-size: 8.4px; color: var(--text-mid); line-height: 1.25; margin-top: 1px; font-weight: 400; }
-.p4shape2 table.t td { background: none !important; border-bottom-color: color-mix(in srgb, var(--border-mid) 60%, white); } .p4shape2 table.t th { background: none; box-shadow: inset 0 -1px 0 var(--border-mid) !important; }
-.cols.duty.bb-dense .dutyt td { padding: 3.5px 4.5px; font-size: 9.6px; white-space: nowrap; } .cols.duty.bb-dense .dutyt th { padding-left: 4.5px; padding-right: 4.5px; }
-/* THE TABLE INSIDE ITS COLUMN (whole-pack polish, 9 Nov 2026): at 6px a side its no-wrap cells made the table 453px in a 441px
-   column on all 22 sheets, 12px into the 14px gutter, so its grey header band all but met the side column's panel. At 4.5px it
-   fits its column exactly and the full gutter comes back. */   /* the room the shape table left at the foot of the page goes to the table's rows */
-/* page 8: the file name is one plain token — Inter's tabular figures (.tt) widen the hyphen too, which read as a gap after each */
-p.pimport .tt { font-variant-numeric: normal; letter-spacing: 0; white-space: nowrap; }
-/* page 5: the smallest type in the set, on the page a reader holds closest; the foot of the page had the room */
-table.p5t .cov-heat-cell { font-size: 9.2px !important; height: 16px !important; }
-table.p5t tr:has(> .office-day) .cov-heat-cell, table.p5t tr:has(> .floor-day) .cov-heat-cell { font-size: 8.4px !important; height: 13px !important; }
-/* THE WEEKDAY TABLE IN THE TYPE OF THE OTHER TWO (whole-pack polish, 9 Nov 2026). Its two extra rows, today's two weekday
-   patterns, were paid for in smaller type, its labels 7% and its figures 13% under the Saturday and Sunday tables beside
-   it, while every sheet had 27 to 41px free above page 5's footer. The figures and labels are now the others' size, and only
-   its rows are a pixel tighter: 15px and 12px, not 16 and 13, which every sheet's page 5 has room for */
-table.p5t.cov-heat--dense .cov-heat-cell { height: 15px !important; font-size: 9.2px !important; }
-table.p5t.cov-heat--dense tr:has(> .office-day) .cov-heat-cell, table.p5t.cov-heat--dense tr:has(> .floor-day) .cov-heat-cell { height: 12px !important; font-size: 8.4px !important; }
-table.p5t.cov-heat--dense .cov-heat-day { font-size: 9px !important; } table.p5t.cov-heat--dense .office-day, table.p5t.cov-heat--dense .floor-day { font-size: 8.4px !important; }
-.p5 ul.p5notes { font-size: 9.3px; line-height: 1.38; } .p5 .p5legend { font-size: 9px; }
-/* page 6: the three limit cards size to their own text; the rules table gives the RULE the room (it was 190px against a 450px
-   asks column, so every rule wrapped two to four lines) and its rows are nearer page 2's density */
-.hl-cards { align-items: start; }
-table.t.rules { table-layout: fixed; } table.t.rules th:nth-child(1) { width: 36%; } table.t.rules th:nth-child(2), table.t.rules th:nth-child(3) { width: 18%; } table.t.rules th:nth-child(4) { width: 28%; }
-table.t.rules td { padding: 4px 8px; line-height: 1.38; }
-/* page 8: the cards run a little tighter so the closing note clears the footer by the same floor as every other page */
-.tboxes { margin: 10px 0 5px; } .tbox { padding: 8px 11px; } .tbox ul { line-height: 1.4; } .tbox p { margin-bottom: 3px; }
-.pcard { padding: 6px 11px; margin-bottom: 6px; } .pcard p { font-size: 9.6px; line-height: 1.4; } h2.pmh { margin: 10px 0 4px; }
-p.pimport { margin-top: 6px; }
-/* THE PACK POLISH (1 Nov 2026, owner: "aesthetic polish and aesthetic consistency polish the entire pack", read from
-   screenshots of all 120 pages). Geometry, alignment and colour only; no figure and no word changes here.
-   · Page 1's four tiles and its two staff boxes run the full height of their row. The third pass (4 Oct) let each card
-     size to its own text; side by side that left four tile bottoms and two box bottoms at different heights, the most
-     visible untidiness on the page. Page 6's limit cards keep sizing to their text: one holds a paragraph, the other two
-     a line each, and stretched they would be two-thirds empty.
-   · Page 4's new times sit three to a row under the three figures above them, the last row short rather than stretched.
-   · Page 4's shift-time table: both column groups read from the left under their headings (the proposal's counts were
-     already left-set, under right-set headings), the headings never wrap, and a changed cell keeps its row's stripe.
-   · Page 7's columns have set widths, so the table sits the same on all fifteen sheets (one design's long text pushed
-     them). Widths, NOT a fixed layout: fixed, one cell's words ran past its column, the document grew wider than the
-     page and Chromium printed all eight pages shrunk, with a stray rule under every footer (render.mjs now refuses that).
-   · A tick, cross or dot that leads a cell hangs, so a second line starts under the words, not under the mark.
-   · Every section heading is one size; red means only a rule or limit broken ("For discussion" was red); one green
-     tint per column on page 2 (it alternated with the stripe); a tile's question never ends on a lone word; and the
-     words in a figures cell ("one-turn weeks", "3-day") keep ordinary spacing, not tabular figures' wide hyphen. */
-.cover.plain .tiles.head4 { align-items: stretch; } .cover.plain .pcols { align-items: stretch; }
-.cover.plain .head4 .tile .q { display: block; text-wrap: balance; }   /* block, or balance never applied: an inline span has no lines of its own (whole-pack review, 5 Nov 2026) */ .mast .sub { text-wrap: pretty; }
-.p4new { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px 10px; } .p4new > .p4t { flex: none; }
-/* TEN OR MORE NEW TIMES (3 Nov 2026, Clean Slate's ten): three to a row made four rows and ran page 4 eight pixels past the
-   sheet, which render.mjs refuses. A list that long goes up to six to a row (--n, set where the cards are built); no design
-   before it had more than six new times, so no other sheet moves */
-.p4new.p4new-dense { grid-template-columns: repeat(var(--n, 6), 1fr); }
-table.dutyt th.num, table.dutyt td.num { text-align: left; } table.dutyt th { white-space: nowrap; }
-table.t.dutyt tbody tr:nth-child(even) td.chg { background-color: color-mix(in srgb, var(--surface-sunken) 60%, white) !important; }
-table.ff th:nth-child(1) { width: 44%; } table.ff th:nth-child(2) { width: 23%; } table.ff th:nth-child(3) { width: 33%; }
-/* the widths are BINDING (visual review, 6 Nov 2026): under the automatic layout content moved them, and on three designs
-   the today column started 57px further right, so the factor captions wrapped differently from the other eighteen */
-table.ff { table-layout: fixed; }
-/* and so the "up to … if a cover week falls badly" line may wrap: .ff-st is nowrap (render.mjs), which under the automatic layout
-   widened the column instead, and under the fixed one ran 55px off Second Edition's page; the hanging indent below aligns it */
-table.ff td.ff-st .ff-alt { white-space: normal; }
-table.ff td.ff-st { padding-left: calc(6px + 1.1em); text-indent: -1.1em; }
-/* PAGE 7'S AMBER IS ITS KEY'S AMBER (whole-pack polish, 9 Nov 2026). A present mark and its words were mixed 55% with black
-   (render.mjs), #432000, darker than the body text beside them, so the one state the page asks a reader to look at read as
-   black beside the key's amber chip. They wear the chip's colour now, and a cell whose headline is present is tinted as page
-   2 tints the cells it asks a reader to look at. The tint is the CELL's, not the row's: render.mjs tinted a whole row when
-   the proposal's figure was present, which the zebra then hid on every other row, so two rows in the same state differed. */
-table.ff .ff-present { color: var(--warning-amber); }
-table.ff tbody tr.ff-present td { background-color: transparent; }
-table.ff tbody tr td.ff-st.ff-present, table.ff tbody tr:nth-child(even):not(.ff-na-note) td.ff-st.ff-present { background-color: color-mix(in srgb, var(--warning-amber) 16%, white); }
-table.t.rules td:has(> .mk:first-child) { padding-left: calc(8px + 1.05em); text-indent: -1.05em; }
-/* text-indent is INHERITED, and the mark is an inline-block, so without this its glyph took the cell's -1.05em a second
-   time and hung a further em into the padding, far from its words (the regression check, 1 Nov). The rules sheet's mark
-   has carried the same reset since it was written. */
-.mk { text-indent: 0; }
-/* and the same hang for the status line under each limit card's figure, which also leads with its mark */
-.hl-l { padding-left: 1.05em; text-indent: -1.05em; }
-/* page 1 gives back 11px. Tile 4 now holds every figure whole ("Sat 10.0 (65.9)", the text pass), which costs it a line
-   in most designs, and the row it sets with it: six designs' staff boxes came to 2mm off the footer rule. The two headings
-   sit 12px below what they follow, not 16, and the staff boxes 9px under theirs, not 12. */
-.cover.plain h2.psec { margin-top: 12px !important; } .cover.plain .pcols { margin-top: 9px; }
-h2.pmh, .p5 h2.p5gtk, h2.p5gtk { font-size: 14px; }
-.cover.plain .pcaveat b { color: var(--primary-blue); }
-table.pcmp td.up, table.pcmp tbody tr:nth-child(even) td.up { background-color: color-mix(in srgb, var(--success-green) 12%, white); }
-table.pcmp td.down, table.pcmp tbody tr:nth-child(even) td.down { background-color: color-mix(in srgb, var(--warning-amber) 16%, white); }
-.cov-sub, .p4shape2 table.p4shape td { font-variant-numeric: normal; }
-/* "one-turn weeks" under the Turns total is a label, not a cover count: it wore the cover weeks' olive (.cov-sub, render.mjs)
-   beside the row's "SP 5"s, as though the 18 were cover weeks too (whole-pack polish, 9 Nov 2026) */
-.print-grid tfoot td.tot-avg .cov-sub { color: var(--text-mid); }
-/* the colour keys in the navy headers of pages 2 and 7: each mark on a white chip in the colour it names */
-.mast .lgkp { white-space: nowrap; } .mast .lgk { display: inline-block; min-width: 1.3em; padding: 0 .12em; border-radius: 4px; background: #fff; text-align: center; font-weight: 800; line-height: 1.3; text-indent: 0; }
-/* the ▲ is a solid shape and filled its chip beside the ✓'s and ✕'s strokes; it is drawn at four fifths, by a transform, so
-   the chip keeps its size and its place on the line (whole-pack polish, 9 Nov 2026) */
-.mast .lgk-sm { display: inline-block; transform: scale(.8); }
-.mast .lgk-ok { color: var(--success-green); } .mast .lgk-warn { color: var(--warning-amber); } .mast .lgk-no { color: var(--danger-red, #b3261e); } .mast .lgk-st { color: var(--text-mid); }
-/* page 8: the closing note about the import file sat 2mm above the footer rule; the cards and headings give back 10px */
-.tboxes { margin: 8px 0 4px; } .pcard { margin-bottom: 5px; } h2.pmh { margin: 8px 0 4px; }
-/* PAGE 1 FITS A LONG CONCERNS LIST, MEASURED (4 Nov 2026, Quarter Past's twelve concerns). The dense staff lists above were
-   not enough: twelve concerns, four of them wrapping, ran the cover 56px onto a second sheet, which render.mjs refuses. As
-   page 3 does, the cover tightens in two steps and only as far as it must — the spacing first, then the staff lists' type.
-   render.mjs adds a step only to a cover that would otherwise be refused, so a cover that fits takes neither and no other
-   sheet moves. Nothing is cut: every concern is still shown. */
-/* SPACING FIRST, ON ITS OWN (whole-pack polish, 9 Nov 2026). p1-snug was half of p1-tight: a cover a few pixels too long
-   took the staff lists' tighter line height with the spacing, and Balanced V6 and V9 then ended 12–17mm above the footer
-   with their lists visibly denser than Balanced V5's. Now the spacing goes first, the line height only if that is not enough,
-   and render.mjs gives back what a step freed beyond what it needed. */
-section.page.p1-snug h2.psec { margin: 8px 0 4px !important; }
-section.page.p1-snug .pbottom { margin-top: 8px; padding: 8px 14px; }
-section.page.p1-snug .pcaveat, section.page.p1-snug .ptakes { margin-top: 6px; }
-section.page.p1-snug .pcols { margin-top: 6px; }
-section.page.p1-snug .pcols .pbox { padding: 9px 14px 10px; }
-section.page.p1-tight .pcols .pbox ul { line-height: 1.28; }
-section.page.p1-tighter .pcols .pbox ul { font-size: 9.6px; line-height: 1.24; }
-section.page.p1-tighter .pbottom { font-size: 12.6px; line-height: 1.45; }
-/* PAGE 8 FITS THE OFFICE NOTE, MEASURED (4 Nov 2026, Well Kept). A rota that does not mark its office duties on every day
-   adds a sentence to "The ticket office" card saying the posts were assumed; Well Kept is the first in the pack to need it,
-   and the right-hand column ran 15px under the footer. The same two steps as pages 1 and 3, only as far as they must go —
-   the spacing first, then the cards' line height — and only on a page render.mjs would otherwise refuse. Nothing is cut. */
-section.page.p8-tight .tboxes { margin: 6px 0 3px; } section.page.p8-tight .tbox { padding: 7px 11px; }
-section.page.p8-tight h2.pmh { margin: 6px 0 3px; } section.page.p8-tight .pcard { padding: 5px 11px; margin-bottom: 4px; }
-section.page.p8-tighter .pcard p { line-height: 1.36; } section.page.p8-tighter .tbox ul { line-height: 1.34; }
-`;
 
 /** Page 5, people on duty hour by hour (owner, 29 Sep 2026: "the table wording is a little confusing"). The tables and
  *  every number stay exactly as rendered; what changes is what the rows and the right-hand column SAY. Each group now
@@ -987,7 +564,7 @@ function hourPage(s, ctx) {
   const must = (re, to, what) => { if (!re.test(s)) throw new Error(`hourPage: ${what} not found`); re.lastIndex = 0; s = s.replace(re, to); };
   must(/<div class="sub">Cover today and proposed against the measured December 2026 timetable \(arrivals and departures, weighted by train length\)\. /,
     '<div class="sub">Today’s link and the proposal, hour by hour, against the December 2026 timetable. ', 'the subtitle');
-  must(/<p class="muted" style="margin:6px 0 2px">How to read it:[\s\S]*?<\/p>/, `<div class="p5legend">
+  must(/<p class="muted howto">How to read it:[\s\S]*?<\/p>/, `<div class="p5legend">
     <span><i class="sw sw-blue"></i><b>People on duty</b> in that hour — darker blue is more. Anyone on for any part of the hour counts, so a handover counts both people.</span>
     <span><i class="sw sw-orange"></i><b>Trains</b> — carriages arriving and leaving in that hour; darker is busier. A guide from the timetable, not passenger numbers.</span>
     <span><b>Read down each column:</b> the most people should be under the darkest orange.</span>
@@ -1007,8 +584,8 @@ function hourPage(s, ctx) {
   if (!/<th class="cov-heat-day prop-row">/.test(s)) throw new Error('hourPage: the group gaps not found');
   s = s.split('<table class="p5t').map((t, i) => i === 0 ? t : t.replace(/<tr>(?=<th class="cov-heat-day prop-row">)/, '<tr class="p5gap"><td colspan="21"></td></tr><tr>').replace(/<tr>(?=<th class="cov-heat-day dem-day">)/, '<tr class="p5gap"><td colspan="21"></td></tr><tr>')).join('<table class="p5t');
   // the notes beneath: one short list
-  const office = /<p class="muted" style="margin-top:8px"><b>Ticket office\.<\/b> ([\s\S]*?)<\/p>/.exec(s);
-  const rest = /<p class="muted" style="margin-top:6px">([\s\S]*?)<\/p>/.exec(s);
+  const office = /<p class="muted office-note"><b>Ticket office\.<\/b> ([\s\S]*?)<\/p>/.exec(s);
+  const rest = /<p class="muted fit-note">([\s\S]*?)<\/p>/.exec(s);
   if (!office || !rest) throw new Error('hourPage: the notes beneath the tables not found');
   const officeText = office[1].replace(/ The indented rows take the office out of each side, less its quiet-end help, so the floor rows compare like with like\./, ' The “of whom” rows split it out of each side, so the floor rows compare like with like.');
   const m = /^(Cover weeks[^.]*\.)\s*<b>Fit<\/b> is one number for how closely the people on duty follow the trains through the day: 0 would be a perfect match, lower is better\.\s*([^.]*not an average of the scores shown\.)\s*([\s\S]*)$/.exec(rest[1].trim());
@@ -1090,7 +667,7 @@ function shiftPage(s, { T, P }) {
     <div class="p4n p4n-new"><b>${fresh.length}</b><span>${fresh.length === 1 ? 'is' : 'are'} new — nobody works ${fresh.length === 1 ? 'it' : 'them'} today</span></div>
   </div>
   ${fresh.length ? `<h2>The new ${fresh.length === 1 ? 'time' : 'times'} to learn</h2>
-  <div class="p4new${fresh.length >= 10 ? ' p4new-dense' : ''}" style="--n:${fresh.length <= 3 ? fresh.length : fresh.length === 4 ? 2 : fresh.length <= 6 ? 3 : fresh.length >= 10 ? Math.min(6, Math.ceil(fresh.length / 2)) : [4, 3, 5].find(c => fresh.length % c !== 1) ?? 4}">${fresh.map(r => `<div class="p4t"><span class="tt">${r.time}</span><span>${len(r.minutes)} · ${kind(r)} · ${when(r)}</span></div>`).join('')}</div>` : '<p class="p4none">Every shift time in this link is one somebody already works today.</p>'}
+  <div class="p4new${fresh.length >= 10 ? ' p4new-dense' : ''}" style="--n:${fresh.length <= 3 ? fresh.length : fresh.length === 4 ? 2 : fresh.length <= 6 ? 3 : fresh.length >= 10 ? Math.min(6, Math.ceil(fresh.length / 2)) : [4, 3, 5].find(c => fresh.length % c !== 1) ?? 4}">${fresh.map(r => `<div class="p4t p4t-${r.family === 'E' ? 'early' : 'late'}"><span class="tt">${r.time}</span><span>${len(r.minutes)} · ${kind(r)} · ${when(r)}</span></div>`).join('')}</div>` : '<p class="p4none">Every shift time in this link is one somebody already works today.</p>'}
   ${gone.length ? `<p class="p4gone"><b>No longer used:</b> ${gone.length} of today’s ${T.tableRows.length} shift times — ${gone.map(r => `<span class="tt">${r.time}</span>`).join(', ')}.</p>` : ''}`;
   s = must(s, /<div class="stack">[\s\S]*?<\/div>\s*<\/div>\s*(?=<h2>The duty table)/, `${learn}\n  `, 'the two tables above the duty table');
   // THE SHAPE OF A WEEK — restored (30 Sep 2026, "no important insight must be lost"). v2 moved four of the old table's
@@ -1177,7 +754,7 @@ function rulesPage(s, { T, P, meta }) {
     return `<div class="hl hl-${ok ? 'ok' : 'no'}"><div class="hl-k">${k}</div><div class="hl-v">${v}</div><div class="hl-l"><span class="mk mk-${ok ? 'ok' : 'no'}">${ok ? '✓' : '✕'}</span>${ok ? 'met' : 'not met'} · ${lim}</div><div class="hl-s">${sub}</div></div>`;
   };
   s = must(s, /<h2>Hard limits <span[\s\S]*?<\/span><\/h2>\s*<div class="check-rows">[\s\S]*?<\/div>\s*<\/div>\s*<\/div>\s*<\/div>\s*(?=<h2>The December 2026 rules)/,
-    `<h2>Hard limits <span class="muted" style="font-weight:400;font-size:10px">— met, or the rota cannot be run</span></h2>\n  <div class="hl-cards">${rows.map(card).join('')}</div>\n  `, 'the hard-limit rows');
+    `<h2>Hard limits <span class="muted">— met, or the rota cannot be run</span></h2>\n  <div class="hl-cards">${rows.map(card).join('')}</div>\n  `, 'the hard-limit rows');
   const rules = meta.designRules ?? [], failed = rules.filter(r => !r.ok && !r.waived), waived = rules.filter(r => !r.ok && r.waived);
   const pill = failed.length ? `<span class="rpill rpill-no">✕ ${meta.decMet} of ${meta.decOf} met — ${failed.length} not met, shaded below${waived.length ? `; ${waived.length} waived for this design` : ''}</span>`
     : `<span class="rpill rpill-ok">✓ ${meta.decMet} of ${meta.decOf} met${waived.length ? ` — the other ${waived.length === 1 ? 'one' : waived.length} waived for this design` : ''}</span>`;
@@ -1203,7 +780,7 @@ function fatiguePage(s, { T, P, meta }) {
     <div class="fc fc-info"><div class="fc-k">Standing — come with every weekly link</div><div class="fc-v">${st}</div><div class="fc-l">early starts at a 06:20 station, and a rotation that moves everyone one line a week · recorded, not counted</div></div>
   </div>`;
   s = must(s, MAST_END, `$1\n  ${cards}`, 'the fatigue page head');
-  s = must(s, /<p class="muted" style="margin:6px 0 4px">These are 25 roster patterns[\s\S]*?<\/p>/, '<p class="muted" style="margin:6px 0 4px">For each of the 25 patterns this table asks whether it is in the rotation, today and proposed, and how big it is. A design showing nothing is not thereby approved: this is guidance, not a fatigue risk assessment.</p>', 'the fatigue intro');
+  s = must(s, /<p class="muted">These are 25 roster patterns[\s\S]*?<\/p>/, '<p class="muted">For each of the 25 patterns this table asks whether it is in the rotation, today and proposed, and how big it is. A design showing nothing is not thereby approved: this is guidance, not a fatigue risk assessment.</p>', 'the fatigue intro');
   s = must(s, /<li>Avoidable tiring patterns found: [^<]*<\/li>/, '', 'the found-count bullet');
   // THE PLAIN NAME LEADS (owner, 30 Sep 2026): a manager reads "too little rest after a run of early starts", not
   // "FF8b"; the ORR's code, wording and category follow in small print, so nothing is lost for anyone checking.
@@ -1267,7 +844,7 @@ export function plainEdition(html, ctx) {
     .replace(/current working rules/g, 'December staffing rules')
     .replace(/<span class="muted">\(page 7\)<\/span>/g, '<span class="muted">(page 6)</span>');   // the rules page is page 6 here
   if (!coverHead) throw new Error('plainEdition: no cover head on page 1 of the technical sheet');
-  let out = head.replace('</style>', CSS + '</style>') + front({ ...ctx, pages, coverHead }) + appendix.join('') + methodPage({ ...ctx, pages }) + tail;
+  let out = head + front({ ...ctx, pages, coverHead }) + appendix.join('') + methodPage({ ...ctx, pages }) + tail;
   // THE KEYS SHOW THEIR COLOURS (pack polish, 1 Nov 2026). Pages 2 and 7 explain green, amber and red in their navy headers,
   // where every mark was white: the reader was told the colours and never shown them. Each mark sits on a small white
   // chip in its own colour, held to its word, and both keys bold the word, not the mark (page 7 bolded the mark alone).

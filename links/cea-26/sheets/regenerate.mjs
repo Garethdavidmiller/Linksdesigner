@@ -19,6 +19,7 @@ import { readFileSync, existsSync, readdirSync, copyFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { DAYS } from '../../../engine/design.js';
 import { STRAPS, BASES } from './fresh.mjs';
+import { keepSent } from '../../../tools/print.mjs';
 import { PACK_DIRS, today, weekdayFloorFit } from '../../../tools/report-data.mjs';
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));   // every path below is from the link's own folder
@@ -178,7 +179,8 @@ const only = process.argv.find(a => a.startsWith('--only='))?.slice(7);
 const ship = !process.argv.includes('--no-ship');
 const shipFiles = (base, fp, json, imp, dir = 'proposals') => { if (!ship) return;
     if (!PACK_DIRS.includes(dir)) throw new Error(`${base}: ${dir} is not one of the pack's folders (report-data.mjs PACK_DIRS)`);
-    copyFileSync(`${OUT}/${base}-${fp}.pdf`, `designs/${dir}/${base}-${fp}.pdf`); copyFileSync(`${OUT}/${json}`, `designs/${dir}/${base}.json`); copyFileSync(`${OUT}/${imp}`, `designs/${dir}/${base}-import.txt`); };
+    if (!keepSent(`${OUT}/${base}-${fp}.pdf`, `designs/${dir}/${base}-${fp}.pdf`)) return;   // the three go together
+    copyFileSync(`${OUT}/${json}`, `designs/${dir}/${base}.json`); copyFileSync(`${OUT}/${imp}`, `designs/${dir}/${base}-import.txt`); };
 let failed = 0, done = 0;
 // THE SHIPPED CELLS, FINGERPRINTED (25 Sep 2026). --check once printed "ok" for a proposal after fingerprinting
 // nothing. The cells that matter are the ones shipped beside its PDF (`<Name>-<CODE>.json`), so that is what is
@@ -227,7 +229,7 @@ for (const s of SUPPLIED) {
     // that says no two closing weeks fall together, or never two in a row, is held to the grid on both of the shortlist sheet's
     // readings: the most common Monday-to-Friday duty, and three or more weekdays at the 23:55 close. One that says it of 06:20
     // weeks is held to the plainest reading a colleague has, any weekday starting at 06:20, so a tie can never carry it. Lapping
-    // the rotation; a cover week is neither (shortlist-sheet.mjs → CLOSING WEEKS)
+    // the rotation; a cover week is neither (record/links-26/tooling/shortlist-sheet.mjs → CLOSING WEEKS)
     const apart = [...s.strap.matchAll(/\b(?:no|never) two (closing|06:20) weeks\b/g)].map(m => m[1]);
     if (apart.length) { const g = j.patterns ?? j, ks = Object.keys(g).sort((a, b) => a - b), WD = ['mon', 'tue', 'wed', 'thu', 'fri'];
         const timed = x => /^\d\d:\d\d-\d\d:\d\d$/.test(String(x));
@@ -266,7 +268,7 @@ if (!only) { const want = new Set(SUPPLIED.flatMap(s => { const base = `${s.dir 
 console.log(`\n${done} proposal${done === 1 ? '' : 's'}${failed ? `, ${failed} FAILED` : ''}`);
 // THE RULES REFERENCE (28 Sep 2026) is rendered by every full run, after the sheets, from the same rule code
 // (sheetRules and flexibleRules, both built on currentRules) and the same folder — so it can never describe a rule set the sheets beside it were not judged against.
-if (!checkOnly && !only) execFileSync('node', ['sheets/rules-sheet.mjs'], { stdio: 'inherit' });
+if (!checkOnly && !only) execFileSync('node', ['sheets/rules-sheet.mjs', ...process.argv.slice(2)], { stdio: 'inherit' });
 // A SHIPPED PDF THAT GIT DOES NOT TRACK IS NOT SHIPPED. `.gitignore` ignores every *.pdf, so `git add links/cea-26`
 // updates the PDFs already tracked and silently skips a NEW one; Weekend Capped's and Pinned Turns' PDFs sat on disk
 // for a day while their JSON and import files were on main (25 Sep 2026). This refuses to report success while any

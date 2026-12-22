@@ -2,15 +2,14 @@
 // the app's rendering rather than an imitation of it. Own CSS covers only what a sheet of paper needs.
 import { LINES, COVER_WEEKS, WORKING_LINES, CONTRACT_MINUTES, longDates, LINK_STARTS } from '../../../tools/link.mjs';
 import { writeFileSync } from 'node:fs';
-import { browser, styleLinks } from '../../../tools/print.mjs';
+import { browser, fitPages, styleLinks } from '../../../tools/print.mjs';
 import { classifyShift, DAYS, hmFromHours, dutyMinutes, startMinutes, endMinutes, MAX_CONSECUTIVE_WORKED_DAYS, family, folderStats, weekdayFit, fitCmp } from '../../../tools/report-data.mjs';
 import { TODAY } from '../../../engine/today.js';
 import { freshMeta, freshWords } from './fresh.mjs';
-import { soloEdition } from './solo.mjs';
 import { plainEdition } from './plain.mjs';
 import { draftEdition } from './draft.mjs';
 
-const SHEETS = new URL('./', import.meta.url), ICON = new URL('styles/icon-192.png', SHEETS).href;
+const SHEETS = new URL('./', import.meta.url);
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const DAY_LABEL = { sun:'Sun', mon:'Mon', tue:'Tue', wed:'Wed', thu:'Thu', fri:'Fri', sat:'Sat' };
 const hm = min => `${Math.floor(min/60)}h ${String(min%60).padStart(2,'0')}m`;
@@ -168,7 +167,7 @@ export async function renderPdf(D, out) {
   const rosStatus = v => v === null ? null : (v > 13 ? 'present' : 'clear');
   // Plain edition: a factor that applies to NEITHER link (night shifts, nothing before 05:00) is one line under the
   // table, not a row of blanks — nine of twenty-five rows read as empty to a manager. The technical edition keeps them.
-  const PLAIN = FRESH && !process.env.TECH;
+  const PLAIN = FRESH;
   const tOf = r => T.fatigue.results.find(x => x.code === r.code && x.title === r.title);
   const naBoth = r => PLAIN && r.status === 'n/a' && tOf(r)?.status === 'n/a';
   const naGroups = [...new Set(P.fatigue.results.filter(naBoth).map(r => r.family))].map(f => `${f.toLowerCase()} (${P.fatigue.results.filter(r => naBoth(r) && r.family === f).map(r => r.code).join(', ')})`);
@@ -423,100 +422,10 @@ export async function renderPdf(D, out) {
 </section>
 `;
   let html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>${esc(meta.identity.name)} (${esc(meta.identity.code)}) — proposed new CEA link, from ${esc(LINK_STARTS)}</title>
-${styleLinks(SHEETS)}
-<style>
-@page { size: A4; margin: 11mm; }   /* even all round: the bottom was 13mm and the footer rule sat 26mm up on a page whose content starts 11mm down */
-html, body { background: white !important; color: var(--text-dark); padding: 0 !important; margin: 0; font-family: var(--font-sans); font-size: 10.5px; line-height: 1.4; }
-/* 273mm of a 275mm printable height: 2mm of slack keeps a rounding error from spilling a ninth page, and no more (it was 270mm, the rest of the room empty above the footer) */
-.page { page-break-after: always; position: relative; min-height: 273mm; }
-.page:last-child { page-break-after: auto; }
-.mast { background: var(--primary-blue); color: white; padding: 18px 22px 16px; border-bottom: 4px solid var(--accent-gold); border-radius: var(--radius); display: flex; gap: 16px; align-items: center; }
-.mast img { width: 44px; height: 44px; border-radius: 10px; }
-.mast .eyebrow { color: var(--accent-gold); font-size: 10px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; }
-.mast h1 { margin: 2px 0 2px; font-size: 22px; font-weight: 800; color: white; letter-spacing: -.2px; }
-.mast .sub { color: rgba(255,255,255,.78); font-size: 11.5px; }
-.mast .meta { color: rgba(255,255,255,.55); font-size: 9.5px; margin-top: 4px; }
-.cover .mast { padding: 20px 28px 16px; border-radius: 14px; }
-.cover .mast h1 { font-size: 30px; }
-.ident { display: grid; grid-template-columns: 1.35fr 1fr; gap: 0; margin: 14px 0 0; border: 2px solid var(--accent-gold); border-radius: var(--radius); overflow: hidden; }
-.ident-main { background: var(--accent-gold); color: var(--primary-blue); padding: 14px 18px; }
-.ident-eyebrow { font-size: 9.5px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; opacity: .75; }
-.ident-name { font-size: 30px; font-weight: 900; letter-spacing: -.5px; line-height: 1.05; margin-top: 2px; }
-.ident-strap { font-size: 11.5px; font-weight: 600; margin-top: 4px; }
-.ident-side { padding: 10px 14px; background: white; display: flex; flex-direction: column; justify-content: center; gap: 3px; }
-.ident-row { display: grid; grid-template-columns: 62px 1fr; gap: 8px; font-size: 9.5px; align-items: baseline; }
-.ident-k { font-size: 8.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .4px; color: var(--text-light); }
-.ident-v { color: var(--text-dark); } .ident-v.tt { font-weight: 800; color: var(--primary-blue); font-size: 11px; }
-.strip { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 4px 8px; padding: 6px 12px; background: var(--surface-sunken); border-radius: var(--radius); } .strip .sum-chip { padding: 2px 7px; }
-.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0; }
-.tile { border-left: 4px solid var(--accent-gold); background: var(--surface-sunken); padding: 8px 12px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
-.tile b { display: block; font-size: 22px; font-weight: 800; color: var(--primary-blue); letter-spacing: -.3px; }
-.tile .l { display: block; font-size: 11px; font-weight: 600; color: var(--text-dark); margin-top: 2px; }
-.tile .s { display: block; font-size: 9.5px; color: var(--text-mid); margin-top: 2px; }
-h2 { font-size: 14px; color: var(--primary-blue); margin: 13px 0 5px; font-weight: 800; }
-.rules td, .rules th { padding: 2px 6px; }
-h3 { font-size: 11.5px; color: var(--primary-blue); margin: 12px 0 4px; font-weight: 700; }
-p { margin: 4px 0 8px; } .muted { color: var(--text-mid); font-weight: 400; }
-.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .cols.duty { grid-template-columns: 62% 1fr; gap: 14px; } .dutyt td, .dutyt th { padding: 2px 6px; } .bb-dense .dutyt td { padding: 1px 6px; font-size: 9px; line-height: 1.3; } .bb-dense p.muted { font-size: 9.5px; line-height: 1.35; } .ef-tight .dutyt td { padding: 0 6px; line-height: 1.2; } .ef-tight p.muted { font-size: 9px; line-height: 1.3; }
-.xx-tight .dutyt td { padding: 0 5px; font-size: 8px; line-height: 1.1; } p.p8note { font-size: 9px; line-height: 1.35; } .cols.duty.split { grid-template-columns: 1fr; } .dsplit { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; } .dsplit .dutyt td { white-space: nowrap; } .xx-tight .dutyt td .muted { font-size: 7.5px; } .changed td:nth-child(4) { width: 34%; } .stack { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
-table.t { border-collapse: collapse; width: 100%; font-size: 10px; }
-table.t th, table.t td { padding: 3px 6px; border-bottom: 1px solid var(--border-light); text-align: left; vertical-align: top; }
-table.t th { background: var(--surface-sunken); color: var(--text-mid); font-size: 9px; text-transform: uppercase; letter-spacing: .3px; }
-table.t td.num, table.t th.num { text-align: right; font-variant-numeric: tabular-nums; }
-.tt { font-variant-numeric: tabular-nums; white-space: nowrap; }
-td.up { background: color-mix(in srgb, var(--success-green) 10%, white); } td.down { background: color-mix(in srgb, var(--warning-amber) 14%, white); }
-.delta { color: var(--text-mid); font-size: 9px; margin-left: 4px; } tr.gone td { color: var(--text-light); text-decoration: line-through; }
-/* NOTHING WIDER THAN THE PAGE (4 Oct 2026). Chromium prints a document that overflows the page width shrunk to fit — the whole
-   document, by the overflow — so the app's 62px day cells (link-designer.css) made a 727px grid on a 711px page and every sheet printed at
-   97.8%, while a 732px line on four sheets printed those at 97.1%: two sizes of type in one folder. 56px holds two five-character
-   times with room; the column's share of the table's width is unchanged because the table is still 100% wide. */
-.print-grid { min-width: 0; width: 100%; } .print-grid .shift-cell { height: 20px; min-width: 56px; }
-.print-grid .shift-cell-btn { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 8.5px; font-weight: 700; line-height: 1.15; border: 0; padding: 0 2px; }
-.print-grid .pos-num { font-size: 9px; font-weight: 700; color: var(--text-mid); width: 26px; } .print-grid .cov-foot-label { white-space: nowrap; }   /* "On duty" was the one label in the column that wrapped */
-.print-grid thead th { position: static; padding: 4px 3px; font-size: 9px; } .print-grid th.col-total { width: 56px; min-width: 56px; }
-.print-grid td.tot-cell { font-size: 9px; padding: 0 3px; } .cov-foot { font-weight: 800; color: var(--text-dark); } .cov-sub { display: block; font-weight: 500; font-size: 8px; color: var(--shift-spare-text); }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; } .legend > span { white-space: nowrap; } .legend .muted { white-space: normal; flex-basis: 100%; }
-.legend-x { font-size: 9.5px; color: var(--text-mid); margin-top: 6px; } .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; }
-.t.rules tr.rule-miss td { background: color-mix(in srgb, var(--warning-amber) 12%, white); } .t.rules tr.rule-miss td:nth-child(3) { font-weight: 700; } ul.oq-list { margin: 4px 0 0 18px; padding: 0; font-size: 10px; line-height: 1.45; } ul.oq-list li { margin: 2px 0; } .t.glance { margin-top: 8px; } .t.glance td:nth-child(3) { font-weight: 700; } .ident-row.ident-minor .ident-k, .ident-row.ident-minor .ident-v { font-size: 8.5px; color: var(--text-mid); font-weight: 400; } .t.glance td.prop.better { background: color-mix(in srgb, var(--success-green, #2e7d32) 12%, white); } .t.glance td.prop.worse { background: color-mix(in srgb, var(--warning-amber) 16%, white); } .t.dutyt tr.grp th { text-align: center; border-bottom: 1px solid var(--border-light); } .t.rules td.today-v { color: var(--text-mid); } .tiers .tier:first-child ul { list-style: none; padding-left: 2px; } .t.standings td.nm { white-space: nowrap; } .t.standings th.grp { text-align: center; } .legend { margin-top: 10px; } .t.standings { font-size: 9px; } .t.standings td, .t.standings th { padding: 3px 5px; } .t.standings tr.here td { background: color-mix(in srgb, var(--accent-gold) 22%, white); font-weight: 700; } .t.standings tr.today td { border-top: 2px solid var(--border-light); color: var(--text-mid); } .cov-heat { border-collapse: collapse; width: 100%; } .cov-heat th, .cov-heat td { border: 1px solid var(--border-light); text-align: center; } .cov-heat-cell { height: 20px; min-width: 0; font-size: 9px; } .cov-heat--dense .cov-heat-cell, .cov-heat--dense tr:has(> .floor-day) .cov-heat-cell { height: 11px; font-size: 7.5px; } tr:has(> .office-day) .cov-heat-cell, tr:has(> .floor-day) .cov-heat-cell { height: 13px; font-size: 8px; } tr:has(> .office-day) th, tr:has(> .floor-day) th { font-size: 8px; color: var(--text-mid); } tr:has(> .office-day) .cov-fit, tr:has(> .floor-day) .cov-fit { font-size: 8px; } .cov-heat-day { text-align: left !important; padding: 0 8px 0 6px; white-space: nowrap; font-size: 9px; } .cov-heat--dense .cov-heat-day { font-size: 7.5px; line-height: 1.05; }
-.check-row { font-size: 10.5px; padding: 4px 9px; } .check-rows { gap: 3px; } p.oq { font-size: 10px; line-height: 1.36; }
-table.ff { border-collapse: collapse; width: 100%; font-size: 9.5px; } table.ff td { padding: 2px 6px; border-bottom: 1px solid var(--border-light); vertical-align: top; } table.ff th { text-align: left; font-size: 9px; text-transform: uppercase; color: var(--text-mid); background: var(--surface-sunken); padding: 4px 6px; }
-.ff-code { font-weight: 800; color: var(--primary-blue); white-space: nowrap; width: 38px; } .ff-fam { display: inline; font-size: 8.5px; color: var(--text-light); margin-left: 6px; }
-.ff-st { white-space: nowrap; font-weight: 700; width: 108px; }
-.ff-alt { display: block; font-size: 8.5px; font-weight: 600; margin-top: 1px; } .ff-present { color: color-mix(in srgb, var(--warning-amber) 55%, black); } .ff-clear { color: color-mix(in srgb, var(--success-green) 80%, black); } .ff-standing { color: var(--text-mid); } .ff-n\\/a { color: var(--text-light); font-weight: 400; }
-tr.ff-present td { background: color-mix(in srgb, var(--warning-amber) 8%, white); }
-pre.imp { font-size: 7.4px; line-height: 1.35; background: var(--surface-sunken); padding: 8px 10px; border-radius: var(--radius-sm); font-family: ui-monospace, Menlo, Consolas, monospace; white-space: pre; margin: 0; }
-.foot-id b { color: var(--primary-blue); }
-.foot { position: absolute; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; font-size: 8.5px; color: var(--text-light); border-top: 1px solid var(--border-light); padding-top: 4px; }
-.callout { border-left: 3px solid var(--accent-gold); background: var(--surface-sunken); padding: 7px 12px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 6px 0; }
-.callout.warn { border-left-color: var(--warning-amber); margin-top: 6px; }
-.rule-list td:first-child { width: 46%; }
-.kept td:nth-child(1) { width: 38%; } .kept td:nth-child(2), .kept td:nth-child(3) { width: 24%; white-space: nowrap; } .kept td:nth-child(4) { display: none; } .kept th:nth-child(4) { display: none; }
-.changed td:nth-child(1) { width: 36%; } .changed td.num { width: 12%; } .changed td.num { white-space: nowrap; }
-.alts td, .alts th { white-space: nowrap; padding: 3px 8px; } .alts td:first-child { white-space: normal; width: 42%; }
-.alts-dense td, .alts-dense th { padding: 0 5px; font-size: 8px; line-height: 1.18; }
-.alts { margin-top: 2px; } .alts td:first-child { width: 38%; }
-.tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } .tier { border-top: 3px solid var(--primary-blue); } .tier:nth-child(2) { border-top-color: var(--accent-gold); } .tier:nth-child(3) { border-top-color: var(--border-mid); }
-.toc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px 12px; font-size: 9px; color: var(--text-mid); margin: 8px 0 0; } .toc b { color: var(--primary-blue); margin-right: 4px; }
-.gloss { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 18px; font-size: 9.5px; line-height: 1.38; color: var(--text-mid); } .gloss b { color: var(--text-dark); }
-.evid tbody tr:nth-child(even) td, .alts tbody tr:nth-child(even) td, .rules tbody tr:nth-child(even) td, .kept tbody tr:nth-child(even) td, .changed tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--surface-sunken) 55%, white); }
-.ff-fam.chip { display: inline-block; font-size: 8px; padding: 0 6px; border-radius: 8px; background: var(--surface-sunken); color: var(--text-mid); margin-left: 6px; vertical-align: 1px; }
-.callout.plain { margin-top: 4px; } .tier { background: var(--surface-sunken); border-radius: var(--radius-sm); padding: 8px 10px; font-size: 9.5px; } .tier-k { font-weight: 800; color: var(--primary-blue); font-size: 9px; text-transform: uppercase; letter-spacing: .3px; margin-bottom: 4px; } .tier ul { margin: 0; padding-left: 14px; } .tier li { margin: 2px 0; }
-.evid td:first-child { width: 34%; } .evid td:last-child { width: 22%; white-space: nowrap; } .evid td { font-size: 9.5px; } ul.cannot { margin: 2px 0 4px; padding-left: 16px; font-size: 9.6px; line-height: 1.38; } ul.cannot li { margin: 1px 0; } .frame h2 { margin-top: 11px; } .frame p { margin: 3px 0 6px; }
-.method-cols { column-count: 2; column-gap: 18px; } .method-cols p { margin-top: 0; } .paste { margin-top: 10px; } .paste p { margin: 0; }
-.print-grid th.col-turns { width: 40px; min-width: 40px; } .print-grid td.tot-one { font-weight: 800; color: var(--primary-blue); }
-.print-grid tr.min-row td { font-size: 8px; color: var(--text-dark); border-top: 1px solid var(--border-light); padding-top: 1px; }   /* text-mid on the sunken band was the faintest figure on the sheet */ .print-grid tr.min-row .tot-avg { font-weight: 700; color: var(--text-dark); }
-.print-grid td.cell-changed .shift-cell-btn { box-shadow: inset 0 0 0 2px var(--primary-blue); } .legend i.i-changed { background: white; box-shadow: inset 0 0 0 2px var(--primary-blue); }
-.tiles.head5 { grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 6px 0 8px; } .head5 .tile { padding: 7px 9px; } .head5 .tile .q { display: block; font-size: 8.2px; font-weight: 800; text-transform: uppercase; letter-spacing: .35px; color: var(--text-mid); line-height: 1.2; min-height: 20px; } .head5 .tile b { font-size: 19px; margin-top: 1px; } .head5 .tile .l { font-size: 9.2px; } .head5 .tile .s { font-size: 8.3px; line-height: 1.3; }
-.readhint { font-size: 9.5px; color: var(--text-mid); margin: 8px 0 0; line-height: 1.4; } .readhint b { color: var(--text-dark); }
-.lineage { font-size: 9px; color: var(--text-mid); margin: 8px 0 0; line-height: 1.35; } .lineage b { color: var(--text-dark); }
-.read .row { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; padding: 7px 0 6px; border-bottom: 1px solid var(--border-light); } .read .row h3 { margin: 0; font-size: 11.5px; color: var(--primary-blue); } .read .row .q { font-size: 8.2px; font-weight: 800; text-transform: uppercase; letter-spacing: .35px; color: var(--text-mid); } .read .row p { margin: 2px 0 0; font-size: 9px; line-height: 1.36; color: var(--text-mid); } .read .row p b { color: var(--text-dark); } .read .row p.where { font-size: 8.5px; margin-top: 3px; } .read .row p.extra { margin-top: 5px; }
-.scale { position: relative; height: 10px; margin: 16px 8px 0; background: var(--surface-sunken); border-radius: 5px; } .scale .m { position: absolute; top: -3px; width: 8px; height: 16px; margin-left: -4px; border-radius: 3px; } .m-this { background: var(--primary-blue); z-index: 3; } .m-today { background: white; border: 2px solid var(--text-mid); width: 10px; height: 10px; top: 0; margin-left: -5px; border-radius: 50%; z-index: 2; box-sizing: border-box; } .m-best { background: var(--accent-gold); width: 4px; margin-left: -2px; } .m-worst { background: var(--border-mid); width: 4px; margin-left: -2px; }
-.scale-lab { display: flex; justify-content: space-between; font-size: 8px; color: var(--text-mid); margin: 3px 4px 0; } .scale-key { font-size: 8.4px; color: var(--text-mid); margin-top: 3px; display: flex; flex-wrap: wrap; gap: 1px 10px; } .scale-key i { display: inline-block; position: static; width: 8px; height: 8px; margin: 0 4px 0 0; vertical-align: -1px; border-radius: 2px; } .scale-key i.m-today { width: 8px; height: 8px; border-radius: 50%; }
-.cov-fit, .cov-fit-h { width: 34px; min-width: 34px; font-size: 8.5px; font-weight: 700; color: var(--primary-blue); border-left: 2px solid var(--border-mid) !important; font-variant-numeric: tabular-nums; } .cov-fit-h { font-weight: 800; text-transform: uppercase; letter-spacing: .3px; color: var(--text-mid); }
-</style></head><body>
+${styleLinks(SHEETS, ['satin.css', 'proposal.css'])}</head><body>
 
 <section class="page cover">
-  <div class="mast"><img src="${ICON}" alt=""><div><div class="eyebrow">Marylebone Roster · Link Designer</div><h1>Proposed new CEA link</h1>
+  <div class="mast"><div><div class="eyebrow">Marylebone Roster · Link Designer</div><h1>Proposed new CEA link</h1>
   <div class="sub">${meta.sub1 ?? (BB ? 'A 24-line link built from the December 2026 staffing rules and judged on the ORR fatigue factors — nothing carried over from today’s roster except the rules' : B2 ? 'The December 2026 timetable rules with no duty over 8h40 and the ticket office written in — two 14:00–22:30 turns a day Monday to Saturday, two 13:30–22:00 on a Sunday — judged on the ORR fatigue factors' : EF ? 'A 24-line link built from the December 2026 staffing rules with no duty over 8h40, judged on the ORR fatigue factors — nothing carried over from today’s roster except the rules' : PT ? (P2 ? 'The owner’s pinned turns of 25 September 2026 with every other time rewritten onto the quarter hour, each day fitted to the December 2026 timetable and proven the closest such fit' : 'Today’s roster, widened to 24 people, built to the owner’s pinned turns of 25 September 2026, the rest of each day fitted to the December 2026 timetable') : Q2 ? 'The existing 20-line link, widened to 24 people, with the closing turn at 15:45 and Saturday and Sunday rebuilt so that nothing runs over 8h40 — the same shape of week, one more cover cycle' : QT ? 'The existing 20-line link, widened to 24 people, with the closing turn starting at 15:45 — the same shape of week, one more cover cycle, and one turn a little longer to keep the contract' : 'The existing 20-line link, widened to 24 people — the same turns, the same shape of week, one more cover cycle')}</div>
   <div class="meta">${meta.metaLine ?? `${prepared} · built for the December 2026 timetable and assessed by the workspace's own rule modules (Marylebone Roster v${TODAY.appVersion}) · figures on this page are computed, not typed`}</div></div></div>
   <div class="ident"><div class="ident-main"><div class="ident-eyebrow">Proposal</div><div class="ident-name">${esc(meta.identity.name)}</div><div class="ident-strap">${esc(meta.identity.strap)}</div></div>
@@ -573,9 +482,9 @@ pre.imp { font-size: 7.4px; line-height: 1.35; background: var(--surface-sunken)
 ${readHtml}${frameHtml}
 <section class="page">
   <div class="mast"><div><div class="eyebrow">The rotation</div><h1>The ${LINES}-line link</h1><div class="sub">Sunday to Saturday per line; everyone moves down one line each week and line ${LINES} goes back to line 1. Hours and days at the right, cover beneath.</div></div></div>
-  <div style="margin-top:10px">${gridHtml(P.patterns, LINES, P.totals, P.daily, { spare: COVER_WEEKS, avgEx: hmFromHours(P.hours.exSunday), avgAll: hmFromHours(P.hours.all), avgDays: P.totals.daysAverage.toFixed(2), changed: meta.changed ? new Set(meta.changed.cells) : null })}</div>
-  <div class="legend"><span><i class="lg-early" style="background:color-mix(in srgb, var(--shift-early-fill) 16%, white)"></i>Early turns</span><span><i class="lg-late" style="background:color-mix(in srgb, var(--shift-late-fill) 16%, white)"></i>Late turns</span><span><i class="lg-cover" style="background:color-mix(in srgb, var(--accent-gold) 22%, white)"></i>Cover (spare) week — four duties Monday to Saturday, any turn; its Sunday can be overtime</span><span><i class="lg-rd" style="background:var(--surface-sunken);border:1px solid var(--border-mid)"></i>Rest day</span>${meta.changed ? `<span><i class="i-changed"></i>Changed against <em>${esc(meta.changed.parent.name)}</em> (${esc(meta.changed.parent.code)}) — ${meta.changed.cells.length} cell${meta.changed.cells.length === 1 ? '' : 's'} on ${meta.changed.lines} line${meta.changed.lines === 1 ? '' : 's'}</span>` : ''}<span class="muted">Mon–Sat hours average ${hmFromHours(P.hours.exSunday)} over ${LINES} lines, a cover week counted as a contracted week · days worked average over the ${WORKING_LINES} working lines · All week: grey = no Sunday duty · Turns: distinct clock times Monday to Friday, <b>bold</b> where the week is one turn (one clock time Mon–Fri and one early-or-late family across every worked day — the page 1 figure) · Minutes: duty minutes per day, and Mon–Sat is the contract (${WORKING_LINES} × 35h = ${CONTRACT_MINUTES.toLocaleString('en-GB')})</span></div>
-  <h2 style="margin-top:14px">The words on this page</h2>
+  <div>${gridHtml(P.patterns, LINES, P.totals, P.daily, { spare: COVER_WEEKS, avgEx: hmFromHours(P.hours.exSunday), avgAll: hmFromHours(P.hours.all), avgDays: P.totals.daysAverage.toFixed(2), changed: meta.changed ? new Set(meta.changed.cells) : null })}</div>
+  <div class="legend"><span><i class="lg-early"></i>Early turns</span><span><i class="lg-late"></i>Late turns</span><span><i class="lg-cover"></i>Cover (spare) week — four duties Monday to Saturday, any turn; its Sunday can be overtime</span><span><i class="lg-rd"></i>Rest day</span>${meta.changed ? `<span><i class="i-changed"></i>Changed against <em>${esc(meta.changed.parent.name)}</em> (${esc(meta.changed.parent.code)}) — ${meta.changed.cells.length} cell${meta.changed.cells.length === 1 ? '' : 's'} on ${meta.changed.lines} line${meta.changed.lines === 1 ? '' : 's'}</span>` : ''}<span class="muted">Mon–Sat hours average ${hmFromHours(P.hours.exSunday)} over ${LINES} lines, a cover week counted as a contracted week · days worked average over the ${WORKING_LINES} working lines · All week: grey = no Sunday duty · Turns: distinct clock times Monday to Friday, <b>bold</b> where the week is one turn (one clock time Mon–Fri and one early-or-late family across every worked day — the page 1 figure) · Minutes: duty minutes per day, and Mon–Sat is the contract (${WORKING_LINES} × 35h = ${CONTRACT_MINUTES.toLocaleString('en-GB')})</span></div>
+  <h2>The words on this page</h2>
   <div class="gloss">
     <div><b>Link</b> — the whole rota: ${LINES} weeks laid out as ${LINES} lines. Everyone works line 1, then line 2, and so on round the wheel; the link needs ${LINES} people.</div>
     <div><b>Line</b> — one week of the pattern, Sunday to Saturday. You move down a line each week, and line ${LINES} goes back to line 1.</div>
@@ -621,7 +530,7 @@ ${readHtml}${frameHtml}
   ${RULES ? `<h2>${BB ? "The duty table — the December 2026 duty-table default, beside today's" : "The duty table — the December 2026 timetable rules under 8h40, beside today's"}</h2>
   <div class="cols bb-dense${EF ? ' ef-tight' : ''}"><div><table class="t dutyt"><thead><tr><th>December 2026 turn</th><th class="num">Wk</th><th class="num">Sat</th><th class="num">Sun</th></tr></thead><tbody>${P.tableRows.map(x => `<tr><td class="tt">${x.time}<span class="muted"> ${hm(x.minutes)} · ${classifyShift(x.time)==='early'?'Early':'Late'}</span></td><td class="num">${x.weekday||''}</td><td class="num">${x.sat||''}</td><td class="num">${x.sun||''}</td></tr>`).join('')}</tbody></table></div>
   <div><table class="t dutyt"><thead><tr><th>Today's turn <span class="muted">(none is reused)</span></th><th class="num">Wk</th><th class="num">Sat</th><th class="num">Sun</th></tr></thead><tbody>${T.tableRows.map(x => `<tr><td class="tt muted">${x.time}<span class="muted"> ${hm(x.minutes)}</span></td><td class="num muted">${x.weekday||''}</td><td class="num muted">${x.sat||''}</td><td class="num muted">${x.sun||''}</td></tr>`).join('')}</tbody></table></div></div>
-  <div class="cols bb-dense${EF ? ' ef-tight' : ''}" style="margin-top:6px">${BB ? `<p class="muted" style="margin:0">Read the December 2026 duty table in three blocks: eleven turns Monday to Saturday alike, Saturday's own two (a later 08:30 morning body for its 10:00 peak, and one late spent on a fourth closer), and Sunday's six for its 07:15–23:25 window. Openers stagger by their finish and closers by their start so nobody hands over a cliff; there are only two morning arrival times; and 50 of the 54 start and finish instances sit on :00, :15, :30 or :45 — Saturday's four openers and four closers make a fully quarter-hour day arithmetically impossible.</p>
+  <div class="cols bb-dense${EF ? ' ef-tight' : ''}">${BB ? `<p class="muted" style="margin:0">Read the December 2026 duty table in three blocks: eleven turns Monday to Saturday alike, Saturday's own two (a later 08:30 morning body for its 10:00 peak, and one late spent on a fourth closer), and Sunday's six for its 07:15–23:25 window. Openers stagger by their finish and closers by their start so nobody hands over a cliff; there are only two morning arrival times; and 50 of the 54 start and finish instances sit on :00, :15, :30 or :45 — Saturday's four openers and four closers make a fully quarter-hour day arithmetically impossible.</p>
   <p class="muted" style="margin:0">06:20–13:30 is the one short early; every other early (8h25–9h30) is longer than every late (7h15–8h10), which is the lever against unpopular lates. None of the 19 turns is a time people work today — that is the whole difference between this family and <i>Same Turns</i>, and it is the question to put to the room rather than to the tool.</p>` : `<p class="muted" style="margin:0">Read the table in three blocks: ${ef.monSat} turns Monday to Saturday alike${ef.wkOnly ? ` (and ${ef.wkOnly} the weekday keeps to itself)` : ''}, Saturday's own ${ef.satOwn}, and Sunday's ${ef.sunOwn} for its 07:15–23:25 window. Openers stagger by their finish and closers by their start so nobody hands over a cliff. ${ef.onQ} of the ${ef.instances} start and finish instances sit on :00, :15, :30 or :45; the ${ef.off.length} that do not (${ef.off.join(', ')}) are what four distinct opener finishes cost under a cap that leaves the long earlies about twenty minutes of room — <i>By the Book</i> has three such times.</p>
   <p class="muted" style="margin:0">${ef.shortEarly.time} is the one short early; every other early (${ef.longRange}) is longer than every late (${ef.lateRange}) — the lever against unpopular lates, at the only size the cap allows: the shortest long early is ${ef.gap} minutes longer than the longest late, where <i>By the Book</i> had fifteen and an hour on average. ${ef.sharedToday.length ? `${ef.sharedToday.length} of the ${ef.rows} turns ${ef.sharedToday.length === 1 ? 'is a time' : 'are times'} people work today (${ef.sharedToday.join(', ')})` : `None of the ${ef.rows} turns is a time people work today`} — the same trade as <i>By the Book</i>, and the question to put to the room rather than to the tool.</p>`}</div>`
   : `<h2>${meta.dutyHeading ? meta.dutyHeading : PT ? "The duty table — the brief's pins, the rest fitted to the timetable" : Q2 ? "The duty table — today's times, the closer at 15:45, Saturday and Sunday rebuilt" : QT ? "The duty table — today's times, the closer at 15:45" : "The duty table, in today's times"}</h2>
@@ -639,7 +548,7 @@ ${readHtml}${frameHtml}
 
 <section class="page">
   <div class="mast"><div><div class="eyebrow">Cover against the service</div><h1>People on duty, hour by hour</h1><div class="sub">Cover today and proposed against the measured December 2026 timetable (arrivals and departures, weighted by train length). A darker orange hour carries more of the day's traffic.</div></div></div>
-  <p class="muted" style="margin:6px 0 2px">How to read it: each blue ${FRESH ? 'square' : 'cell'} is the number of people on duty at any point in that hour (a handover inside the hour counts both people) (darker blue = more people). The orange row is the timetable — ${FRESH ? 'the train carriages arriving and leaving in that hour, which is how busy it is' : 'how much of the day\'s trains that hour carries'} (darker orange = busier). Read the columns top to bottom: cover should be thickest where the orange is darkest. The <b>fit</b> figure at the right end of each row scores that match for the whole day.</p>
+  <p class="muted howto">How to read it: each blue ${FRESH ? 'square' : 'cell'} is the number of people on duty at any point in that hour (a handover inside the hour counts both people) (darker blue = more people). The orange row is the timetable — ${FRESH ? 'the train carriages arriving and leaving in that hour, which is how busy it is' : 'how much of the day\'s trains that hour carries'} (darker orange = busier). Read the columns top to bottom: cover should be thickest where the orange is darkest. The <b>fit</b> figure at the right end of each row scores that match for the whole day.</p>
   ${['weekday','sat','sun'].map(cls => { const win = cls==='sun' ? [7,23] : [6,23]; const shut = cls==='sun' ? 23 : 24;
     const name = cls==='weekday'?'Monday to Friday':cls==='sat'?'Saturday':'Sunday';
     const gT = cls==='weekday' ? weekdayGroups(T.hourly, T.fits) : [{ days:[cls], hours: T.hourly[cls].hours }];
@@ -653,16 +562,16 @@ ${readHtml}${frameHtml}
     const lab = (who, g, n) => n === 1 ? who : `${who} ${groupLabel(g.days)}`;
     const varies = cls==='weekday' && (gT.length > 1 || gP.length > 1 || fT.length > 1 || fP.length > 1);
     const split = (A, f) => heatRow('&nbsp;&nbsp;of whom ticket office', A.office.days[oDay].office, max, 'office-day', '') + f.map(g => heatRow(`&nbsp;&nbsp;of whom on the floor${f.length > 1 ? ' ' + groupLabel(g.days) : ''}`, g.hours, max, 'floor-day', A.office.days[g.days[0]].fit)).join('');
-    return `<h2>${name} <span class="muted" style="font-weight:400;font-size:10px">${FRESH ? 'staffed' : 'window'} ${cls==='sun'?'07:15–23:25':'06:20–23:55'}${varies ? ' · one row per distinct weekday' : ''}</span></h2><table class="cov-heat${varies ? ' cov-heat--dense' : ''}">${hourHead()}${gT.map(g => heatRow(lab('Today', g, gT.length), g.hours, max, '', T.fits[g.days[0]])).join('')}${split(T, fT)}${gP.map(g => heatRow(lab('Proposed', g, gP.length), g.hours, max, '', P.fits[g.days[0]])).join('')}${split(P, fP)}${demandRow('Dec 2026 traffic', D.demand.profile[cls].cars, D.demand.peak, D.demand.bucket, shut)}</table>`; }).join('')}
-  <p class="muted" style="margin-top:8px"><b>Ticket office.</b> ${officeNote} The indented rows take it out of each side, so the floor rows compare like with like.</p>
-  <p class="muted" style="margin-top:6px">Spare cover is not in these figures — a cover week carries no times, so the rows are a floor. <b>Fit</b> is one number for how closely the people on duty follow the trains through the day: 0 would be a perfect match, lower is better, and today's link scores what it scores. (For the record: the squared gap between each hour's share of the day's traffic and its share of the cover, inside the day's window, measured on duty minutes — so an hour a duty only touches counts in proportion; the cells above count heads.) It is the measure the searched tables were chosen on, and the fit of the average weekday is the <i>Wk fit</i> on page 9. ${meta.sundayNote}</p>
+    return `<h2>${name} <span class="muted">${FRESH ? 'staffed' : 'window'} ${cls==='sun'?'07:15–23:25':'06:20–23:55'}${varies ? ' · one row per distinct weekday' : ''}</span></h2><table class="cov-heat${varies ? ' cov-heat--dense' : ''}">${hourHead()}${gT.map(g => heatRow(lab('Today', g, gT.length), g.hours, max, '', T.fits[g.days[0]])).join('')}${split(T, fT)}${gP.map(g => heatRow(lab('Proposed', g, gP.length), g.hours, max, '', P.fits[g.days[0]])).join('')}${split(P, fP)}${demandRow('Dec 2026 traffic', D.demand.profile[cls].cars, D.demand.peak, D.demand.bucket, shut)}</table>`; }).join('')}
+  <p class="muted office-note"><b>Ticket office.</b> ${officeNote} The indented rows take it out of each side, so the floor rows compare like with like.</p>
+  <p class="muted fit-note">Spare cover is not in these figures — a cover week carries no times, so the rows are a floor. <b>Fit</b> is one number for how closely the people on duty follow the trains through the day: 0 would be a perfect match, lower is better, and today's link scores what it scores. (For the record: the squared gap between each hour's share of the day's traffic and its share of the cover, inside the day's window, measured on duty minutes — so an hour a duty only touches counts in proportion; the cells above count heads.) It is the measure the searched tables were chosen on, and the fit of the average weekday is the <i>Wk fit</i> on page 9. ${meta.sundayNote}</p>
   <div class="callout"><b>Reading it.</b> ${meta.coverCallout ? meta.coverCallout : `${RULES ? 'The table’s times were searched against this curve on a five-minute grid, so the cover follows the traffic as closely as the day’s fixed minutes allow. ' : ''}The proposal raises the whole day rather than reshaping it, which is what the December 2026 timetable brief asked for — the station rosters posts (ticket office, gateline, passenger assist) plus break cover, and a post needs someone on it whether the hour carries 23 trains or 5. ${meta.kind === 'EXT' ? '' : "The one hour the search was allowed to favour is Saturday's 17:00–22:00, for events. "}The weekday's two peaks are a duty length apart, so cover stays fairly flat between them by arithmetic, not neglect.`}</div>
   <div class="foot"><span>Page 6 of 10 — Cover against the timetable</span><span class="foot-id"><b>${esc(meta.identity.name)}</b> · ${esc(meta.identity.code)} · ${esc(meta.identity.fingerprint)} · Marylebone Roster — Link Designer</span></div>
 </section>
 
 <section class="page">
   <div class="mast"><div><div class="eyebrow">The rules it is assessed against</div><h1>The checks sheet</h1><div class="sub">${FRESH ? 'Hard limits first — met or not. Then the December 2026 rules, each met or not. The fatigue factors are on page 8.' : 'Hard limits first — met or not. Then the ORR good-practice fatigue factors, which report what is present and never pass or fail a design.'}</div></div></div>
-  <h2>Hard limits <span class="muted" style="font-weight:400;font-size:10px">— a design either meets these or cannot be run</span></h2>
+  <h2>Hard limits <span class="muted">— a design either meets these or cannot be run</span></h2>
   <div class="check-rows">
     <div class="check-row ${hard.status==='ok'?'check-good':'check-bad'}"><span class="check-icon ${hard.status==='ok'?'check-tick':'check-cross'}">${hard.status==='ok'?'✓':'✕'}</span><div class="check-body"><b>${esc(hard.title)}</b> — longest possible run <b>${hard.value}</b> days (today: ${hardT.value})<div class="check-sub">${esc(hard.detail)} ${(() => { const cd = P.asRostered.consecDays;
       if (FRESH && cd.worst === hard.value && cd.best < cd.worst) return `Worked as a block of four rather than split day-on-day-off, the worst case is the same — <b>${cd.worst}</b> days. It does depend on where the roster clerk puts the four, and on the Sunday: placed well, with no Sunday overtime, the longest run is <b>${cd.best}</b> days.`;
@@ -671,7 +580,7 @@ ${readHtml}${frameHtml}
     <div class="check-row ${P.checks.turnarounds.length ? (FRESH ? 'check-bad' : 'check-warn-row') : 'check-good'}"><span class="check-icon ${P.checks.turnarounds.length ? (FRESH ? 'check-cross' : '') : 'check-tick'}">${P.checks.turnarounds.length ? (FRESH ? '✕' : '⚠') : '✓'}</span><div class="check-body"><b>At least 12 hours between duties</b> — <b>${P.checks.turnarounds.length}</b> rest${P.checks.turnarounds.length === 1 ? '' : 's'} under 12h anywhere in the rotation, Saturday-into-Sunday and line-into-line included (today: ${T.checks.turnarounds.length})<div class="check-sub">Tightest anywhere: <b>${restLine(P.rest)}</b> (today’s tightest: ${T.rest ? hm(T.rest.minutes) : '—'}). ${meta.kind === 'EXT' ? 'The generator refuses a design it cannot repair to this; this design was checked against it, not generated.' : 'The generator refuses a design it cannot repair to this; the search here never produced one.'}</div></div></div>
     <div class="check-row ${contractExact ? 'check-good' : 'check-bad'}"><span class="check-icon ${contractExact ? 'check-tick' : 'check-cross'}">${contractExact ? '✓' : '✕'}</span><div class="check-body"><b>The contracted week, exactly</b> — <b>${hmFromHours(P.hours.exSunday)}</b> average Mon–Sat over the ${LINES} lines, cover weeks counted as contracted weeks${contractExact ? '' : ` — <b>${Math.abs(overMin)} minutes ${overMin > 0 ? 'over' : 'under'}</b>`}<div class="check-sub">${(monSatDutyMin / 60).toLocaleString('en-GB', { maximumFractionDigits: 2 })}h of duty a week across ${P.feel.workingLines} working lines${contractExact ? '' : `, against ${(P.feel.workingLines * contractTarget).toLocaleString('en-GB')}h contracted`}. Sundays (${P.hours.sundayHours.toFixed(2)}h) sit on top as RDW, as they do today. Individual weeks range ${hm(Math.min(...P.totals.rows.filter(r=>!r.assumed).map(r=>r.exSundayMinutes)))}–${hm(Math.max(...P.totals.rows.map(r=>r.exSundayMinutes)))}; only the average is the contract.</div></div></div>
   </div>
-  <h2>${meta.designHeading ?? 'December 2026 timetable design figures'} <span class="muted" style="font-weight:400;font-size:10px">${meta.designSub ?? '— the staffing shape agreed for the new timetable'}</span></h2>
+  <h2>${meta.designHeading ?? 'December 2026 timetable design figures'} <span class="muted">${meta.designSub ?? '— the staffing shape agreed for the new timetable'}</span></h2>
   <table class="t rules"><thead><tr><th>Rule</th>${FRESH ? '<th>Today’s link</th>' : ''}<th>${FRESH ? 'This proposal' : 'Proposal'}</th><th>${FRESH ? 'What the rule asks' : ''}</th></tr></thead><tbody>
   ${meta.designRules.map(r => `<tr${FRESH && !r.ok && !r.waived ? ' class="rule-miss"' : ''}><td>${esc(r.rule)}</td>${FRESH ? `<td class="today-v">${r.todayOk ? '✓' : '✕'} ${esc(r.today)}</td>` : ''}<td>${r.ok ? '✓' : r.waived ? '○ waived —' : '✕'} ${esc(r.value)}</td><td class="muted">${esc(r.note)}</td></tr>`).join('')}
   </tbody></table>
@@ -686,7 +595,7 @@ ${readHtml}${frameHtml}
 
 <section class="page">
   <div class="mast"><div><div class="eyebrow">The rules it is assessed against · continued</div><h1>ORR fatigue factors</h1><div class="sub">Good practice guidelines — Fatigue Factors, p3 (December 2021). ⚠ present — the pattern is in this design and worth a look, not a breach · ✓ clear — it is not · ● standing — true of the station itself, not of any design · – does not apply here. This is the list the link is assessed against.</div></div></div>
-  <p class="muted" style="margin:6px 0 4px">${FRESH ? 'These are 25 roster patterns that tend to tire people — 21 from the Office of Rail and Road’s good-practice list and 4 checks from the rail industry’s fatigue guidance (MRSF) — long runs of earlies, short gaps between duties, start times that jump about.' : 'The Office of Rail and Road lists 25 roster patterns that tend to tire people — long runs of earlies, short gaps between duties, start times that jump about.'} For each one this table asks whether the pattern is in the rotation, today and proposed, and how big it is. The list is guidance: a factor present is a question to discuss, never a pass or a fail, and a design showing nothing is not thereby approved.</p>
+  <p class="muted">${FRESH ? 'These are 25 roster patterns that tend to tire people — 21 from the Office of Rail and Road’s good-practice list and 4 checks from the rail industry’s fatigue guidance (MRSF) — long runs of earlies, short gaps between duties, start times that jump about.' : 'The Office of Rail and Road lists 25 roster patterns that tend to tire people — long runs of earlies, short gaps between duties, start times that jump about.'} For each one this table asks whether the pattern is in the rotation, today and proposed, and how big it is. The list is guidance: a factor present is a question to discuss, never a pass or a fail, and a design showing nothing is not thereby approved.</p>
   <table class="ff"><thead><tr><th>Code</th><th>Factor</th><th>Today’s link</th><th>Proposed</th></tr></thead><tbody>${rowsFF}${naNote}</tbody></table>
   ${meta.p8Note ? `<p class="muted p8note">${meta.p8Note}</p>` : `<p class="muted">Present: ${P.fatigue.present}${presentRos(P) !== P.fatigue.present ? ` in the worst case, <b>${presentRos(P)}</b> as rostered` : ''} (today ${T.fatigue.present}${presentRos(T) !== T.fatigue.present ? `/${presentRos(T)}` : ''}) · standing: ${P.fatigue.standing} · FF2 fires on every 06:20 duty, so it is a property of the station's opening time rather than of any design. <b>Two readings of a cover week, on the one row they move.</b> A cover week is worked four days of seven and the link does not say which four, so a run figure is a range. The headline number is the ceiling &mdash; the four split day-on-day-off, which supplies no two-day break and joins the blocks either side. It is reachable: of the 35 ways to place four duties in seven days, the 10 that leave no two rest days together produce exactly it. Worked as a BLOCK, which is what a cover week looks like on the roster, the three rest days fall together and the week always supplies a break &mdash; that is the <i>as rostered</i> figure beneath it. Checked on every row: FF11 is the only one where the two differ. Which reading applies is a question for the roster office, not for this sheet. This sheet is an aid to a conversation, not a fatigue risk assessment.</p>`}
   <div class="foot"><span>Page 8 of 10 — The checks sheet: fatigue factors</span><span class="foot-id"><b>${esc(meta.identity.name)}</b> · ${esc(meta.identity.code)} · ${esc(meta.identity.fingerprint)} · Marylebone Roster — Link Designer</span></div>
@@ -719,145 +628,20 @@ ${meta.page9 ?? `<section class="page">
   <div class="cols paste"><p class="muted">Link Designer → Import, then paste the whole block below. Line number, then Sunday to Saturday; SP is a cover week. The workspace re-runs every check on these pages from the pasted cells, so nothing here has to be taken on trust — and the two designers can edit it there like any other design.</p>
   <p class="muted">The same rotation is also supplied beside this PDF as <span class="tt">${esc(meta.identity.name.replace(/ /g,'-'))}-${esc(meta.identity.code)}-import.txt</span> (tab-separated, pastes directly) and <span class="tt">${esc(meta.identity.name.replace(/ /g,'-'))}-${esc(meta.identity.code)}.json</span> (the app's own format).</p></div>
   <pre class="imp" style="margin-top:8px; font-size: 9px; line-height: 1.6; padding: 12px 14px">${esc(importPadded)}</pre>
-  <p class="muted" style="margin-top:10px">${prepared}. The fingerprint <b>${esc(meta.identity.fingerprint)}</b> in every footer is the design’s — eight characters computed from these ${LINES * 7} days and nothing else${FRESH ? ' by the tools that made this sheet (the app does not show it)' : ''}. If one day differs, the code changes. Every figure in this document was computed by the Marylebone Roster app's Link Designer modules (v${TODAY.appVersion}) from exactly these cells; import them and the workspace's Design checks, hard limits, fatigue factors and coverage cards will restate them.</p>
+  <p class="muted">${prepared}. The fingerprint <b>${esc(meta.identity.fingerprint)}</b> in every footer is the design’s — eight characters computed from these ${LINES * 7} days and nothing else${FRESH ? ' by the tools that made this sheet (the app does not show it)' : ''}. If one day differs, the code changes. Every figure in this document was computed by the Marylebone Roster app's Link Designer modules (v${TODAY.appVersion}) from exactly these cells; import them and the workspace's Design checks, hard limits, fatigue factors and coverage cards will restate them.</p>
   <div class="foot"><span>Page 10 of 10 — Import</span><span class="foot-id"><b>${esc(meta.identity.name)}</b> · ${esc(meta.identity.code)} · ${esc(meta.identity.fingerprint)} · Marylebone Roster — Link Designer</span></div>
 </section>
 </body></html>`;
   if (FRESH) html = freshWords(html, { exampleTime: P.tableRows.find(r => classifyShift(r.time) === 'early')?.time ?? P.tableRows[0]?.time, total: folderStats().length, todayMet: meta.decToday, of: meta.decOf, monSat: meta.monSat, coverSame: meta.coverSame });
   // THE PLAIN EDITION ships (owner, 29 Sep 2026): the answer on page 1, today's link beside every figure on page 2, the
-  // workings, and a method page — compared with today's link only (plain.mjs). TECH=1 renders the technical sheet,
-  // with its comparisons against the other proposals removed (solo.mjs).
-  if (FRESH) html = process.env.TECH ? soloEdition(html) : plainEdition(html, { T, P, meta });
+  // workings, and a method page — compared with today's link only (plain.mjs).
+  if (FRESH) html = plainEdition(html, { T, P, meta });
   if (meta.draft) html = draftEdition(html, meta.draft);   // a what-if (npm run draft); nothing else sets it
   html = longDates(html);   // the month in full, as the decks and the read-me write it (link.mjs)
   writeFileSync(out.replace(/\.pdf$/, '.html'), html); if (process.env.HTML_ONLY) return;   // the words without the browser, for a test
   const b = await browser(); const pg = await b.newPage();
   await pg.goto('file://' + out.replace(/\.pdf$/, '.html')); await pg.evaluate(() => document.fonts.ready);
-  // PAGE 1 BREATHES (polish pass, 1 Oct 2026). A sheet with short staff lists left a fifth of its first page empty
-  // above the footer while every other page is full. The spare room is measured in the PRINTED layout (A4 less the
-  // @page margins, print media) and shared out as extra space above the page's three sections — never more than 14px
-  // each, so a nearly-full page is untouched and an emptier one gains a little air between its parts. A short page
-  // keeps some room at the bottom: fewer concerns is itself the information, and stretching it reads as padding.
-  // Only spacing moves; no text, size or figure.
-  if (FRESH && !process.env.TECH) {
-    await pg.setViewportSize({ width: 711, height: 1032 }); await pg.emulateMedia({ media: 'print' });
-    await pg.evaluate(() => document.fonts.ready);
-    await pg.evaluate(() => {
-      const sec = document.querySelector('section.page.cover.plain'); if (!sec) return;
-      const foot = sec.querySelector(':scope > .foot'), kids = [...sec.children].filter(e => e !== foot);
-      const spare = () => foot.getBoundingClientRect().top - Math.max(...kids.map(e => e.getBoundingClientRect().bottom)) - 16;
-      if (spare() < 24) return;
-      // the staff lists keep their size: larger type wrapped items mid-thought, which reads worse than air
-      const blocks = [...sec.querySelectorAll(':scope > .pbottom, :scope > h2.psec')], left = spare();
-      if (left < 24 || !blocks.length) return;
-      const each = Math.min(14, left / blocks.length);
-      for (const b of blocks) b.style.marginTop = `${parseFloat(getComputedStyle(b).marginTop) + each}px`;
-      // SECOND POLISH PASS: what is still spare opens the staff lists a little — up to 3px between items, the same
-      // in both columns so their rows stay level. Items do not re-wrap (only the gap between them grows).
-      const lists = [...sec.querySelectorAll('.pcols ul')], most = Math.max(0, ...lists.map(u => u.children.length));
-      const still = spare(); if (most && still > 40) { const gap = Math.min(3, (still - 30) / most);
-        for (const u of lists) for (const li of u.children) li.style.marginBottom = `${parseFloat(getComputedStyle(li).marginBottom) + gap}px`; }
-    });
-    // PAGE 5'S NOTES CLEAR THE FOOTER, MEASURED (second polish pass, 1 Oct 2026). The tighter notes setting was switched on
-    // by a rule about which notes a design carries, and so missed Clean Sweep and Full Overhaul, whose weekday tables
-    // have a row per day: their last note sat under the footer rule. Now it is switched on whenever the page measures
-    // too full, which is the thing the rule was standing in for.
-    await pg.evaluate(() => {
-      for (const sec of document.querySelectorAll('section.page')) {
-        const foot = sec.querySelector(':scope > .foot'), notes = sec.querySelector('ul.p5notes'); if (!foot || !notes) continue;
-        const bottom = Math.max(...[...sec.children].filter(e => e !== foot).map(e => e.getBoundingClientRect().bottom));
-        if (foot.getBoundingClientRect().top - bottom < 8) notes.classList.add('p5notes--dense');
-      }
-      // PAGE 5 FITS A ROW PER WEEKDAY, TODAY'S AND THE PROPOSAL'S (4 Nov 2026). Well Kept keeps today's twenty weeks, so both
-      // its weekdays and today's differ day to day, and its weekday table is the tallest any sheet has drawn: with the notes
-      // already tight the page ran 21px onto another sheet. Then, and only then, the Saturday and Sunday tables take the
-      // weekday table's dense rows. Measured, as above, so a page that fits is never touched. No sheet in the pack takes it
-      // since Well Kept left (5 Nov 2026; deleted 6 Nov 2026); it stays for any rota laid like today's.
-      for (const sec of document.querySelectorAll('section.page')) {
-        const foot = sec.querySelector(':scope > .foot'); if (!foot || !sec.querySelector('ul.p5notes')) continue;
-        const over = () => sec.getBoundingClientRect().height > 1033
-          || Math.max(...[...sec.children].filter(e => e !== foot).map(e => e.getBoundingClientRect().bottom)) > foot.getBoundingClientRect().top - 8;
-        if (over()) for (const t of sec.querySelectorAll('table.p5t.cov-heat:not(.cov-heat--dense)')) t.classList.add('cov-heat--dense');
-      }
-      // PAGE 3 FITS 26 LINES (1 Oct 2026). Two more rota rows than at 24 lines pushed the word list under the footer rule.
-      // Measured, in two steps, only as far as needed: first the word list is set tighter, then the grid's rows.
-      for (const sec of document.querySelectorAll('section.page')) {
-        const foot = sec.querySelector(':scope > .foot'); if (!foot || !sec.querySelector('.gloss')) continue;
-        const over = () => Math.max(...[...sec.children].filter(e => e !== foot).map(e => e.getBoundingClientRect().bottom)) - (foot.getBoundingClientRect().top - 16);
-        for (const step of ['rota-tight', 'rota-tighter']) { if (over() <= 0) break; sec.classList.add(step); }
-      }
-      // PAGE 1 FITS A LONG CONCERNS LIST (4 Nov 2026). Quarter Past's twelve concerns ran the cover 56px onto a second sheet.
-      // The same two-step tightening as page 3 (plain.mjs says what each step does), and only on a cover the two checks below
-      // would refuse — taller than a page, or a line under its footer — so a cover that fits is never touched.
-      // THE FOOTER'S FLOOR, AND WHAT A STEP DID NOT NEED GIVEN BACK (whole-pack polish, 9 Nov 2026). This page alone measured
-      // "over" at the footer rule itself, where pages 5 and 8 keep 8px: Balanced V8's and V10's staff boxes ended ON the rule,
-      // so their corners read as cut off. It keeps 12px now. And a step that freed more than it needed kept it all: Balanced
-      // V6 and V9 took the spacing and the tighter line height together and ended 12-17mm above the footer, the emptiest of
-      // the 22. Spacing now comes first on its own (p1-snug, plain.mjs), and whatever room is left beyond 24px goes back to
-      // the gaps above the page's sections, never more than 8px each, the way an unstepped page shares its spare room.
-      for (const sec of document.querySelectorAll('section.page.cover.plain')) {
-        const foot = sec.querySelector(':scope > .foot'); if (!foot) continue;
-        const kids = () => [...sec.children].filter(e => e !== foot && getComputedStyle(e).position !== 'absolute');
-        const bottom = () => Math.max(...kids().map(e => e.getBoundingClientRect().bottom));
-        const over = () => sec.getBoundingClientRect().height > 1033 || bottom() > foot.getBoundingClientRect().top - 12;
-        let stepped = false;
-        for (const step of ['p1-snug', 'p1-tight', 'p1-tighter']) { if (!over()) break; sec.classList.add(step); stepped = true; }
-        if (stepped) {
-          const blocks = [...sec.querySelectorAll(':scope > .pbottom, :scope > h2.psec')];
-          const spare = foot.getBoundingClientRect().top - 24 - bottom();
-          if (spare > 0 && blocks.length) { const each = Math.min(8, spare / blocks.length);
-            for (const b of blocks) b.style.setProperty('margin-top', `${parseFloat(getComputedStyle(b).marginTop) + each}px`, 'important'); }
-        }
-      }
-      // PAGE 8 FITS THE OFFICE NOTE (4 Nov 2026). A rota that does not mark its office duties on every day carries one more
-      // sentence on the ticket-office card, and Well Kept's right-hand column ran 15px under the footer. The same two steps
-      // (plain.mjs says what each does), on the 8px floor page 5 keeps, and only on a page that would otherwise be refused.
-      // No sheet in the pack takes it since Well Kept left (5 Nov 2026); it stays for the next rota that needs it.
-      for (const sec of document.querySelectorAll('section.page')) {
-        const foot = sec.querySelector(':scope > .foot'); if (!foot || !sec.querySelector(':scope > .pcards')) continue;
-        const over = () => sec.getBoundingClientRect().height > 1033
-          || Math.max(...[...sec.children].filter(e => e !== foot).map(e => e.getBoundingClientRect().bottom)) > foot.getBoundingClientRect().top - 8;
-        for (const step of ['p8-tight', 'p8-tighter']) { if (!over()) break; sec.classList.add(step); }
-      }
-      // PAGE 6 TAKES ITS ROOM. The rules page left its bottom sixth empty on every sheet; what is spare (less a margin)
-      // is shared out as row padding in the rules table — up to 4px a row, top and bottom alike. No text re-wraps.
-      // PAGE 4 TOO (pack polish, 1 Nov 2026): its shift-time table ended a fifth of the page above the footer, by a different
-      // amount on every sheet, and read as unfinished. Its rows take the same share, under the same cap.
-      for (const sec of document.querySelectorAll('section.page')) {
-        const foot = sec.querySelector(':scope > .foot'), rows = [...sec.querySelectorAll('table.t.rules tbody tr, table.t.dutyt tbody tr')]; if (!foot || !rows.length) continue;
-        const bottom = Math.max(...[...sec.children].filter(e => e !== foot).map(e => e.getBoundingClientRect().bottom));
-        const extra = Math.min(3, (foot.getBoundingClientRect().top - bottom - 28) / rows.length); if (extra < 1) continue;
-        for (const tr of rows) for (const td of tr.children) { const cs = getComputedStyle(td);
-          td.style.paddingTop = `${parseFloat(cs.paddingTop) + extra / 2}px`; td.style.paddingBottom = `${parseFloat(cs.paddingBottom) + extra / 2}px`; }
-      }
-    });
-    // NO PAGE SPILLS ONTO ANOTHER SHEET (31 Oct 2026 review). From v25.03 page 7 ran 133px past the A4 page on fourteen of
-    // fifteen sheets, so the "eight-page" sheet printed nine, its footer stranded at the top of the ninth, and nothing said
-    // so. A page here is exactly 273mm (1,032px at the print width); one taller than that has spilled. Refuse to print it.
-    const spilled = await pg.evaluate(() => [...document.querySelectorAll('section.page')].map((s, i) => [i + 1, Math.round(s.getBoundingClientRect().height)]).filter(([, h]) => h > 1033));
-    if (spilled.length) throw new Error(`${out}: page runs onto another sheet (page, px tall; 1032 fits): ${JSON.stringify(spilled)}`);
-    // NOR UNDER ITS OWN FOOTER (31 Oct 2026, the external review's rewording). A page is a fixed 273mm and its footer is pinned
-    // to the bottom, so a line that grows by one runs UNDER the footer while the page stays exactly 1,032px: the check above
-    // passed thirteen sheets whose page 2 ended 6px into the footer rule. Measured after every pass above has had its say.
-    const under = await pg.evaluate(() => [...document.querySelectorAll('section.page')].map((s, i) => {
-      const foot = s.querySelector(':scope > .foot'); if (!foot) return null;
-      const kids = [...s.children].filter(e => e !== foot && getComputedStyle(e).position !== 'absolute');
-      return [i + 1, Math.round(Math.max(...kids.map(e => e.getBoundingClientRect().bottom)) - foot.getBoundingClientRect().top)];
-    }).filter(x => x && x[1] > 0));
-    if (under.length) throw new Error(`${out}: text runs into the page's footer (page, px under it): ${JSON.stringify(under)}`);
-    // AND PAGE 1 CLEARS IT (whole-pack polish, 9 Nov 2026): the check above passed Balanced V8's and V10's staff boxes ending
-    // exactly on the footer rule. Page 1 is fitted to 12px above it; anything nearer than 8px is refused.
-    const p1gap = await pg.evaluate(() => { const s = document.querySelector('section.page.cover.plain'); const foot = s?.querySelector(':scope > .foot');
-      if (!foot) return null; const kids = [...s.children].filter(e => e !== foot && getComputedStyle(e).position !== 'absolute');
-      return Math.round(foot.getBoundingClientRect().top - Math.max(...kids.map(e => e.getBoundingClientRect().bottom))); });
-    if (p1gap !== null && p1gap < 8) throw new Error(`${out}: page 1 ends ${p1gap}px above its footer rule; it keeps at least 8px`);
-    // NOTHING WIDER THAN THE PAGE, CHECKED (pack polish, 1 Nov 2026). The stylesheet's rule above .print-grid says why: Chromium
-    // prints a document that overflows the page width shrunk to fit, every page of it. Nothing checked the rule, and a table
-    // whose fixed columns let one cell's words run past its edge shrank all eight pages and left a stray line under every
-    // footer, with every other check green. A page whose content is wider than the 711px print width refuses to print.
-    const wide = await pg.evaluate(() => [...document.querySelectorAll('section.page')].map((s, i) => [i + 1, s.scrollWidth - s.clientWidth]).filter(([, d]) => d > 0));
-    if (wide.length) throw new Error(`${out}: content wider than the page, so every page would print shrunk (page, px over): ${JSON.stringify(wide)}`);
-  }
+  await fitPages(pg, out);   // each page at the largest type its paper holds, or refused
   await pg.pdf({ path: out, format: 'A4', printBackground: true, preferCSSPageSize: true });
   await b.close();
 }

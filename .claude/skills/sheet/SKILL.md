@@ -15,7 +15,7 @@ keeping, and its front page sets it beside that design, every figure from the ju
    `links/cea-26/sheets/out/`.
 4. **Look at every page as a picture.** Text under the footer, a table cut off, a figure split from its unit: none of the checks see all of it.
 5. **Read every sentence against the figures.** "Only", "most", "none": true of every design, today as well?
-6. Print one page of an old sheet beside it. Same sizes, same footer height? If one element is too wide, the browser shrinks the whole sheet without a word.
+6. Put it beside another sheet made since 22 Dec 2026. Same sizes, same footer height? The printer refuses a page that is too long, too wide or too small to read, and says which.
 7. `npm run sheets:check`, then show the owner the pictures before calling it done. Nothing is sent or published unless they ask.
 
 **A choice between designs:** two pages, any two to four designs, one side of A4 each, from `links/cea-26/sheets/side-by-side.mjs`.
@@ -25,8 +25,11 @@ keeping, and its front page sets it beside that design, every figure from the ju
 - A rota that is not kept goes in as `"A working name=rota.json"`; the page then says it is a draft and goes to `private/`.
 - They choose their own type size to fill the page, and stop rather than print too small. Steps 4 and 5 above still apply: look, and read.
 
-**The look of anything new is Satin's**, the app's design: `links/cea-26/sheets/styles/satin.css`. `shared.css` beside it is the look before that, kept so a sheet already sent
-prints again as it was. Do not start a new page from it.
+**The look of everything made here is Satin 1.1's**, the app's design (owner, 22 Dec 2026). Every page and slide stands on `links/cea-26/sheets/styles/satin.css`; `proposal.css`, `beside.css` and
+`folder.css` add what one kind of page needs. Green is better or met, orange worse or worth a look, red a rule broken, gold today, purple the design, navy structure; an early is orange, a late blue,
+a cover week purple, a rest day plain. Use the tokens, never a colour of your own, and size in `em`: each page is fitted to its paper by itself. `tools/test/satin.test.mjs` holds all of it.
+
+**A sheet already sent stays as it was sent.** Its stored PDF is never printed over; a new print goes to `links/cea-26/sheets/out/`. Only `--again` replaces one, and only when the owner asks.
 
 **A presentation:** `npm run deck -- "<design>"` makes two, for colleagues and for managers, each a `.pptx` to edit and a `.pdf` to send, in `links/cea-26/sheets/out/`.
 

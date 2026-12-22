@@ -16,7 +16,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { browser, styleLinks } from '../../../tools/print.mjs';
+import { browser, fitPages, styleLinks } from '../../../tools/print.mjs';
 import { longDates } from '../../../tools/link.mjs';
 import { deckFacts, hm, fitCmp, PAY } from './deck-facts.mjs';
 import { whoIs, payChange, closerCut, WORDS } from './deck.mjs';
@@ -122,7 +122,7 @@ export function page(kind, cols) {
 <div class="notes"><p><b>How it is counted.</b> Every figure is worked out from the rotas: one person, 52 weeks, cover weeks aside. A cover week’s four duties are placed later; “falls badly” is the worst they and its Sunday can do, and “unbroken” is with no two rest days together. Four full weeks run Sunday to Saturday. Times and fits within 5% are about the same.</p><p><b>Fit to the trains:</b> how closely staff on the floor follow the trains, hour by hour. Lower is closer. <b>Fatigue warnings</b> are good practice, not a pass or fail. <b>Pay</b> is gross, at £${PAY.rate} an hour, and never bold: more pay can mean more hours at work.</p></div>`;
   } else body = `<p class="lead">One person, over a year, cover weeks aside. Earlies and lates are Monday to Saturday, as Sunday is overtime. Pounds are gross, at £${PAY.rate} an hour. ${say.better}better and ${say.worse}worse are against today, for that person.${n > 1 ? ' <b>Bold</b> is the best of these.' : ''}</p><table class="t">${cg}${head}<tbody>${groups(T, D, names).map(g => `<tr class="band"><td colspan="${n + 2}"><div class="kind ${g.icon}">${ICONS[g.icon]}<div><span class="who">${esc(g.who)}</span><span class="gist">${esc(g.gist)}</span></div></div></td></tr>${g.rows.map(x => `<tr><td>${esc(x.label)}</td>${cells(x)}</tr>`).join('')}`).join('')}</tbody></table>
 <div class="notes"><p><b>How it is counted.</b> Every figure is worked out from the rotas. An early starts before 11:00, a late from then. “Up to” is the worst place a cover week’s four duties, and its Sunday, could fall. Times within 5% count as the same.</p><p><b>Swaps</b> need a partner each time, so that overtime is the most those particular swaps could bring, not a forecast. They, and pay, are not in bold: which is better depends on the hours you want to work.</p><p><b>Leave:</b> a working day, Monday to Saturday, costs a day of leave; a rest day or a Sunday costs none. Four full weeks run Sunday to Saturday.</p><p><b>None of this is a payslip.</b> Pay leaves out anything given later in a cover week.</p></div>`;
-  const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>${title}: ${esc(and(names))}</title>${styleLinks(SHEETS, ['satin.css'])}</head><body><section class="page"><header class="mast"><div class="top"><span${draft ? ' class="draft"' : ''}>${esc(eyebrow)}</span><span>Prepared ${date}</span></div><h1>${title}</h1><div class="sub">${kind === 'compare' ? `${esc(and(names))}, beside today’s link` : `${esc(and(names))}, for six kinds of colleague`}</div></header>${body}
+  const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>${title}: ${esc(and(names))}</title>${styleLinks(SHEETS, ['satin.css', 'beside.css'])}</head><body><section class="page"><header class="mast"><div class="top"><span${draft ? ' class="draft"' : ''}>${esc(eyebrow)}</span><span>Prepared ${date}</span></div><h1>${title}</h1><div class="sub">${kind === 'compare' ? `${esc(and(names))}, beside today’s link` : `${esc(and(names))}, for six kinds of colleague`}</div></header>${body}
 <div class="foot"><span>${draft ? 'A draft. Nobody but the owner has seen it' : 'Questions: Sara Silva, the RMT rep, or your manager'}</span><span>${cols.map(c => `${esc(c.name)} ${esc(c.fingerprint)}`).join(' · ')}</span></div></section></body></html>`;
   const bad = html.slice(html.indexOf('<body>')).replace(/<[^>]+>/g, ' ').match(/.{0,40}(?:undefined|NaN|Infinity|\bnull\b|\[object|!).{0,30}/); if (bad) throw new Error(`side-by-side: a figure is missing or a sentence is wrong: “${bad[0]}”`);
   return longDates(tidy(html, names));
@@ -131,11 +131,8 @@ export function page(kind, cols) {
 /** Print it, at the largest type that fits one page. Smaller than 90% is too small to read, so then it stops. */
 export async function print(html, file) {
   const at = file.replace(/\.pdf$/, '.html'); writeFileSync(at, html); const b = await browser(); try {
-    const pg = await b.newPage(); await pg.goto(`file://${at}`); await pg.evaluate(() => document.fonts.ready); await pg.emulateMedia({ media: 'print' }); await pg.setViewportSize({ width: 711, height: 1100 });
-    let k = 1.12, over; const measure = () => pg.evaluate(k => { document.documentElement.style.setProperty('--k', k); const p = document.querySelector('.page'), foot = p.querySelector('.foot'), low = Math.max(...[...p.children].filter(c => c !== foot).map(c => c.getBoundingClientRect().bottom));
-      const wide = [...p.querySelectorAll('td.v .tile, td.today, th span, .fig b, .card, .card h3, .foot > span')].some(e => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline'); return Math.max(low + 6 - foot.getBoundingClientRect().top, p.scrollWidth - p.clientWidth - 6, wide ? 99 : 0); }, k);
-    while ((over = await measure()) > 0 && k > .9) k = Math.round((k - .02) * 100) / 100;
-    if (over > 0) throw new Error(`this does not fit one page, by ${Math.round(over)}px at the smallest type that can be read. Try fewer designs`);
+    const pg = await b.newPage(); await pg.goto(`file://${at}`); await pg.evaluate(() => document.fonts.ready); 
+    const [k] = await fitPages(pg, 'this', { most: 1.12, least: .9, clear: 6 });
     await pg.pdf({ path: file, format: 'A4', printBackground: true, preferCSSPageSize: true }); return k;
   } finally { await b.close(); }
 }

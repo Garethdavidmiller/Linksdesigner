@@ -77,7 +77,7 @@ H:2861, H:3801). Ask before you carry one into another design.
 | 30 Sep | Proposal sheets are for managers first. They speak about staff, not to them | "the proposal sheet is predominantly for managers" | 24:73 |
 | 25 Sep | …and must be easy to follow | "headline analysis, deep analysis, but for dummies" | 24:1873 |
 | 5 Nov | The technical record stays out of what colleagues are sent | "Leave it out of the pack." | H:4262 |
-| 22 Dec | A new printed page looks like the app does now, Satin. Sheets already sent keep the look they had | "Deep think the satin design on it" | session |
+| 22 Dec | Everything made here is Satin 1.1: sheets, drafts, comparisons, the summary, the rules and presentations. Anything already sent keeps the look it had | "Everything created in links designer now on must be in Satin 1.1" | session |
 | 8 Nov | An outside reviewer's view is advice | "only use this as advice" | H:6479 |
 
 ## 4. Names, versions and what is kept

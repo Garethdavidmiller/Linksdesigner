@@ -89,7 +89,7 @@ export function draftOf(p, q, { title, beside, notes, source = '' }) {
   const items = (list, more) => [...list.map(x => `<li>${esc(x.what)}: <b>${esc(x.now)}</b>, not ${esc(x.was)}</li>`), ...(more ?? []).map(s => `<li class="dnote">${esc(s)}</li>`)], g = items(diff.better, notes.gives), c = items(diff.worse, notes.costs);
   const list = l => l.length ? `<ul>${l.join('')}</ul>` : '<p>Nothing these figures show.</p>', word = (n, s) => `${n} ${s}${n === 1 ? '' : 's'}`;
   const moved = `<h2>What moves</h2><p>${notes.moves ? `${esc(notes.moves)} ` : ''}${word(cells.length, 'day')} of ${L * 7} ${cells.length === 1 ? 'is' : 'are'} different, on ${word(lines.length, 'line')}. ${few ? 'They are outlined here and on page 3.' : 'They are outlined on page 3.'}</p>${few ? `<div class="dtwo">${strip(q, beside)}${strip(p, 'This draft')}</div>` : ''}`;
-  const lists = `<div class="dtwo dlists"><div><h2>Better than ${esc(beside)}</h2>${list(g)}</div><div><h2>Worse than ${esc(beside)}</h2>${list(c)}</div></div>${diff.weigh.length ? `<h2>Different, to weigh</h2><ul>${items(diff.weigh).join('')}</ul>` : ''}`;
+  const lists = `<div class="dtwo dlists"><div class="pbox pbox-good"><h3>Better than ${esc(beside)}</h3>${list(g)}</div><div class="pbox pbox-warn"><h3>Worse than ${esc(beside)}</h3>${list(c)}</div></div>${diff.weigh.length ? `<h2>Different, to weigh</h2><ul>${items(diff.weigh).join('')}</ul>` : ''}`;
   const about = `<p class="muted">Every hard limit is met.${missed.length ? ` <b>Not met: ${esc(missed.map(x => x.rule).join('; '))}.</b>` : ''} Better and worse list every figure that differs; times and fits within 5% are about the same, so left out. “At worst” is a cover week’s four duties placed as badly as they can fall, its Sunday worked.</p>`;
   const table = `<h2>Side by side</h2><table class="t dtable"><thead><tr><th></th><th class="num">Today</th><th class="num">${esc(beside)}</th><th class="num">This draft</th></tr></thead><tbody>${rows.map(r =>
     `<tr><td>${esc(r[0])}</td>${r.slice(1).map((v, i) => `<td class="num${i === 2 && v !== r[2] ? ' dmv' : ''}">${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="muted">Shaded: not the same as ${esc(beside)}. Today’s link is a shorter rotation, so its counts are not like for like.</p>`;
@@ -102,13 +102,6 @@ export function draftOf(p, q, { title, beside, notes, source = '' }) {
 <section class="page draft">${mast('Every figure, side by side', `Today’s link, ${esc(beside)} and this draft, as the judge counts them.`)}${table}${foot('Front page 2 of 2 — Side by side')}</section>\n` };
 }
 
-const CSS = `<style>
-.draft h2 { margin: 13px 0 4px; } .draft h3 { font-size: 10.5px; margin: 4px 0 3px; } .draft p, .draft li { font-size: 10.5px; line-height: 1.45; } .draft ul { margin: 2px 0; padding-left: 16px; } .draft li.dnote { font-style: italic; }
-.dtwo { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; margin-top: 4px; } .dtwo > div { min-width: 0; } .dtable td, .dtable th { font-size: 10px; padding: 4px 6px; } .dtable td.num { white-space: nowrap; } .dtable td.dmv { background: #fff6cf; font-weight: 700; }
-.draft .print-grid { table-layout: fixed; width: 100%; min-width: 0; } .draft .print-grid th, .draft .print-grid td { min-width: 0 !important; width: auto !important; } .draft .print-grid .shift-cell-btn { min-width: 0; padding-left: 0; padding-right: 0; }
-.draft .print-grid td.shift-cell, .draft .print-grid .shift-cell-btn { height: 23px; } .dtight .dtable td, .dtight .dtable th { padding: 1.5px 6px; font-size: 9.6px; line-height: 1.3; } .dtight h2 { margin-top: 9px; } .dtight p.muted { font-size: 9.6px; margin: 4px 0 0; }
-.print-grid td.cell-changed { outline: 2px solid var(--primary-blue); outline-offset: -1px; } .print-grid td.cell-changed .shift-cell-btn { box-shadow: none; }
-</style>`;
 /** The finished sheet as a draft: the front pages first, and every sentence that is true only of a proposal changed or gone. */
 export function draftEdition(html, d) {
   let s = html; const must = (re, to, what) => { if (!re.test(s)) throw new Error(`draftEdition: ${what} not found; the sheet's words have changed`); re.lastIndex = 0; s = s.replace(re, () => to); };
@@ -123,7 +116,7 @@ export function draftEdition(html, d) {
   body = body.replace(/The proposal\b/g, 'This draft').replace(/\bthe proposal\b/g, 'this draft').replace(/\bProposed\b/g, 'This draft').replace(/\btoday and proposed\b/g, 'today and in this draft');
   const left = body.replace(/<style>[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, '').match(/.{0,40}\bpropos.{0,30}/i);
   if (left && !/not a proposal/.test(left[0])) throw new Error(`draftEdition: this still calls it a proposal: "${left[0]}"`);
-  return head.replace('</head>', `${CSS}</head>`) + body.replace(/<section class="page/, m => d.front + m);
+  return head + body.replace(/<section class="page/, m => d.front + m);
 }
 
 if (process.argv[1]?.endsWith('/draft.mjs')) {
@@ -137,7 +130,7 @@ if (process.argv[1]?.endsWith('/draft.mjs')) {
     // one front page, or two where render.mjs finds that one runs over
     const print = front => { writeFileSync(file, JSON.stringify({ patterns: p.patterns, ...d, front, fronts: undefined }));
       execFileSync('node', [`${HERE}/supplied.mjs`, file, 'This draft', line, 'WHAT-IF'], { encoding: 'utf8', stdio: 'pipe', env: { ...process.env, DRAFT: file, OUT: out } }); };
-    try { try { print(d.front); } catch (e) { if (!/runs onto another sheet|runs into the page's footer/.test(e.stderr)) throw new Error(e.stderr || e.message); print(d.fronts); } } finally { rmSync(tmp, { recursive: true, force: true }); }
+    try { try { print(d.front); } catch (e) { if (!/does not fit its paper/.test(e.stderr)) throw new Error(e.stderr || e.message); print(d.fronts); } } finally { rmSync(tmp, { recursive: true, force: true }); }
     console.log(`draft: ${out}${process.env.HTML_ONLY ? ' (the .html only)' : ''}`);
   } catch (e) { console.error(`draft: ${e.message}`); process.exit(1); }
 }

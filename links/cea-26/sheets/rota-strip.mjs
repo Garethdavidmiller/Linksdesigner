@@ -8,7 +8,7 @@
 // one, so the two halves read as deliberate; a mixed week carries its number on a solid band across the split tile so it
 // is as strong as its neighbours; the legend shows a swatch only for a kind the design has; cover tiles read darker.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { browser } from '../../../tools/print.mjs';
+import { browser, styleLinks } from '../../../tools/print.mjs';
 const [GRID, OUT] = process.argv.slice(2);
 const j = JSON.parse(readFileSync(GRID, 'utf8')), p = j.patterns ?? j, L = Object.keys(p).length;
 const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'], timed = s => /^\d\d:\d\d-\d\d:\d\d$/.test(s);
@@ -44,28 +44,28 @@ const bars = ks => {
 const rows = [weeks.slice(0, PER), weeks.slice(PER)].filter(r => r.length);
 const straddles = rows.some(r => weekend(r[r.length - 1]));
 const has = t => weeks.some(k => kinds[k] === t);
-const sw = (style, text) => `<span><i class="sw" style="${style}"></i>${text}</span>`;
-const key = [has('E') && sw('background:#FFF1BF;border:2px solid #F5C800', 'all earlies'), has('L') && sw('background:#001E3C', 'all lates'),
-  has('M') && sw('background:linear-gradient(135deg,#FFF1BF 50%,#001E3C 50%)', 'mixed earlies and lates'),
-  has('C') && sw('background:#EEF1F5;border:2px dashed #9AA5B2', 'cover week, duties placed later'),
-  sw('background:#1E7B4B;height:12px', 'full weekend off'),
+const sw = (cls, text) => `<span><i class="sw ${cls}"></i>${text}</span>`;
+const key = [has('E') && sw('E', 'all earlies'), has('L') && sw('L', 'all lates'),
+  has('M') && sw('M', 'mixed earlies and lates'),
+  has('C') && sw('C', 'cover week, duties placed later'),
+  sw('off', 'full weekend off'),
   straddles && `<span><i class="sw tip"></i>carries on in the next row${weekend(L) ? ` — and from week ${L} back into week 1` : ''}</span>`].filter(Boolean).join('');
-const html = `<!doctype html><meta charset="utf-8"><style>
-body{margin:0;background:white;font-family:Inter,Arial,sans-serif;width:${W}px}
+const html = `<!doctype html><meta charset="utf-8">${styleLinks(new URL('./', import.meta.url), ['satin.css'])}<style>
+body{width:${W}px;line-height:1.2} i{margin:0}
 .row{position:relative;height:${TOP + CELL + 54}px;padding:${TOP}px ${PAD}px 0;display:grid;grid-template-columns:repeat(${PER},1fr);gap:${GAP}px;box-sizing:border-box}
-.c{position:relative;height:${CELL}px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-sizing:border-box}
+.c{position:relative;height:${CELL}px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-sizing:border-box}
 .c b{font-size:42px;font-weight:800;line-height:1} .c span{font-size:30px;letter-spacing:0;line-height:1.1}
-.E{background:#FFF1BF;color:#5A4200;border:2px solid #F5C800} .L{background:#001E3C;color:white;border:2px solid #001E3C}
-.M{background:linear-gradient(135deg,#FFF1BF 50%,#001E3C 50%);border:2px solid #8A96A3}
-.M .band{width:100%;background:rgba(255,255,255,.94);color:#1B2533;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 0 8px}
-.C{background:#EEF1F5;color:#3D4A5C;border:2px dashed #9AA5B2}
-.bar{position:absolute;top:${BAR_Y}px;height:${BAR_H}px;border-radius:${BAR_H / 2}px;background:#1E7B4B}
+/* a week wears its kind, as a day does on the rota: an early orange, a late blue, a cover week purple, a mixed week half of each */
+.E{--c:var(--cost);--i:var(--cost-ink)} .L{--c:var(--late);--i:color-mix(in oklab,var(--late) 78%,var(--navy))} .C{--c:var(--links);--i:var(--links)} .M{--i:var(--navy)}
+.E,.L,.C{background:color-mix(in oklab,var(--c) 16%,white);border:2px solid color-mix(in oklab,var(--c) 46%,white);color:var(--i)} .c b{color:inherit}
+.M{color:var(--i);border:2px solid color-mix(in oklab,var(--navy) 26%,white);background:linear-gradient(135deg,color-mix(in oklab,var(--cost) 22%,white) 50%,color-mix(in oklab,var(--late) 22%,white) 50%)} .M .band{display:contents}
+.bar{position:absolute;top:${BAR_Y}px;height:${BAR_H}px;border-radius:${BAR_H / 2}px;background:var(--good)}
 .bar.in{border-radius:0 ${BAR_H / 2}px ${BAR_H / 2}px 0} .bar.out{border-radius:${BAR_H / 2}px 0 0 ${BAR_H / 2}px}
-.bar.in::before,.bar.out::after{content:'';position:absolute;top:${-(TIP - BAR_H) / 2}px;border-top:${TIP / 2}px solid transparent;border-bottom:${TIP / 2}px solid transparent;border-left:${TIP}px solid #1E7B4B}
+.bar.in::before,.bar.out::after{content:'';position:absolute;top:${-(TIP - BAR_H) / 2}px;border-top:${TIP / 2}px solid transparent;border-bottom:${TIP / 2}px solid transparent;border-left:${TIP}px solid var(--good)}
 .bar.in::before{left:-${TIP}px} .bar.out::after{right:-${TIP}px}
-.key{display:flex;flex-wrap:wrap;gap:10px 30px;padding:4px ${PAD}px 16px;font-size:30px;color:#1B2533;align-items:center}
+.key{display:flex;flex-wrap:wrap;gap:10px 30px;padding:4px ${PAD}px 16px;font-size:30px;color:var(--ink);align-items:center}
 .key span{display:inline-flex;align-items:center;gap:9px} .sw{width:28px;height:20px;border-radius:5px;display:inline-block;box-sizing:border-box}
-.sw.tip{width:0;height:0;border-radius:0;border-top:11px solid transparent;border-bottom:11px solid transparent;border-left:20px solid #1E7B4B}
+.sw.off{background:var(--good);height:12px} .sw.tip{width:0;height:0;border-radius:0;border-top:11px solid transparent;border-bottom:11px solid transparent;border-left:20px solid var(--good)}
 </style>${rows.map(r => `<div class="row">${r.map(cell).join('')}${bars(r)}</div>`).join('')}<div class="key">${key}</div>`;
 const tmp = OUT.replace(/\.png$/, '.html'); writeFileSync(tmp, html);
 const b = await browser(); const pg = await b.newPage({ viewport: { width: W, height: 500 }, deviceScaleFactor: 2 });

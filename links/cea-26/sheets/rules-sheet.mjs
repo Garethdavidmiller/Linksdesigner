@@ -11,18 +11,18 @@
 // columns went, because a manager reading this is not shown the drafts. The folder is still read, but only to
 // decide which fatigue factors apply to any rotation here; the drafts side by side are the one-page summary.
 //
-//   node docs/links-26/tooling/rules-sheet.mjs      → docs/links-26/links-26-rules.pdf
+//   node links/cea-26/sheets/rules-sheet.mjs      → sheets/out/links-26-rules.pdf (the one people have is kept: print.mjs keepSent)
 // A full `regenerate.mjs` run renders it too, after every sheet.
 import { fileURLToPath } from 'node:url';
 import { LINES, COVER_WEEKS, WORKING_LINES, CONTRACT_MINUTES, DAYS_CEILING, COVER_LINES, daysAYear, longDates } from '../../../tools/link.mjs';
 import { writeFileSync, readFileSync, mkdirSync } from 'node:fs';
-import { browser, styleLinks } from '../../../tools/print.mjs';
+import { browser, fitPages, styleLinks, keepSent } from '../../../tools/print.mjs';
 import { today, assess, sheetRules as currentRules, flexibleRules, folderStats, OFFICE, OFFICE_HELP_TEXT, demand, MAX_CONSECUTIVE_WORKED_DAYS } from '../../../tools/report-data.mjs';
 import { assessFatigue } from '../../../engine/fatigue.js';
 
-const SHEETS = new URL('./', import.meta.url), ICON = new URL('styles/icon-192.png', SHEETS).href;
+const SHEETS = new URL('./', import.meta.url);
 mkdirSync(new URL('out/', SHEETS), { recursive: true });
-const OUT = fileURLToPath(new URL('../pdf/links-26-rules.pdf', import.meta.url));
+const OUT = fileURLToPath(new URL('out/links-26-rules.pdf', import.meta.url));
 const RENDERED = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });   // "1 Nov 2026", the pack's one date form
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const hm = m => `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}m`;
@@ -96,65 +96,10 @@ const ffTitle = r => r.code === 'FF2' ? 'Early shift starting 05:00 to 06:59' : 
 const ffRows = live.map(r => `<tr><td class="ff-code">${esc(r.code)}</td><td>${ffTitle(r)}${r.confirm ? ' <span class="conf">definition to confirm</span>' : ''}</td><td class="fam">${esc(r.family)}</td><td class="num">${ffStatus(r)}</td></tr>`).join('');
 
 const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>The December 2026 rules — the new CEA link</title>
-${styleLinks(SHEETS)}
-<style>
-@page { size: A4; margin: 11mm 11mm 13mm; }
-html, body { background: white !important; color: var(--text-dark); padding: 0 !important; margin: 0; font-family: var(--font-sans); font-size: 10.5px; line-height: 1.36; }
-.rng { white-space: nowrap; }
-.page { page-break-after: always; position: relative; height: 273mm; box-sizing: border-box; }   /* the printable height: the footer sits at the same place on both pages */
-.page:last-child { page-break-after: auto; }
-.mast { background: var(--primary-blue); color: white; padding: 12px 20px 11px; border-bottom: 4px solid var(--accent-gold); border-radius: var(--radius); display: flex; gap: 16px; align-items: center; }
-.mast img { width: 44px; height: 44px; border-radius: 10px; }
-.mast .eyebrow { color: var(--accent-gold); font-size: 10px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; }
-.mast h1 { margin: 2px 0; font-size: 22px; font-weight: 800; color: white; letter-spacing: -.2px; }
-.mast .sub { color: rgba(255,255,255,.78); font-size: 11.5px; text-wrap: balance; }
-ul.rnotes { font-size: 9px; line-height: 1.38; margin: 4px 0 0; padding: 0; list-style: none; } ul.rnotes li { display: inline; } ul.rnotes li + li { margin-left: .28em; }   /* run in, each under its bold label: a list or two columns took 33px the page does not have.
-   One word space between notes, not two: the bold label marks where each begins, and the wider gap read as a double space
-   typed in error (whole-pack polish, 9 Nov 2026) */
-.mast .meta { color: rgba(255,255,255,.55); font-size: 9.5px; margin-top: 4px; }
-h2 { font-size: 13.5px; color: var(--primary-blue); margin: 9px 0 3px; font-weight: 800; }
-h2 .tag { font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .4px; padding: 1px 7px; border-radius: 8px; margin-left: 8px; vertical-align: 2px; }
-.tag.hard { background: var(--primary-blue); color: white; } .tag.soft { background: var(--accent-gold); color: var(--primary-blue); } .tag.flex { background: color-mix(in srgb, var(--primary-blue) 40%, white); color: var(--primary-blue); } .tag.adv { background: var(--surface-sunken); color: var(--text-mid); }
-p { margin: 3px 0 6px; } .muted { color: var(--text-mid); }
-.lead { font-size: 10.5px; }
-.tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 8px 0 2px; }
-.tier { background: var(--surface-sunken); border-radius: var(--radius-sm); padding: 6px 10px; font-size: 9.4px; line-height: 1.35; border-top: 3px solid var(--primary-blue); }
-.tier:nth-child(2) { border-top-color: var(--accent-gold); } .tier:nth-child(3) { border-top-color: color-mix(in srgb, var(--primary-blue) 40%, white); } .tier:nth-child(4) { border-top-color: var(--border-mid); }
-.tier b.k { display: block; font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .3px; color: var(--primary-blue); margin-bottom: 3px; }
-.basics { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 18px; font-size: 9.4px; line-height: 1.36; }
-.basics b { color: var(--text-dark); }
-table.t { border-collapse: collapse; width: 100%; font-size: 9.3px; line-height: 1.34; }
-table.t th, table.t td { padding: 2px 6px; border-bottom: 1px solid var(--border-light); text-align: left; vertical-align: top; }
-table.t th { background: var(--surface-sunken); color: var(--text-mid); font-size: 8.6px; text-transform: uppercase; letter-spacing: .3px; }
-table.t td.num, table.t th.num { text-align: right; font-variant-numeric: tabular-nums; }
-table.t tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--surface-sunken) 55%, white); }
-.tt { font-variant-numeric: tabular-nums; white-space: nowrap; }
-td.ok, td.miss { color: var(--text-dark); padding-left: calc(6px + 1.05em) !important; text-indent: -1.05em; }
-.mk { display: inline-block; width: 1.05em; text-indent: 0; font-weight: 800; } .mk-ok { color: var(--success-green); } .mk-no { color: var(--danger-red, #b3261e); }
-.hard, .dec { table-layout: fixed; } .dec td:nth-child(1), .dec th:nth-child(1) { width: 25%; } .dec td:nth-child(2), .dec th:nth-child(2) { width: 52%; } .dec td:nth-child(3), .dec th:nth-child(3) { width: 23%; } table.t td.num { white-space: nowrap; }
-.hard td:nth-child(1), .hard th:nth-child(1) { width: 25%; } .hard td:nth-child(2), .hard th:nth-child(2) { width: 52%; } .hard td:nth-child(3), .hard th:nth-child(3) { width: 23%; }
-.ff td.ff-code { font-weight: 800; color: var(--primary-blue); white-space: nowrap; width: 40px; } .ff td.fam { color: var(--text-light); white-space: nowrap; width: 110px; }
-.upto-i { color: var(--text-mid); font-weight: 400; }
-.upto { display: block; font-size: 8px; color: var(--text-mid); font-weight: 400; text-indent: 0; }
-.conf { display: inline-block; font-size: 8px; padding: 0 6px; border-radius: 8px; background: color-mix(in srgb, var(--warning-amber) 18%, white); color: color-mix(in srgb, var(--warning-amber) 55%, black); margin-left: 4px; vertical-align: 1px; }
-.callout { border-left: 3px solid var(--accent-gold); background: var(--surface-sunken); padding: 6px 12px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 6px 0; font-size: 9.8px; }
-ul.list { margin: 3px 0 4px; padding-left: 17px; font-size: 9.8px; line-height: 1.42; } ul.list li { margin: 2px 0; }
-table.t.ff th.num, table.t.ff td.num { text-align: left; }
-.page + .page h2 { margin-top: 7px; } .page + .page table.t td { padding-top: 1.5px; padding-bottom: 1.5px; }   /* page 2 ended 1 mm above its
-   footer (pack polish, 1 Nov 2026): its headings give back 2px each and its table rows 1px, so it ends as page 1 does */   /* today's column reads from the left, as every other column on both pages */
-ol.open { margin: 3px 0 4px; padding-left: 19px; font-size: 9.8px; line-height: 1.42; } ol.open li { margin: 3px 0; }
-.foot { position: absolute; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; font-size: 8.5px; color: var(--text-light); border-top: 1px solid var(--border-light); padding-top: 4px; }
-.foot b { color: var(--primary-blue); }
-/* POLISH (1 Oct 2026): the basics flow down two columns rather than sitting in a grid whose rows took the height of
-   the longer left-hand item, which left the right-hand ones floating in uneven gaps; a top bar is square on its own
-   side, as on the sheets; no paragraph ends on a lone word */
-.basics { display: block; column-count: 2; column-gap: 18px; } .basics > div { break-inside: avoid; margin: 0 0 4px; }
-.tier { border-radius: 0 0 var(--radius-sm) var(--radius-sm); }
-* { text-wrap: pretty; } h1, h2 { text-wrap: balance; }
-</style></head><body>
+${styleLinks(SHEETS, ['satin.css', 'proposal.css', 'folder.css'])}</head><body class="ruleset">
 
 <section class="page">
-  <div class="mast"><img src="${ICON}" alt=""><div><div class="eyebrow">Marylebone Roster · Link Designer · the rules</div><h1>The December 2026 rules</h1>
+  <div class="mast"><div><div class="eyebrow">Marylebone Roster · Link Designer · the rules</div><h1>The December 2026 rules</h1>
   <div class="sub">The rules every proposed CEA link is measured against, with today’s link beside each one</div>
   <div class="meta">Prepared ${RENDERED} · the rules and every figure below are read from the same code that writes the proposal sheets, not typed</div></div></div>
 
@@ -186,7 +131,7 @@ ol.open { margin: 3px 0 4px; padding-left: 19px; font-size: 9.8px; line-height: 
   <h2>December rules — the 2026 staffing rules <span class="tag soft">met or not</span></h2>
   <p class="lead">The staffing headcounts are <b>minimums</b>: too few is the problem, never too many. The other rules use the bounds shown. The staffing levels and Sunday cover were confirmed verbally; the ${LINES}-line link and ${COVER_WEEKS} cover weeks were set on 1 Oct 2026.</p>
   <table class="t dec"><thead><tr><th>Rule</th><th>What it asks, exactly</th><th>Today’s link</th></tr></thead><tbody>${decRows}</tbody></table>
-  <p class="muted" style="font-size:9px">Today’s figures read Mon–Fri · Saturday · Sunday; a range means the weekdays differ.</p>
+  <p class="muted small">Today’s figures read Mon–Fri · Saturday · Sunday; a range means the weekdays differ.</p>
 
   <div class="foot"><span>Page 1 of 2 — Hard limits and the December 2026 rules</span><span><b>December 2026 rules</b> · Marylebone Roster — Link Designer</span></div>
 </section>
@@ -226,7 +171,7 @@ ol.open { margin: 3px 0 4px; padding-left: 19px; font-size: 9.8px; line-height: 
   </ol>
 
 
-  <div class="callout" style="margin-top:2px;padding-top:4px;padding-bottom:4px"><b>Changing a rule.</b> Every proposal sheet is checked against this set by the same code. Change a rule and every sheet and this page are re-rendered together, so no sheet is ever judged against an older version of it.</div>
+  <div class="callout"><b>Changing a rule.</b> Every proposal sheet is checked against this set by the same code. Change a rule and every sheet and this page are re-rendered together, so no sheet is ever judged against an older version of it.</div>
 
   <div class="foot"><span>Page 2 of 2 — Flexible rules, fatigue factors, preferences and open questions</span><span><b>December 2026 rules</b> · Marylebone Roster — Link Designer</span></div>
 </section>
@@ -243,16 +188,7 @@ const tidy = h => h.replace(/<td>([^<]{24,})<\/td>/g, (m, t) => `<td>${t.replace
 writeFileSync(htmlOut, longDates(tidy(html)));
 const b = await browser(); const pg = await b.newPage();
 await pg.goto('file://' + htmlOut); await pg.evaluate(() => document.fonts.ready);
-// THE PAGE IS A FIXED HEIGHT, so content that does not fit is HIDDEN, not pushed onto another page — a row added on
-// 5 Oct 2026 silently hid the choice guide's last row and the closing paragraph. Refuse to print a page that overflows.
-// Measured at the PRINT width (A4 less the 11 mm side margins, 711 px) under print media: at screen width the text
-// wraps less and an over-full page looks fine, which is how the first version of this guard passed a broken page.
-{ await pg.emulateMedia({ media: 'print' }); await pg.setViewportSize({ width: 711, height: 1100 });
-  const over = await pg.evaluate(() => [...document.querySelectorAll('.page')].map((p, i) => { const foot = p.querySelector('.foot');
-    const lim = foot ? foot.getBoundingClientRect().top : p.getBoundingClientRect().bottom;
-    const low = Math.max(...[...p.children].filter(c => c !== foot).map(c => c.getBoundingClientRect().bottom));
-    return [i + 1, Math.round(Math.max(low - lim, p.scrollHeight - p.clientHeight, p.scrollWidth - p.clientWidth))]; }).filter(([, d]) => d > 1));   // and nothing wider than the page (pack polish)
-  if (over.length) throw new Error(`content runs into the footer or off the page (page, px): ${JSON.stringify(over)}`); }
+await fitPages(pg, 'the rules sheet');
 await pg.pdf({ path: OUT, format: 'A4', printBackground: true, preferCSSPageSize: true });
 await b.close();
-console.log('wrote', OUT);
+keepSent(OUT, new URL('../pdf/links-26-rules.pdf', import.meta.url));

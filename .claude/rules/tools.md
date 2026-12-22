@@ -7,5 +7,5 @@ paths: ["tools/**", "links/*/sheets/**", "links/*/tooling/**"]
 - A new switch is **off unless set**, so an old command still means what it did. Say what it does in the script's header, with the date.
 - `judge.mjs` counts the hard limits from the cells and then checks the engine agrees. Keep both: one alone cannot catch its own mistake.
 - A rule added to `judge` needs a rota that breaks it, in `tools/test/judge.test.mjs`.
-- Styles in `links/*/sheets/styles/` are frozen with the sheets. Changing them changes a printout people already hold.
+- Everything printed or shown is Satin 1.1: `links/*/sheets/styles/satin.css` first, its tokens and no other colour (`tools/test/satin.test.mjs`). A sheet already sent is its stored PDF and is never printed over (`keepSent`, `print.mjs`).
 - Give a solver four workers at most on this machine, and one long run at a time.
