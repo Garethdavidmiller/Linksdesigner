@@ -33,7 +33,7 @@ hour short of its contract; the league ranks illegal rotas happily; `npm run sel
 | **Late finishes** | Finishes at 23:00 or later, a year each. 42 is the least three closers can give, so it is no achievement | The figure that does differ is finishes at **22:00 or later**: 94 a year on most designs, 78 today. The rules alone would give 74. The rest is two floor lates finishing with the ticket office |
 | **Long shifts** | Over 8h 30m | **Say which: earlies only, or every shift.** Short Run has 20 and about 26, today none and 31. Its closers are the long ones |
 | **Heaviest and lightest week** | Monday to Saturday hours, working weeks only | No rule sets either. With the Sunday in, the order of two designs can change |
-| **Shift times** | How many different ones, and how many Mon–Sat are today's | "Today's time" may be worked on another day today |
+| **Shift times** | How many different ones, and how many Mon–Sat are today's | "Today's time" may be worked on another day today. **It counts times, not shifts**: Home Grown has 10 of 12 times, and 72 of its 89 shifts |
 
 ## 3. Leave
 
