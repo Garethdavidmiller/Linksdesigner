@@ -178,4 +178,7 @@ the first keeps 20 weeks on one shift time, the second trades three of them for 
 4. Sentences are where the faults are. In almost every review of this work the figures were right and the words were wrong. Any "only", "most",
    "fewest" or "none" is a claim: check it against every other design, and again when one joins or leaves.
    **Claim an edge or a cost only where a design beats or trails every other beside it by more than 5%.** Nearer than that is "about the same".
-5. The app gets one small file: `npm run handover -- "<Name>" <first Sunday>`.
+5. **A presentation:** `npm run deck -- "<Name>"` makes both, one for colleagues and one for managers, every figure counted from the rota. Look at
+   every slide as a picture and read it aloud: a true sentence can still be the wrong one to lead with. What is settled about the link, and
+   what happens next, is `links/cea-26/presentations/words.json`; change it there as things are decided.
+6. The app gets one small file: `npm run handover -- "<Name>" <first Sunday>`.

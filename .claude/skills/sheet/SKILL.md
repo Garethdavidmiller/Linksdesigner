@@ -18,5 +18,16 @@ keeping, and its front page sets it beside that design, every figure from the ju
 6. Print one page of an old sheet beside it. Same sizes, same footer height? If one element is too wide, the browser shrinks the whole sheet without a word.
 7. `npm run sheets:check`, then show the owner the pictures before calling it done. Nothing is sent or published unless they ask.
 
-A new link needs its own copy of `sheets/`: the words in these are about 26 lines. Decks are in `links/cea-26/presentations/`, with the ones they were made from in `templates/`; the
-scripts that built them are in `record/links-26/tooling/` and are not run here.
+**A presentation:** `npm run deck -- "<design>"` makes two, for colleagues and for managers, each a `.pptx` to edit and a `.pdf` to send, in `links/cea-26/sheets/out/`.
+
+1. `--beside "A,B"` adds what this design gives and costs against those, for managers only. Ask which ones: colleagues are only ever shown today's link.
+2. `--notes notes.json`, `{ "different": ["…"] }`, adds up to four plain lines on what makes it different. **You write these; the owner reads them before anybody else.**
+   No figures, no recommendation: it refuses both.
+3. Read `links/cea-26/presentations/words.json` first. It holds what no rota does: why the link changes, what is settled, what happens next. Is it all still true?
+4. Then steps 4 and 5 above. Text that does not fit stops the build; text that fits and reads badly does not.
+5. It goes in `links/cea-26/presentations/` only when the owner says it is finished. The seven designs' decks there were made by hand and stay as they were sent.
+6. A rota that is not kept needs `--title "…"`, says DRAFT on every slide and is written to `private/`, which git ignores. **Never move it out of there.**
+
+It needs `pip install python-pptx`, the Inter fonts (`apt install fonts-inter`) and LibreOffice for the PDF.
+
+A new link needs its own copy of `sheets/`: the words in these are about 26 lines. The scripts that built the older decks are in `record/links-26/tooling/` and are not run.

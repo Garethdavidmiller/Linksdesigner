@@ -1,0 +1,1181 @@
+{
+"about": "What the seven finished presentations print, read out of the .pptx files on 22 Dec 2026: label, then today’s figure, then the design’s with its mark. deck.test.mjs holds npm run deck to them. They were made before it, by other code and by hand.",
+"decks": {
+"Balanced V6|colleagues": {
+"Contracted hours a week": [
+"35h",
+"35h"
+],
+"Contracted days at work a week": [
+"4.20",
+"4.19"
+],
+"Contracted days at work a year": [
+"219.0",
+"218.6"
+],
+"Saturdays a year, at time and a quarter": [
+"26",
+"28"
+],
+"Sunday overtime to share — each, a year": [
+"21",
+"20"
+],
+"A late against an early, same day, on average": [
+"32 min longer",
+"▲ 17 min longer"
+],
+"Average early, Monday to Saturday": [
+"7h 59m",
+"▲ 8h 06m"
+],
+"Average late, Monday to Saturday": [
+"8h 29m",
+"✓ 8h 24m"
+],
+"Average shift, Monday to Saturday": [
+"8h 14m",
+"▲ 8h 16m"
+],
+"Finishing at 23:00 or later — each, a year": [
+"39",
+"▲ 42"
+],
+"Finishing at 22:00 or later — each, a year": [
+"78",
+"▲ 94"
+],
+"Starting at 06:20 — each, a year": [
+"62",
+"50"
+],
+"Shortest rest between shifts": [
+"12h 30m",
+"✓ 14h 20m"
+],
+"Full weekends off, about a year": [
+"10",
+"✓ 12"
+],
+"Most days worked in a row": [
+"7 (up to 9)",
+"5 (up to 10)"
+],
+"Rest-day breaks of two days or more": [
+"13 of 17",
+"▲ 16 of 27"
+],
+"Weeks on one shift time, all earlies or all lates": [
+"7 of 16",
+"▲ 7 of 21"
+],
+"Days off in a row — best place to book": [
+"30",
+"30"
+],
+"Days off in a row — on average": [
+"23.4",
+"23.5"
+],
+"Days off in a row — worst place": [
+"19",
+"19"
+],
+"Leave for four full weeks off, at best": [
+"14",
+"14"
+],
+"On duty on a weekday": [
+"11–12",
+"✓ 15"
+],
+"On duty on a Saturday / Sunday": [
+"10 / 8",
+"✓ 14 / 10"
+],
+"Fewest rostered on the floor": [
+"2",
+"✓ 3"
+],
+"Avoidable fatigue warnings, cover weeks aside": [
+"4 (up to 5)",
+"✓ 0 (up to 4)"
+],
+"Average shift · longest shift": [
+"8h 14m · 9h 10m",
+"8h 16m · 9h 00m"
+],
+"Different shift times": [
+"18",
+"17 (9 you know)"
+],
+"On duty weekday · Saturday · Sunday": [
+"11–12 · 10 · 8",
+"15 · 14 · 10"
+]
+},
+"Balanced V6|managers": {
+"On duty each day (Sunday: at least 10)": [
+"11–12 · 10 · 8",
+"✓ 15 · 14 · 10"
+],
+"At the open, at least 4 (06:20, Sun 07:15)": [
+"4 · 4 · 3",
+"✓ 4 · 5 · 4"
+],
+"Still on duty at 22:00, at least 5": [
+"4 · 2 · 3",
+"✓ 5 · 7 · 5"
+],
+"Through to the close, at least 3": [
+"2 · 2 · 3",
+"✓ 3 · 3 · 3"
+],
+"Fewest on the floor at any time, at least 2": [
+"2 · 2 · 2",
+"✓ 3 · 3 · 3"
+],
+"People on the link": [
+"20",
+"26"
+],
+"Contracted hours a week": [
+"35h",
+"35h"
+],
+"Cover weeks (for leave and sickness)": [
+"4 of 20 (20%)",
+"5 of 26 (19%)"
+],
+"People needed each Sunday (overtime)": [
+"8",
+"10"
+],
+"Avoidable fatigue warnings, cover weeks aside": [
+"4 (up to 5)",
+"✓ 0 (up to 4)"
+],
+"Most days in a row (limit 13)": [
+"7 (up to 9)",
+"5 (up to 10)"
+],
+"Shortest rest between shifts (limit 12h)": [
+"12h 30m",
+"✓ 14h 20m"
+],
+"Longest shift, any day": [
+"9h 10m",
+"✓ 9h 00m"
+]
+},
+"Balanced V10|colleagues": {
+"Contracted hours a week": [
+"35h",
+"35h"
+],
+"Contracted days at work a week": [
+"4.20",
+"4.19"
+],
+"Contracted days at work a year": [
+"219.0",
+"218.6"
+],
+"Saturdays a year, at time and a quarter": [
+"26",
+"28"
+],
+"Sunday overtime to share — each, a year": [
+"21",
+"20"
+],
+"A late against an early, same day, on average": [
+"32 min longer",
+"▲ 17 min longer"
+],
+"Average early, Monday to Saturday": [
+"7h 59m",
+"▲ 8h 06m"
+],
+"Average late, Monday to Saturday": [
+"8h 29m",
+"✓ 8h 24m"
+],
+"Average shift, Monday to Saturday": [
+"8h 14m",
+"▲ 8h 16m"
+],
+"Finishing at 23:00 or later — each, a year": [
+"39",
+"▲ 42"
+],
+"Finishing at 22:00 or later — each, a year": [
+"78",
+"▲ 94"
+],
+"Starting at 06:20 — each, a year": [
+"62",
+"50"
+],
+"Shortest rest between shifts": [
+"12h 30m",
+"✓ 14h 20m"
+],
+"Full weekends off, about a year": [
+"10",
+"✓ 14"
+],
+"Most days worked in a row": [
+"7 (up to 9)",
+"✓ 5 (up to 6)"
+],
+"Rest-day breaks of two days or more": [
+"13 of 17",
+"20 of 26"
+],
+"Weeks on one shift time, all earlies or all lates": [
+"7 of 16",
+"✓ 18 of 21"
+],
+"Days off in a row — best place to book": [
+"30",
+"30"
+],
+"Days off in a row — on average": [
+"23.4",
+"23.5"
+],
+"Days off in a row — worst place": [
+"19",
+"✓ 20"
+],
+"Leave for four full weeks off, at best": [
+"14",
+"✓ 13"
+],
+"On duty on a weekday": [
+"11–12",
+"✓ 15"
+],
+"On duty on a Saturday / Sunday": [
+"10 / 8",
+"✓ 14 / 10"
+],
+"Fewest rostered on the floor": [
+"2",
+"✓ 3"
+],
+"Avoidable fatigue warnings, cover weeks aside": [
+"4 (up to 5)",
+"✓ 0"
+],
+"Average shift · longest shift": [
+"8h 14m · 9h 10m",
+"8h 16m · 9h 00m"
+],
+"Different shift times": [
+"18",
+"17 (9 you know)"
+],
+"On duty weekday · Saturday · Sunday": [
+"11–12 · 10 · 8",
+"15 · 14 · 10"
+]
+},
+"Balanced V10|managers": {
+"On duty each day (Sunday: at least 10)": [
+"11–12 · 10 · 8",
+"✓ 15 · 14 · 10"
+],
+"At the open, at least 4 (06:20, Sun 07:15)": [
+"4 · 4 · 3",
+"✓ 4 · 5 · 4"
+],
+"Still on duty at 22:00, at least 5": [
+"4 · 2 · 3",
+"✓ 5 · 7 · 5"
+],
+"Through to the close, at least 3": [
+"2 · 2 · 3",
+"✓ 3 · 3 · 3"
+],
+"Fewest on the floor at any time, at least 2": [
+"2 · 2 · 2",
+"✓ 3 · 3 · 3"
+],
+"People on the link": [
+"20",
+"26"
+],
+"Contracted hours a week": [
+"35h",
+"35h"
+],
+"Cover weeks (for leave and sickness)": [
+"4 of 20 (20%)",
+"5 of 26 (19%)"
+],
+"People needed each Sunday (overtime)": [
+"8",
+"10"
+],
+"Avoidable fatigue warnings, cover weeks aside": [
+"4 (up to 5)",
+"✓ 0"
+],
+"Most days in a row (limit 13)": [
+"7 (up to 9)",
+"✓ 5 (up to 6)"
+],
+"Shortest rest between shifts (limit 12h)": [
+"12h 30m",
+"✓ 14h 20m"
+],
+"Longest shift, any day": [
+"9h 10m",
+"✓ 9h 00m"
+]
+},
+"Level Crossing|colleagues": {
+"Contracted hours a week": [
+"35h",
+"35h"
+],
+"Contracted days at work a week": [
+"4.20",
+"4.19"
+],
+"Contracted days at work a year": [
+"219.0",
+"218.6"
+],
+"Saturdays a year, at time and a quarter": [
+"26",
+"28"
+],
+"Sunday overtime to share — each, a year": [
+"21",
+"20"
+],
+"A late against an early, same day, on average": [
+"32 min longer",
+"▲ 16 min longer"
+],
+"Average early, Monday to Saturday": [
+"7h 59m",
+"▲ 8h 07m"
+],
+"Average late, Monday to Saturday": [
+"8h 29m",
+"✓ 8h 23m"
+],
+"Average shift, Monday to Saturday": [
+"8h 14m",
+"▲ 8h 16m"
+],
+"Finishing at 23:00 or later — each, a year": [
+"39",
+"▲ 42"
+],
+"Finishing at 22:00 or later — each, a year": [
+"78",
+"▲ 94"
+],
+"Starting at 06:20 — each, a year": [
+"62",
+"58"
+],
+"Shortest rest between shifts": [
+"12h 30m",
+"✓ 14h 20m"
+],
+"Full weekends off, about a year": [
+"10",
+"✓ 14"
+],
+"Most days worked in a row": [
+"7 (up to 9)",
+"✓ 5 (up to 6)"
+],
+"Rest-day breaks of two days or more": [
+"13 of 17",
+"21 of 26"
+],
+"Weeks on one shift time, all earlies or all lates": [
+"7 of 16",
+"✓ 18 of 21"
+],
+"Days off in a row — best place to book": [
+"30",
+"30"
+],
+"Days off in a row — on average": [
+"23.4",
+"23.4"
+],
+"Days off in a row — worst place": [
+"19",
+"19"
+],
+"Leave for four full weeks off, at best": [
+"14",
+"14"
+],
+"On duty on a weekday": [
+"11–12",
+"✓ 15"
+],
+"On duty on a Saturday / Sunday": [
+"10 / 8",
+"✓ 14 / 10"
+],
+"Fewest rostered on the floor": [
+"2",
+"✓ 3"
+],
+"Avoidable fatigue warnings, cover weeks aside": [
+"4 (up to 5)",
+"✓ 0"
+],
+"Average shift · longest shift": [
+"8h 14m · 9h 10m",
+"8h 16m · 9h 00m"
+],
+"Different shift times": [
+"18",
+"13 (7 you know)"
+],
+"On duty weekday · Saturday · Sunday": [
+"11–12 · 10 · 8",
+"15 · 14 · 10"
+]
+},
+"Level Crossing|managers": {
+"On duty each day (Sunday: at least 10)": [
+"11–12 · 10 · 8",
+"✓ 15 · 14 · 10"
+],
+"At the open, at least 4 (06:20, Sun 07:15)": [
+"4 · 4 · 3",
+"✓ 5 · 4 · 4"
+],
+"Still on duty at 22:00, at least 5": [
+"4 · 2 · 3",
+"✓ 7 · 7 · 5"
+],
+"Through to the close, at least 3": [
+"2 · 2 · 3",
+"✓ 3 · 3 · 3"
+],
+"Fewest on the floor at any time, at least 2": [
+"2 · 2 · 2",
+"✓ 3 · 3 · 3"
+],
+"People on the link": [
+"20",
+"26"
+],
+"Contracted hours a week": [
+"35h",
+"35h"
+],
+"Cover weeks (for leave and sickness)": [
+"4 of 20 (20%)",
+"5 of 26 (19%)"
+],
+"People needed each Sunday (overtime)": [
+"8",
+"10"
+],
+"Avoidable fatigue warnings, cover weeks aside": [
+"4 (up to 5)",
+"✓ 0"
+],
+"Most days in a row (limit 13)": [
+"7 (up to 9)",
+"✓ 5 (up to 6)"
+],
+"Shortest rest between shifts (limit 12h)": [
+"12h 30m",
+"✓ 14h 20m"
+],
+"Longest shift, any day": [
+"9h 10m",
+"✓ 9h 00m"
+]
+},
+"Middle Ground|colleagues": {
+"Contracted hours a week": [
+"35h",
+"35h"
+],
+"Contracted days at work a week": [
+"4.20",
+"4.19"
+],
+"Contracted days at work a year": [
+"219.0",
+"218.6"
+],
+"Saturdays a year, at time and a quarter": [
+"26",
+"28"
+],
+"Sunday overtime to share — each, a year": [
+"21",
+"20"
+],
+"A late against an early, same day, on average": [
+"32 min longer",
+"▲ 12 min longer"
+],
+"Average early, Monday to Saturday": [
+"7h 59m",
+"▲ 8h 09m"
+],
+"Average late, Monday to Saturday": [
+"8h 29m",
+"✓ 8h 21m"
+],
+"Average shift, Monday to Saturday": [
+"8h 14m",
+"▲ 8h 16m"
+],
+"Finishing at 23:00 or later — each, a year": [
+"39",
+"▲ 42"
+],
+"Finishing at 22:00 or later — each, a year": [
+"78",
+"▲ 94"
+],
+"Starting at 06:20 — each, a year": [
+"62",
+"48"
+],
+"Shortest rest between shifts": [
+"12h 30m",
+"✓ 14h 35m"
+],
+"Full weekends off, about a year": [
+"10",
+"✓ 14"
+],
+"Most days worked in a row": [
+"7 (up to 9)",
+"✓ 5 (up to 7)"
+],
+"Rest-day breaks of two days or more": [
+"13 of 17",
+"20 of 26"
+],
+"Weeks on one shift time, all earlies or all lates": [
+"7 of 16",
+"✓ 18 of 21"
+],
+"Days off in a row — best place to book": [
+"30",
+"30"
+],
+"Days off in a row — on average": [
+"23.4",
+"23.4"
+],
+"Days off in a row — worst place": [
+"19",
+"✓ 20"
+],
+"Leave for four full weeks off, at best": [
+"14",
+"14"
+],
+"On duty on a weekday": [
+"11–12",
+"✓ 15"
+],
+"On duty on a Saturday / Sunday": [
+"10 / 8",
+"✓ 14 / 10"
+],
+"Fewest rostered on the floor": [
+"2",
+"✓ 3"
+],
+"Avoidable fatigue warnings, cover weeks aside": [
+"4 (up to 5)",
+"✓ 0 (up to 1)"
+],
+"Average shift · longest shift": [
+"8h 14m · 9h 10m",
+"8h 16m · 8h 30m"
+],
+"Different shift times": [
+"18",
+"13 (7 you know)"
+],
+"On duty weekday · Saturday · Sunday": [
+"11–12 · 10 · 8",
+"15 · 14 · 10"
+]
+},
+"Middle Ground|managers": {
+"On duty each day (Sunday: at least 10)": [
+"11–12 · 10 · 8",
+"✓ 15 · 14 · 10"
+],
+"At the open, at least 4 (06:20, Sun 07:15)": [
+"4 · 4 · 3",
+"✓ 4 · 4 · 4"
+],
+"Still on duty at 22:00, at least 5": [
+"4 · 2 · 3",
+"✓ 7 · 6 · 5"
+],
+"Through to the close, at least 3": [
+"2 · 2 · 3",
+"✓ 3 · 3 · 3"
+],
+"Fewest on the floor at any time, at least 2": [
+"2 · 2 · 2",
+"✓ 3 · 3 · 3"
+],
+"People on the link": [
+"20",
+"26"
+],
+"Contracted hours a week": [
+"35h",
+"35h"
+],
+"Cover weeks (for leave and sickness)": [
+"4 of 20 (20%)",
+"5 of 26 (19%)"
+],
+"People needed each Sunday (overtime)": [
+"8",
+"10"
+],
+"Avoidable fatigue warnings, cover weeks aside": [
+"4 (up to 5)",
+"✓ 0 (up to 1)"
+],
+"Most days in a row (limit 13)": [
+"7 (up to 9)",
+"✓ 5 (up to 7)"
+],
+"Shortest rest between shifts (limit 12h)": [
+"12h 30m",
+"✓ 14h 35m"
+],
+"Longest shift, any day": [
+"9h 10m",
+"✓ 8h 30m"
+]
+},
+"Short Run|colleagues": {
+"Contracted hours a week": [
+"35h",
+"35h"
+],
+"Contracted days at work a week": [
+"4.20",
+"4.19"
+],
+"Contracted days at work a year": [
+"219.0",
+"218.6"
+],
+"Saturdays a year, at time and a quarter": [
+"26",
+"28"
+],
+"Sunday overtime to share — each, a year": [
+"21",
+"20"
+],
+"A late against an early, same day, on average": [
+"32 min longer",
+"▲ 20 min shorter"
+],
+"Average early, Monday to Saturday": [
+"7h 59m",
+"▲ 8h 26m"
+],
+"Average late, Monday to Saturday": [
+"8h 29m",
+"✓ 8h 06m"
+],
+"Average shift, Monday to Saturday": [
+"8h 14m",
+"▲ 8h 16m"
+],
+"Finishing at 23:00 or later — each, a year": [
+"39",
+"▲ 42"
+],
+"Finishing at 22:00 or later — each, a year": [
+"78",
+"▲ 92"
+],
+"Starting at 06:20 — each, a year": [
+"62",
+"60"
+],
+"Shortest rest between shifts": [
+"12h 30m",
+"✓ 14h 20m"
+],
+"Full weekends off, about a year": [
+"10",
+"✓ 14"
+],
+"Most days worked in a row": [
+"7 (up to 9)",
+"✓ 5 (up to 7)"
+],
+"Rest-day breaks of two days or more": [
+"13 of 17",
+"✓ 22 of 26"
+],
+"Weeks on one shift time, all earlies or all lates": [
+"7 of 16",
+"✓ 18 of 21"
+],
+"Days off in a row — best place to book": [
+"30",
+"▲ 28"
+],
+"Days off in a row — on average": [
+"23.4",
+"23.4"
+],
+"Days off in a row — worst place": [
+"19",
+"✓ 20"
+],
+"Leave for four full weeks off, at best": [
+"14",
+"▲ 15"
+],
+"On duty on a weekday": [
+"11–12",
+"✓ 15"
+],
+"On duty on a Saturday / Sunday": [
+"10 / 8",
+"✓ 14 / 10"
+],
+"Fewest rostered on the floor": [
+"2",
+"✓ 3"
+],
+"Avoidable fatigue warnings, cover weeks aside": [
+"4 (up to 5)",
+"✓ 0 (up to 1)"
+],
+"Average shift · longest shift": [
+"8h 14m · 9h 10m",
+"8h 16m · 9h 00m"
+],
+"Different shift times": [
+"18",
+"15 (9 you know)"
+],
+"On duty weekday · Saturday · Sunday": [
+"11–12 · 10 · 8",
+"15 · 14 · 10"
+]
+},
+"Short Run|managers": {
+"On duty each day (Sunday: at least 10)": [
+"11–12 · 10 · 8",
+"✓ 15 · 14 · 10"
+],
+"At the open, at least 4 (06:20, Sun 07:15)": [
+"4 · 4 · 3",
+"✓ 5 · 5 · 4"
+],
+"Still on duty at 22:00, at least 5": [
+"4 · 2 · 3",
+"✓ 7 · 6 · 5"
+],
+"Through to the close, at least 3": [
+"2 · 2 · 3",
+"✓ 3 · 3 · 3"
+],
+"Fewest on the floor at any time, at least 2": [
+"2 · 2 · 2",
+"✓ 3 · 3 · 3"
+],
+"People on the link": [
+"20",
+"26"
+],
+"Contracted hours a week": [
+"35h",
+"35h"
+],
+"Cover weeks (for leave and sickness)": [
+"4 of 20 (20%)",
+"5 of 26 (19%)"
+],
+"People needed each Sunday (overtime)": [
+"8",
+"10"
+],
+"Avoidable fatigue warnings, cover weeks aside": [
+"4 (up to 5)",
+"✓ 0 (up to 1)"
+],
+"Most days in a row (limit 13)": [
+"7 (up to 9)",
+"✓ 5 (up to 7)"
+],
+"Shortest rest between shifts (limit 12h)": [
+"12h 30m",
+"✓ 14h 20m"
+],
+"Longest shift, any day": [
+"9h 10m",
+"✓ 9h 00m"
+]
+},
+"Clockface|colleagues": {
+"Contracted hours a week": [
+"35h",
+"35h"
+],
+"Contracted days at work a week": [
+"4.20",
+"4.19"
+],
+"Contracted days at work a year": [
+"219.0",
+"218.6"
+],
+"Saturdays a year, at time and a quarter": [
+"26",
+"28"
+],
+"Sunday overtime to share — each, a year": [
+"21",
+"20"
+],
+"A late against an early, same day, on average": [
+"32 min longer",
+"▲ 5 min longer"
+],
+"Average early, Monday to Saturday": [
+"7h 59m",
+"▲ 8h 13m"
+],
+"Average late, Monday to Saturday": [
+"8h 29m",
+"✓ 8h 18m"
+],
+"Average shift, Monday to Saturday": [
+"8h 14m",
+"▲ 8h 16m"
+],
+"Finishing at 23:00 or later — each, a year": [
+"39",
+"▲ 42"
+],
+"Finishing at 22:00 or later — each, a year": [
+"78",
+"▲ 94"
+],
+"Starting at 06:20 — each, a year": [
+"62",
+"60"
+],
+"Shortest rest between shifts": [
+"12h 30m",
+"✓ 14h 35m"
+],
+"Full weekends off, about a year": [
+"10",
+"✓ 14"
+],
+"Most days worked in a row": [
+"7 (up to 9)",
+"✓ 5 (up to 7)"
+],
+"Rest-day breaks of two days or more": [
+"13 of 17",
+"✓ 22 of 26"
+],
+"Weeks on one shift time, all earlies or all lates": [
+"7 of 16",
+"✓ 18 of 21"
+],
+"Days off in a row — best place to book": [
+"30",
+"▲ 28"
+],
+"Days off in a row — on average": [
+"23.4",
+"23.4"
+],
+"Days off in a row — worst place": [
+"19",
+"✓ 20"
+],
+"Leave for four full weeks off, at best": [
+"14",
+"▲ 15"
+],
+"On duty on a weekday": [
+"11–12",
+"✓ 15"
+],
+"On duty on a Saturday / Sunday": [
+"10 / 8",
+"✓ 14 / 10"
+],
+"Fewest rostered on the floor": [
+"2",
+"✓ 3"
+],
+"Avoidable fatigue warnings, cover weeks aside": [
+"4 (up to 5)",
+"✓ 0 (up to 1)"
+],
+"Average shift · longest shift": [
+"8h 14m · 9h 10m",
+"8h 16m · 9h 00m"
+],
+"Different shift times": [
+"18",
+"13 (8 you know)"
+],
+"On duty weekday · Saturday · Sunday": [
+"11–12 · 10 · 8",
+"15 · 14 · 10"
+]
+},
+"Clockface|managers": {
+"On duty each day (Sunday: at least 10)": [
+"11–12 · 10 · 8",
+"✓ 15 · 14 · 10"
+],
+"At the open, at least 4 (06:20, Sun 07:15)": [
+"4 · 4 · 3",
+"✓ 5 · 5 · 4"
+],
+"Still on duty at 22:00, at least 5": [
+"4 · 2 · 3",
+"✓ 7 · 6 · 5"
+],
+"Through to the close, at least 3": [
+"2 · 2 · 3",
+"✓ 3 · 3 · 3"
+],
+"Fewest on the floor at any time, at least 2": [
+"2 · 2 · 2",
+"✓ 3 · 3 · 3"
+],
+"People on the link": [
+"20",
+"26"
+],
+"Contracted hours a week": [
+"35h",
+"35h"
+],
+"Cover weeks (for leave and sickness)": [
+"4 of 20 (20%)",
+"5 of 26 (19%)"
+],
+"People needed each Sunday (overtime)": [
+"8",
+"10"
+],
+"Avoidable fatigue warnings, cover weeks aside": [
+"4 (up to 5)",
+"✓ 0 (up to 1)"
+],
+"Most days in a row (limit 13)": [
+"7 (up to 9)",
+"✓ 5 (up to 7)"
+],
+"Shortest rest between shifts (limit 12h)": [
+"12h 30m",
+"✓ 14h 35m"
+],
+"Longest shift, any day": [
+"9h 10m",
+"✓ 9h 00m"
+]
+},
+"Short Working|colleagues": {
+"Contracted hours a week": [
+"35h",
+"35h"
+],
+"Contracted days at work a week": [
+"4.20",
+"4.19"
+],
+"Contracted days at work a year": [
+"219.0",
+"218.6"
+],
+"Saturdays a year, at time and a quarter": [
+"26",
+"28"
+],
+"Sunday overtime to share — each, a year": [
+"21",
+"20"
+],
+"A late against an early, same day, on average": [
+"32 min longer",
+"▲ 20 min shorter"
+],
+"Average early, Monday to Saturday": [
+"7h 59m",
+"▲ 8h 26m"
+],
+"Average late, Monday to Saturday": [
+"8h 29m",
+"✓ 8h 06m"
+],
+"Average shift, Monday to Saturday": [
+"8h 14m",
+"▲ 8h 16m"
+],
+"Finishing at 23:00 or later — each, a year": [
+"39",
+"▲ 42"
+],
+"Finishing at 22:00 or later — each, a year": [
+"78",
+"▲ 92"
+],
+"Starting at 06:20 — each, a year": [
+"62",
+"60"
+],
+"Shortest rest between shifts": [
+"12h 30m",
+"✓ 14h 20m"
+],
+"Full weekends off, about a year": [
+"10",
+"✓ 14"
+],
+"Most days worked in a row": [
+"7 (up to 9)",
+"✓ 5 (up to 7)"
+],
+"Rest-day breaks of two days or more": [
+"13 of 17",
+"✓ 22 of 26"
+],
+"Weeks on one shift time, all earlies or all lates": [
+"7 of 16",
+"✓ 19 of 21"
+],
+"Days off in a row — best place to book": [
+"30",
+"▲ 28"
+],
+"Days off in a row — on average": [
+"23.4",
+"23.4"
+],
+"Days off in a row — worst place": [
+"19",
+"✓ 20"
+],
+"Leave for four full weeks off, at best": [
+"14",
+"▲ 15"
+],
+"On duty on a weekday": [
+"11–12",
+"✓ 15"
+],
+"On duty on a Saturday / Sunday": [
+"10 / 8",
+"✓ 14 / 10"
+],
+"Fewest rostered on the floor": [
+"2",
+"✓ 3"
+],
+"Avoidable fatigue warnings, cover weeks aside": [
+"4 (up to 5)",
+"✓ 0 (up to 1)"
+],
+"Average shift · longest shift": [
+"8h 14m · 9h 10m",
+"8h 16m · 9h 00m"
+],
+"Different shift times": [
+"18",
+"15 (9 you know)"
+],
+"On duty weekday · Saturday · Sunday": [
+"11–12 · 10 · 8",
+"15 · 14 · 10"
+]
+},
+"Short Working|managers": {
+"On duty each day (Sunday: at least 10)": [
+"11–12 · 10 · 8",
+"✓ 15 · 14 · 10"
+],
+"At the open, at least 4 (06:20, Sun 07:15)": [
+"4 · 4 · 3",
+"✓ 5 · 5 · 4"
+],
+"Still on duty at 22:00, at least 5": [
+"4 · 2 · 3",
+"✓ 7 · 6 · 5"
+],
+"Through to the close, at least 3": [
+"2 · 2 · 3",
+"✓ 3 · 3 · 3"
+],
+"Fewest on the floor at any time, at least 2": [
+"2 · 2 · 2",
+"✓ 3 · 3 · 3"
+],
+"People on the link": [
+"20",
+"26"
+],
+"Contracted hours a week": [
+"35h",
+"35h"
+],
+"Cover weeks (for leave and sickness)": [
+"4 of 20 (20%)",
+"5 of 26 (19%)"
+],
+"People needed each Sunday (overtime)": [
+"8",
+"10"
+],
+"Avoidable fatigue warnings, cover weeks aside": [
+"4 (up to 5)",
+"✓ 0 (up to 1)"
+],
+"Most days in a row (limit 13)": [
+"7 (up to 9)",
+"✓ 5 (up to 7)"
+],
+"Shortest rest between shifts (limit 12h)": [
+"12h 30m",
+"✓ 14h 20m"
+],
+"Longest shift, any day": [
+"9h 10m",
+"✓ 9h 00m"
+]
+}
+}
+}

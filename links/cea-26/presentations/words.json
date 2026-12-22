@@ -1,0 +1,33 @@
+{
+  "about": "THE WORDS A PRESENTATION NEEDS THAT NO ROTA HOLDS (22 Dec 2026). Read by sheets/deck.mjs. Everything else on a slide is worked out from the rota. Change these as things are decided, and never write a figure here: {lines}, {todayLines}, {more} and {cover} are filled in from the link. `chosen` is the design that is the new link; any other is called a proposal, shown to compare. HOW IT WAS CHOSEN, AND BY WHOM, IS NOT SAID (knowledge/PEOPLE.md).",
+  "start": "January 2027",
+  "link": "new CEA link",
+  "chosen": { "name": "Balanced V6", "fingerprint": "1818a1c2" },
+  "why": [
+    { "icon": "train", "head": "A new timetable in December 2026", "text": "More trains, at new times. The new link follows in January 2027." },
+    { "icon": "people", "head": "More of us on the link", "text": "It grows from {todayLines} weeks to {lines}, so {more} more colleagues join it." },
+    { "icon": "calendar", "head": "New staffing levels", "text": "More people on a Sunday, at the close and at 22:00." },
+    { "icon": "ticket", "head": "The ticket office in fixed pairs", "text": "Two early and two late, on the same shifts, every day." }
+  ],
+  "whyNotes": "The timetable changed in December 2026 and the staffing levels change with it, so the link has to be redrawn. The new link starts in January 2027; the day is still to be agreed. The staffing levels were confirmed verbally on 29 September 2026.",
+  "next": {
+    "chosen": ["Look at the full proposal sheet: page 3 shows every week of the link", "Tell Sara Silva, the RMT rep, or your manager what worries you", "Who starts on which line is still to be decided"],
+    "other": ["Look at the full proposal sheet: page 3 shows every week of the link", "{chosen} is the new CEA link. This one is here to compare", "Ask Sara Silva, the RMT rep, or your manager if you have a question"]
+  },
+  "stands": {
+    "chosen": [
+      { "ok": true, "head": "The link: settled", "text": "{chosen} is the new CEA link." },
+      { "ok": true, "head": "{lines} people on the link: decided", "text": "{More} more than today, with {cover} cover weeks." },
+      { "ok": true, "head": "December rules and Sunday cover: confirmed verbally", "text": "Worth having in writing. Sunday work stays overtime." },
+      { "ok": false, "head": "The roster office", "text": "The link has not been through the roster office." },
+      { "ok": false, "head": "Who starts on which line", "text": "Still to be decided, with the day in January 2027 that it starts." }
+    ],
+    "other": [
+      { "ok": true, "head": "The link: settled", "text": "{chosen} is the new CEA link. This one is here to compare." },
+      { "ok": true, "head": "{lines} people on the link: decided", "text": "{More} more than today, with {cover} cover weeks." },
+      { "ok": true, "head": "December rules and Sunday cover: confirmed verbally", "text": "Worth having in writing. Sunday work stays overtime." },
+      { "ok": false, "head": "The roster office", "text": "This design has not been through the roster office." }
+    ],
+    "bar": "Still open: where the 13-day limit is written, and how one fatigue check treats a rest day."
+  }
+}

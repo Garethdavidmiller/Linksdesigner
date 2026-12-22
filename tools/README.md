@@ -16,6 +16,7 @@ Playwright, both on the cloud image; `npm i -g playwright` elsewhere, or name a 
 | `npm run league` | Rank every design. `EXTRA="Name=grid.json"` adds one |
 | `npm run sheets:check` | Every shipped sheet still matches its grid |
 | `npm run draft -- <rota> --beside "<design>" --title "…" --line "…"` | A what-if as a sheet for the owner, set beside the design it changes |
+| `npm run deck -- "<design or rota>" [--beside "A,B"]` | Two presentations, one for colleagues and one for managers, each to edit and to send. Any rota that is not a kept design is marked as a draft |
 | `npm run sheet` | One sheet for a supplied rota: read the script's first lines |
 | `npm run handover -- "<Name>" [Sunday]` | The file the app reads |
 | `npm test` | Engine, judge, other lengths, keep, pages. Seconds |

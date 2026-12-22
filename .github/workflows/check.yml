@@ -25,5 +25,6 @@ jobs:
         with: { node-version: 22 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install ortools==9.15.6755 pulp==3.3.2
+      - run: pip install ortools==9.15.6755 pulp==3.3.2 python-pptx==1.0.2 pillow==13.0.0 && sudo apt-get update -q && sudo apt-get install -yq fonts-inter
       - run: npm run test:solvers
+      - run: python3 tools/test/decks.py
