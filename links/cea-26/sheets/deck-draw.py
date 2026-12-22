@@ -3,7 +3,7 @@
 Everything is a real PowerPoint title, table, chart or text box, so a slide can be edited. NOTHING IS LEFT TO SPILL: each text is measured
 in Inter before it is drawn, takes the largest size that fits its box, and stops the build if the smallest does not. Needs python-pptx,
 Pillow and the Inter fonts (apt install fonts-inter)."""
-import glob, json, os, sys
+import glob, json, os, re, sys
 from functools import lru_cache
 from PIL import ImageFont
 from pptx import Presentation
@@ -62,7 +62,8 @@ def put(frame, paras, size, align=LEFT, anchor=MSO_ANCHOR.TOP, gap=0):
     for i, (text, bold, colour, k) in enumerate(paras):
         p = frame.paragraphs[0] if i == 0 else frame.add_paragraph(); p.alignment = align
         if i and gap: p.space_before = Pt(gap * 72)
-        r = p.add_run(); r.text = text; f = r.font; f.size = Pt(round(size * k, 1)); f.bold = bold; f.name = 'Inter'; f.color.rgb = rgb(colour); r._r.get_or_add_rPr().set('lang', 'en-GB')
+        r = p.add_run(); r.text = re.sub(r'(?<=\w)-(?=\w)', '\u2011', text);   # “six-day” is never split at its hyphen
+        f = r.font; f.size = Pt(round(size * k, 1)); f.bold = bold; f.name = 'Inter'; f.color.rgb = rgb(colour); r._r.get_or_add_rPr().set('lang', 'en-GB')
 
 
 class Deck:
