@@ -17,6 +17,8 @@ Playwright, both on the cloud image; `npm i -g playwright` elsewhere, or name a 
 | `npm run sheets:check` | Every shipped sheet still matches its grid |
 | `npm run draft -- <rota> --beside "<design>" --title "…" --line "…"` | A what-if as a sheet for the owner, set beside the design it changes |
 | `npm run deck -- "<design or rota>" [--beside "A,B"]` | Two presentations, one for colleagues and one for managers, each to edit and to send. Any rota that is not a kept design is marked as a draft |
+| `npm run compare -- "A" "B" ["C" "D"]` | Two to four designs side by side with today's link, one page |
+| `npm run means -- "A" ["B" …]` | What each would mean for six kinds of colleague, one page |
 | `npm run sheet` | One sheet for a supplied rota: read the script's first lines |
 | `npm run handover -- "<Name>" [Sunday]` | The file the app reads |
 | `npm test` | Engine, judge, other lengths, keep, pages. Seconds |

@@ -18,6 +18,16 @@ keeping, and its front page sets it beside that design, every figure from the ju
 6. Print one page of an old sheet beside it. Same sizes, same footer height? If one element is too wide, the browser shrinks the whole sheet without a word.
 7. `npm run sheets:check`, then show the owner the pictures before calling it done. Nothing is sent or published unless they ask.
 
+**A choice between designs:** two pages, any two to four designs, one side of A4 each, from `links/cea-26/sheets/side-by-side.mjs`.
+
+- `npm run compare -- "A" "B" ["C" "D"]`: every figure beside today's link. Where they differ first, then what each has alone, then what they share.
+- `npm run means -- "A" ["B" …]`: what each means for somebody who prefers earlies, prefers lates, swaps for overtime, works their Sundays, wants no overtime, or saves leave.
+- A rota that is not kept goes in as `"A working name=rota.json"`; the page then says it is a draft and goes to `private/`.
+- They choose their own type size to fill the page, and stop rather than print too small. Steps 4 and 5 above still apply: look, and read.
+
+**The look of anything new is Satin's**, the app's design: `links/cea-26/sheets/styles/satin.css`. `shared.css` beside it is the look before that, kept so a sheet already sent
+prints again as it was. Do not start a new page from it.
+
 **A presentation:** `npm run deck -- "<design>"` makes two, for colleagues and for managers, each a `.pptx` to edit and a `.pdf` to send, in `links/cea-26/sheets/out/`.
 
 1. `--beside "A,B"` adds what this design gives and costs against those, for managers only. Ask which ones: colleagues are only ever shown today's link.

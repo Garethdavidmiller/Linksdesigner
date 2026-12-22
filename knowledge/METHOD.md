@@ -181,4 +181,6 @@ the first keeps 20 weeks on one shift time, the second trades three of them for 
 5. **A presentation:** `npm run deck -- "<Name>"` makes both, one for colleagues and one for managers, every figure counted from the rota. Look at
    every slide as a picture and read it aloud: a true sentence can still be the wrong one to lead with. What is settled about the link, and
    what happens next, is `links/cea-26/presentations/words.json`; change it there as things are decided.
-6. The app gets one small file: `npm run handover -- "<Name>" <first Sunday>`.
+6. **A choice between designs:** `npm run compare -- "A" "B"` puts two to four beside today's link on one page, and `npm run means -- "A" "B"` says what each
+   would mean for the six kinds of colleague in `PEOPLE.md`. A new measure is one line in `links/cea-26/sheets/side-by-side.mjs`.
+7. The app gets one small file: `npm run handover -- "<Name>" <first Sunday>`.

@@ -13,6 +13,8 @@
     "handover": "node tools/handover.mjs",
     "sheet": "node links/cea-26/sheets/supplied.mjs",
     "deck": "node links/cea-26/sheets/deck.mjs",
+    "compare": "node links/cea-26/sheets/side-by-side.mjs compare",
+    "means": "node links/cea-26/sheets/side-by-side.mjs means",
     "draft": "node links/cea-26/sheets/draft.mjs",
     "league": "REF_IN_RANGE=1 node tools/league.mjs",
     "selfcheck": "node tools/check.mjs",
