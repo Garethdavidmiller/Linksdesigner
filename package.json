@@ -1,0 +1,24 @@
+{
+  "name": "linksdesigner",
+  "private": true,
+  "type": "module",
+  "description": "Designing the links worked at Marylebone: the rules, the tools, every design and why.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "known": "node tools/known.mjs",
+    "judge": "node tools/judge.mjs",
+    "keep": "node tools/keep.mjs",
+    "handover": "node tools/handover.mjs",
+    "sheet": "node links/cea-26/sheets/supplied.mjs",
+    "draft": "node links/cea-26/sheets/draft.mjs",
+    "league": "REF_IN_RANGE=1 node tools/league.mjs",
+    "selfcheck": "node tools/check.mjs",
+    "docs": "node --test test/docs.test.mjs",
+    "test": "node --test \"engine/test/*.test.mjs\" \"tools/test/*.test.mjs\" \"test/*.test.mjs\"",
+    "test:solvers": "python3 tools/test/solvers.py",
+    "sheets": "node links/cea-26/sheets/regenerate.mjs --no-ship",
+    "sheets:check": "node links/cea-26/sheets/regenerate.mjs --check"
+  }
+}

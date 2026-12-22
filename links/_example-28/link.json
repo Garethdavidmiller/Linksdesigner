@@ -1,0 +1,22 @@
+{
+ "about": "AN EXAMPLE, NOT A DESIGN: a 28-line link with six cover weeks, as settings and nothing else. The tests run the tools on it, so a link of another length stays a settings file. Copy this folder to start a real one: .claude/skills/start-link.",
+ "id": "_example-28",
+ "name": "Example link of 28 lines",
+ "lines": 28,
+ "coverLines": [1, 6, 11, 15, 20, 24],
+ "contractHours": 35,
+ "coverWeekDuties": 4,
+ "daysCeiling": 219,
+ "starts": "a date to be agreed",
+ "heads":   { "weekday": 15, "sat": 15, "sun": 10 },
+ "earlies": { "weekday": 7,  "sat": 7,  "sun": 5 },
+ "hours":   { "weekday": ["06:20", "23:55"], "sat": ["06:20", "23:55"], "sun": ["07:15", "23:25"] },
+ "office":  { "weekday": [["06:20-14:20", 2], ["14:00-22:30", 2]], "sat": [["06:20-14:50", 2], ["14:30-22:30", 2]], "sun": [["07:15-15:30", 2], ["13:30-22:30", 2]] },
+ "least":   { "atOpen": 4, "atClose": 3, "at22": 5, "sat": 14, "sun": 10, "onFloor": 2 },
+ "weekdayCloserFrom": "15:45",
+ "sundayDutyMinutes": [480, 540],
+ "restMinutes": 720,
+ "mostDaysInARow": 13,
+ "today": "../cea-26/today.json",
+ "designDirs": ["drafts"]
+}

@@ -1,0 +1,29 @@
+# Every push and pull request: the engine, the judge, the known designs, the pages, then the solvers. About two minutes.
+name: Check
+on: { push: { branches: [main] }, pull_request: {} }
+permissions: { contents: read }
+concurrency: { group: "check-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  figures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
+      - run: npm run known
+      - run: npm run selfcheck
+      - run: npm run sheets:check
+      - run: node links/bilingual-6/tooling/check.mjs
+  solvers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install ortools==9.15.6755 pulp==3.3.2
+      - run: npm run test:solvers
