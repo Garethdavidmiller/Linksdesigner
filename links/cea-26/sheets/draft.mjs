@@ -111,7 +111,7 @@ export function draftEdition(html, d) {
   must(/<div class="ident-eyebrow">Proposal<\/div>/, '<div class="ident-eyebrow">What-if · for the owner, not for colleagues</div>', 'the word Proposal');
   must(/<div class="ident-row"><span class="ident-k">Code<\/span><span class="ident-v tt">[^<]*<\/span><\/div>/, '', 'the code');
   must(/<p class="pcaveat">[\s\S]*?<\/p>/, '<p class="pcaveat"><b>A what-if, not a proposal.</b> It has no name or code. Colleagues and the roster office have not seen it.</p>', 'the caveat');
-  must(/The rota is supplied with this PDF[\s\S]*?which are this sheet’s\. /, `${d.source ? `The rota is <span class="tt">${esc(d.source)}</span>. ` : ''}`, 'the import note');
+  must(/The rota is supplied with this PDF[\s\S]*?for a cover week\. /, `${d.source ? `The rota is <span class="tt">${esc(d.source)}</span>. ` : ''}`, 'the import note');
   const at = s.indexOf('<body>'), head = s.slice(0, at); let body = s.slice(at);
   body = body.replace(/The proposal\b/g, 'This draft').replace(/\bthe proposal\b/g, 'this draft').replace(/\bProposed\b/g, 'This draft').replace(/\btoday and proposed\b/g, 'today and in this draft');
   const left = body.replace(/<style>[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, '').match(/.{0,40}\bpropos.{0,30}/i);
