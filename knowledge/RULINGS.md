@@ -102,7 +102,7 @@ stayed when cells changed**, so match an old printout by its fingerprint.
 |---|---|---|
 | 8 Nov | Shortlist: Balanced V6, Level Crossing, Middle Ground. Better league scores did not change it: "For now leave the shortlist until I see Balanced v10" | H:6330, H:6913 |
 | 8 Dec | **Balanced V6 won the vote and is the new CEA link.** The record does not say why people chose it. Do not supply a reason | decisions.md |
-| 22 Dec | Link design moves to this repository. The app's paused page stays until February 2027 at the earliest | move-plan.md |
+| 22 Dec | Link design moves to this repository. The app's paused page was to stay until February 2027; later the same day: "I would like the link designer page gone as long as the work remains archived in the links designer repo". It is archived whole in `record/roster-app/page/` | session |
 | 22 Dec | This repository is public, by choice, though the move plan had recommended a private one: "I chose that." | session |
 | 22 Dec | The app keeps its copy of these files (`docs/links-26`) until Balanced V6 is live in the roster; remove it after that: "Wait until Balanced V6 is live" | session |
 

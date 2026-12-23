@@ -32,7 +32,7 @@
 | The whole story, 1 October to 9 November | `record/links-26/HISTORY.md`. 164,000 tokens: search it, never read it through |
 | The notes kept beside the 30-day designs | `record/links-26/30-days-off.md` |
 | The 24-line work before that | `record/links-24/README.md`, and eleven of its grids beside it |
-| The paused page in the app | `record/roster-app/page-reference.md` |
+| The page the app had for building links, which has gone | `record/roster-app/page/README.md`: the page whole. How it worked: `record/roster-app/page-reference.md` |
 | How this repository came about | `record/roster-app/move-plan.md` |
 
 `record/` is the past, kept as it was. Its paths are the old repository's. **When it and a page here disagree, the page here is later:** but
