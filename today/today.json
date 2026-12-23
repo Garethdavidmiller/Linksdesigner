@@ -1,5 +1,5 @@
 {
- "about": "THE ROTAS THE APP SHOWS, as patterns with no names. Copied from roster-app by hand (tools/README.md, Two files cross). It ages: check asOf before calling anything here today's.",
+ "about": "THE ROTAS THE APP SHOWS, as patterns with no names. Copied from roster-app by hand (knowledge/SOURCES.md). It ages: check asOf before calling anything here today's.",
  "asOf": "2026-12-22",
  "appVersion": "30.56",
  "earlyFrom": 4, "lateFrom": 11, "nightFrom": 21,

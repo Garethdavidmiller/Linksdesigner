@@ -20,8 +20,8 @@ Playwright, both on the cloud image; `npm i -g playwright` elsewhere, or name a 
 | `npm run compare -- "A" "B" ["C" "D"]` | Two to four designs side by side with today's link, one page |
 | `npm run means -- "A" ["B" …]` | What each would mean for six kinds of colleague, one page |
 | `npm run sheet` | One sheet for a supplied rota: read the script's first lines |
-| `npm run handover -- "<Name>" [Sunday]` | The file the app reads |
-| `npm test` | Engine, judge, other lengths, keep, pages. Seconds |
+| `npm run handover -- "<Name>" [Sunday]` | The agreed rota as one small file, for whoever puts it into the app (nothing in the app reads it by itself) |
+| `npm test` | Engine, judge, other lengths, keep, pages. A minute or two |
 | `npm run test:solvers` | The solvers rebuild two shipped designs cell for cell. 15 seconds |
 | `npm run selfcheck` | The tools agree with themselves. **It does not check a rota** |
 

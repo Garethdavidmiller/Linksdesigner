@@ -1,6 +1,7 @@
 // THE AGREED ROTA, FOR THE APP. One small file crosses to the roster app, by hand; nothing depends on the other repository.
 //   npm run handover -- "<Name>" [YYYY-MM-DD the first Sunday it is worked]     → links/<link>/handover.json
-// The app checks the fingerprint against the cells before it believes a word of it, so a file edited on the way is refused.
+// Nothing in the app reads it by itself: whoever puts the rota in copies the patterns from it, and checks the fingerprint (tools/rota.mjs) against
+// the cells first, so a file edited on the way is noticed.
 import { writeFileSync } from 'node:fs';
 import { LINK_DIR, LINK_ID, LINES, SETTINGS } from './link.mjs';
 import { shippedDesigns } from './report-data.mjs';

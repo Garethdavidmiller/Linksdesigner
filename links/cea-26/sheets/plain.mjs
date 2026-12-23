@@ -358,7 +358,7 @@ function front({ T, P, meta, pages, coverHead }) {
     plus.length ? `For staff, the biggest ${plus.length === 1 ? 'gain is' : 'gains are'} ${andList(plus)}.` : 'Nothing is notably better for staff than today.',
     minus.length ? (minus.length === 1 ? `The main trade-off: ${minus[0]}.` : `The main trade-offs: ${minus.slice(0, -1).join('; ')}; and ${minus[minus.length - 1]}.`) : 'Nothing is notably worse than today.'].join(' ');
 
-  const foot = (k, title) => `<div class="foot"><span>Page ${k} of ${pages} — ${title}</span><span class="foot-id"><b>${name}</b> · ${esc(meta.identity.code)} · ${esc(meta.identity.fingerprint)} · Marylebone Roster — Link Designer</span></div>`;
+  const foot = (k, title) => `<div class="foot"><span>Page ${k} of ${pages} — ${title}</span><span class="foot-id"><b>${name}</b> · ${esc(meta.identity.code)} · ${esc(meta.identity.fingerprint)} · Marylebone Roster</span></div>`;
   const n1f = x => x == null ? '—' : Number(x).toFixed(1);
   const tile = (cls, qn, big, label, small) => `<div class="tile ptile ptile-${cls}"><span class="q">${qn}</span><b>${big}</b><span class="l">${label}</span><span class="s">${small}</span></div>`;
 
@@ -531,12 +531,12 @@ function methodPage({ meta, pages }) {
   // you" became the boxes, and every card is shorter.
   const box = (cls, h, lead, items) => `<div class="tbox tbox-${cls}"><h3>${h}</h3><p>${lead}</p><ul>${items.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
   const boxes = [
-    box('firm', 'Firm', 'Worked out exactly from the rota, and checked again by the app:', ['the rest gaps and the most days in a row', 'the 35-hour contract', 'full weekends off', 'how many people are on duty, hour by hour', 'the shift times and their lengths']),
+    box('firm', 'Firm', 'Worked out exactly from the rota:', ['the rest gaps and the most days in a row', 'the 35-hour contract', 'full weekends off', 'how many people are on duty, hour by hour', 'the shift times and their lengths']),
     box('guide', 'A guide, not a verdict', 'Useful for comparing, never a pass or a fail:', ['how closely the floor follows the trains', 'the fatigue warnings — guidance from the rail regulator', 'how familiar the shift times are', 'figures “each, a year” — the fixed duties only, the cover weeks left out']),
     box('unknown', 'Not known yet', 'No rota can say these; they are for the people who work it and the managers who roster it:', ['where each cover week’s four duties fall', 'how leave and sickness land', 'whether staff accept the new shift times', 'Wembley event days — the rota follows the trains, not the crowds', 'who starts on which line', 'the written source of the 13-day limit']),
   ].join('');
   const items = [
-    ['Where the figures come from', 'Every figure is worked out from the rota on page 3, by the Marylebone Roster app’s own checks where it has them and by the tooling beside them for the rest, and the same calculation is run on today’s link. Only the one-line description under the name is written by hand.'],
+    ['Where the figures come from', 'Every figure is worked out from the rota on page 3, by the same checks for every design, and the same calculation is run on today’s link. Only the one-line description under the name is written by hand.'],
     ['Cover weeks', 'Each is marked on all seven days but worked on four, Monday to Saturday, placed by the roster clerk; its Sunday can be worked as overtime on top. A cover week counts as a full contracted week and as four days at work. Its shift times are not known yet, so the runs, rest gaps, yearly counts and fatigue warnings are worked out on the fixed duties — the cover weeks left out, and today’s link the same way. Where a cover week’s four duties could make a figure worse, the worst place they could fall, with its Sunday worked, is given beside it as “up to”, and the hard limits are tested at that worst case. Whatever is later given in a cover week must still be rostered within the normal limits.'],
     ['Sundays', 'Sunday is not in the contract: Sunday duties are overtime, as today. So “days at work” and the 35-hour week are Monday to Saturday. A Sunday off costs no annual leave.'],
     ['Each person, a year', `Every week’s duties, times 52, shared across everyone on the link — Sunday overtime included. “Days at work a year” is Monday to Saturday only: the days a week × 365 ÷ 7. ${52 % LINES === 0 ? `Fifty-two weeks are exactly ${52 / LINES === 2 ? 'two turns' : `${52 / LINES} turns`} of this link, so these are everyone’s figures whichever week they start on; today’s are averages over its 20 weeks.` : 'Somebody’s own year depends on which week they start on.'}`],
@@ -554,7 +554,7 @@ function methodPage({ meta, pages }) {
   <h2 class="pmh">What each figure is based on</h2>
   <div class="pcards">${items.map(([h, t]) => `<div class="pcard"><h4>${h}</h4><p>${t}</p></div>`).join('')}</div>
   <p class="muted pimport">The rota is supplied with this PDF as a plain table, <span class="tt">${esc(meta.identity.name.replace(/ /g, '-'))}-${esc(meta.identity.code)}-import.txt</span>, so anybody can check these figures for themselves: one line a week, Sunday to Saturday, with SP for a cover week. The fingerprint <b>${esc(meta.identity.fingerprint)}</b> in every footer is worked out from the ${LINES * 7} days of the rota and nothing else, so a printout always matches the design it came from.</p>
-  <div class="foot"><span>Page ${pages} of ${pages} — Workings · Can I trust these numbers?</span><span class="foot-id"><b>${name}</b> · ${esc(meta.identity.code)} · ${esc(meta.identity.fingerprint)} · Marylebone Roster — Link Designer</span></div>
+  <div class="foot"><span>Page ${pages} of ${pages} — Workings · Can I trust these numbers?</span><span class="foot-id"><b>${name}</b> · ${esc(meta.identity.code)} · ${esc(meta.identity.fingerprint)} · Marylebone Roster</span></div>
 </section>`;
 }
 

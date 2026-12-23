@@ -99,7 +99,7 @@ const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><tit
 ${styleLinks(SHEETS, ['satin.css', 'proposal.css', 'folder.css'])}</head><body class="ruleset">
 
 <section class="page">
-  <div class="mast"><div><div class="eyebrow">Marylebone Roster · Link Designer · the rules</div><h1>The December 2026 rules</h1>
+  <div class="mast"><div><div class="eyebrow">Marylebone Roster · Link design · the rules</div><h1>The December 2026 rules</h1>
   <div class="sub">The rules every proposed CEA link is measured against, with today’s link beside each one</div>
   <div class="meta">Prepared ${RENDERED} · the rules and every figure below are read from the same code that writes the proposal sheets, not typed</div></div></div>
 
@@ -133,7 +133,7 @@ ${styleLinks(SHEETS, ['satin.css', 'proposal.css', 'folder.css'])}</head><body c
   <table class="t dec"><thead><tr><th>Rule</th><th>What it asks, exactly</th><th>Today’s link</th></tr></thead><tbody>${decRows}</tbody></table>
   <p class="muted small">Today’s figures read Mon–Fri · Saturday · Sunday; a range means the weekdays differ.</p>
 
-  <div class="foot"><span>Page 1 of 2 — Hard limits and the December 2026 rules</span><span><b>December 2026 rules</b> · Marylebone Roster — Link Designer</span></div>
+  <div class="foot"><span>Page 1 of 2 — Hard limits and the December 2026 rules</span><span><b>December 2026 rules</b> · Marylebone Roster</span></div>
 </section>
 
 <section class="page">
@@ -153,7 +153,7 @@ ${styleLinks(SHEETS, ['satin.css', 'proposal.css', 'folder.css'])}</head><body c
   <h2>Preferences <span class="tag adv">not scored</span></h2>
   <p class="lead">Not rules, and not scored. The first two and the last are gains, so a proposal sheet marks a design green where it beats today’s link on them; how much each matters is for staff to say.</p>
   <ul class="list">
-    <li><b>Days in a row.</b> The Link Designer aims for six or fewer, well inside the ${MAX_CONSECUTIVE_WORKED_DAYS}-day limit.</li>
+    <li><b>Days in a row.</b> The aim is six or fewer, well inside the ${MAX_CONSECUTIVE_WORKED_DAYS}-day limit.</li>
     <li><b>Full weekends off.</b> A Saturday off followed by a Sunday off at the start of the next line. Today’s link gives ${TA.checks.weekendsOff} in 20.</li>
     <li><b>Weeks on one shift time.</b> The same clock time Monday to Friday, all earlies or all lates. A week that mixes the two is what people mean by “all over the place”.</li>
     <li><b>Familiar shift times.</b> How many of a design’s times somebody already works today. A rough guide to what there is to learn, not to what staff will accept.</li>
@@ -173,7 +173,7 @@ ${styleLinks(SHEETS, ['satin.css', 'proposal.css', 'folder.css'])}</head><body c
 
   <div class="callout"><b>Changing a rule.</b> Every proposal sheet is checked against this set by the same code. Change a rule and every sheet and this page are re-rendered together, so no sheet is ever judged against an older version of it.</div>
 
-  <div class="foot"><span>Page 2 of 2 — Flexible rules, fatigue factors, preferences and open questions</span><span><b>December 2026 rules</b> · Marylebone Roster — Link Designer</span></div>
+  <div class="foot"><span>Page 2 of 2 — Flexible rules, fatigue factors, preferences and open questions</span><span><b>December 2026 rules</b> · Marylebone Roster</span></div>
 </section>
 </body></html>`;
 

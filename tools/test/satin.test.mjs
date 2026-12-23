@@ -54,6 +54,11 @@ test('satin: the sheet of the link says it is the link, and any other says what 
     for (const h of [v6, other]) assert.doesNotMatch(h, /which link is used|For discussion, not a decision|\{chosen\}/);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
+// The app's Link Designer page went on 23 Dec 2026, and every sheet still signed itself with it. fresh.mjs quotes the old words to replace them.
+test('satin: no printed page names the page that has gone from the app', () => {
+  for (const f of ['plain', 'rules-sheet', 'summary-sheet', 'side-by-side', 'draft', 'deck']) assert.doesNotMatch(read(join(SHEETS[0], `${f}.mjs`)), /Link Designer|checked again by the app/, f);
+});
+
 test('satin: a sheet already sent is never printed over, and a new one is stored', () => {
   const dir = mkdtempSync(join(tmpdir(), 'sent-')), say = console.log; console.log = () => {}; try { const a = join(dir, 'new.pdf'), b = join(dir, 'sent.pdf'); writeFileSync(a, 'new');
     assert.equal(keepSent(a, b), true); assert.equal(read(b), 'new'); writeFileSync(b, 'as it was sent'); assert.equal(keepSent(a, b), false); assert.equal(read(b), 'as it was sent'); assert.equal(keepSent(a, b, true), true); assert.equal(read(b), 'new');

@@ -301,7 +301,7 @@ export function freshMeta({ T, P, meta, folder, rendered }) {
   ${rank.map(d => tr(d, d.code === code)).join('')}${todayRow}
   </tbody></table>
   <p class="muted">Grouped by rules met, then fewest fatigue findings; within a group, alphabetical — not ranked by any other figure, so read across the row. <b>Rules met</b> counts the ${R.of} December 2026 rules on page 7. <b>Fatigue findings</b> are the design-specific patterns present at worst — FF2 and FF18, on every weekly link, are recorded on page 8 but not counted. <b>Most days in a row</b> is at worst, against Chiltern’s limit of 13; <b>shortest rest</b> must be at least 12 hours, or the rota cannot be run. <b>Full weekends off</b> are out of 24 (20 for today’s link). <b>Floor fit</b> is how closely the people on the floor follow the trains (the ticket office counted only while its second person helps at the quiet ends) — lower is closer (page 6). <b>Shift times</b> is how many different times the rota uses, and <b>already worked today</b> how many of them people work now.</p>
-  <div class="foot"><span>Page 9 of 10 — Beside the other proposals</span><span class="foot-id"><b>${name}</b> · ${code} · ${meta.identity.fingerprint} · Marylebone Roster — Link Designer</span></div>
+  <div class="foot"><span>Page 9 of 10 — Beside the other proposals</span><span class="foot-id"><b>${name}</b> · ${code} · ${meta.identity.fingerprint} · Marylebone Roster</span></div>
 </section>`;
 
   const sunMet = P.daily.sun >= 10;

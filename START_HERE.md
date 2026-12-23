@@ -59,5 +59,5 @@ If a question sounds as if it has been worked on before and no page has it, ask.
 3. Why people chose V6. Ask the RMT rep; write it down.
 4. How early or late, and how much notice, a cover week is given.
 5. The six-line bilingual link.
-6. The Marylebone Roster app's Link Designer page is being taken out of the app; it is archived whole in `record/roster-app/page/`. A page for
+6. The Marylebone Roster app's Link Designer page went on 23 December 2026 (v30.61); it is archived whole in `record/roster-app/page/`. A page for
    moving shifts by hand may be built here later, when somebody needs one.

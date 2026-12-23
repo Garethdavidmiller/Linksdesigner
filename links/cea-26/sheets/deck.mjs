@@ -234,7 +234,8 @@ export function draw(deck, p, file, { pdf = true } = {}) {
 export const kept = fp => shippedDesigns().find(d => fingerprint(readRota(d.name).patterns) === fp);
 /** Whose rota this is: a kept design by its cells, or a draft. */
 export function whoIs(what, title) { const { patterns } = readRota(what), fp = fingerprint(patterns), k = kept(fp);
-  if (!k && !title) throw new Error('this rota is not a kept design, so give it a working name: --title "…". It will be marked as a draft');
+  if (!k && !title) throw new Error('this rota is not a kept design, so give it a working name: --title "A name" (npm run deck), or "A name=rota.json" (npm run compare and means). It will be marked as a draft');
+  if (!k && shippedDesigns().some(d => d.name.toLowerCase() === title.trim().toLowerCase())) throw new Error(`"${title}" is a kept design, and this is not its rota: give the changed one a name of its own`);
   return { patterns, who: { name: k ? k.name : title, code: k?.code, fingerprint: fp, draft: !k } }; }
 
 if (process.argv[1]?.endsWith('/deck.mjs')) {

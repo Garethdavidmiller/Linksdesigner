@@ -183,4 +183,4 @@ the first keeps 20 weeks on one shift time, the second trades three of them for 
    what happens next, is `links/cea-26/presentations/words.json`; change it there as things are decided.
 6. **A choice between designs:** `npm run compare -- "A" "B"` puts two to four beside today's link on one page, and `npm run means -- "A" "B"` says what each
    would mean for the six kinds of colleague in `PEOPLE.md`. A new measure is one line in `links/cea-26/sheets/side-by-side.mjs`.
-7. The app gets one small file: `npm run handover -- "<Name>" <first Sunday>`.
+7. The app gets one small file, copied in by hand: `npm run handover -- "<Name>" <first Sunday>`.

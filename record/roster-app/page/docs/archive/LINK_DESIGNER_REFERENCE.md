@@ -830,7 +830,7 @@ between the designers in Firestore (`linkTargetSets`), because the promise they 
 - **Consent names a version**: a setup changed while a confirm sat open is not overwritten or deleted
   (`writeIfUnchanged`, `link-designer-target-sets-store.js`). **A failed read is not an empty list**: the row
   never says there are no setups when it could not find out.
-- Rules: `link-designer-target-sets.js`; the panel: `link-designer-generator-targets.js`. The e2e seat is M. Robson,
+- Rules: `link-designer-target-sets.js`; the panel: `link-designer-generator-targets.js`. The e2e seat is one test name,
   deliberately — the admin's override is real, so ownership must be tested from a seat without one.
   The real designer list has been the owner alone since 9 Nov 2026, so the spec gives that seat a
   list of its own (`withLinksDesigners`, `e2e/fixtures.js`).
