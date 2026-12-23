@@ -1,7 +1,7 @@
 // EVERYTHING MADE HERE IS SATIN 1.1 (owner, 22 Dec 2026: "Everything created in links designer now on must be in Satin 1.1"). The look has one home,
 // each link's sheets/styles/satin.css, and these hold every page and every slide to it, so a new page cannot arrive in a look of its own.
 import { test } from 'node:test'; import assert from 'node:assert/strict'; import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path';
-import { execFile, execFileSync } from 'node:child_process'; import { promisify } from 'node:util'; import { browser, fitPages, keepSent } from '../print.mjs';
+import { execFile, execFileSync } from 'node:child_process'; import { promisify } from 'node:util'; import { browser, fitPages, keepSent } from '../print.mjs'; import { SHARED, sheetOf } from '../satin-copies.mjs';
 const ROOT = new URL('../../', import.meta.url).pathname, SHEETS = readdirSync(`${ROOT}links`).map(l => `${ROOT}links/${l}/sheets`).filter(existsSync), read = f => readFileSync(f, 'utf8');
 const files = (dir, re) => readdirSync(dir).filter(f => re.test(f)).map(f => join(dir, f)), code = d => files(d, /\.(mjs|py)$/), styles = d => files(`${d}/styles`, /\.css$/), name = f => f.slice(ROOT.length);
 
@@ -10,6 +10,25 @@ test('satin: no page, slide or stylesheet states a colour of its own: every one 
   for (const d of SHEETS) for (const f of [...code(d), ...styles(d)]) { const s = read(f).replace(/^\s*(\/\/|#).*$/gm, '');
     for (const m of s.matchAll(/(?<![&\w/])#[0-9a-f]{3,8}\b|\brgba?\(\s*\d|\bhsla?\(|(?<=['"])[0-9A-F]{6}(?=['"])/gi)) if (m[0] !== 'FFFFFF') bad.push(`${name(f)}: ${m[0]}`); }
   assert.deepEqual(bad, []);
+});
+// THE GUIDE'S OWN RULES (knowledge/SATIN.md), read off the styles: the copy of the app's colours is record/roster-app/satin/colours.json.
+test('satin: every colour is the app\'s own, value for value', () => {
+  const app = JSON.parse(read(`${ROOT}record/roster-app/satin/colours.json`)).colours, num = v => v.match(/oklch\(([\d.]+)% ([\d.]+) ?([\d.]+)?/)?.slice(1).map(n => +(n ?? 0)).join(' ');
+  const own = new Set(Object.values(app).map(num)); own.add(num('oklch(86% 0 0)'));   // the hairline, §6.12's own
+  const red = num(app['--error-red']).split(' ').map(Number); own.add([Math.round(red[0] * 8.2) / 10, red[1], red[2]].join(' '));   // --error-text: the red, 18% black
+  for (const d of SHEETS) { const t = [...read(`${d}/styles/satin.css`).matchAll(/(--[\w-]+): (oklch\([^)]+\))/g)]; assert.ok(t.length > 12); assert.deepEqual(t.filter(([, , v]) => !own.has(num(v))).map(m => m[1]), [], name(d)); }
+});
+test('satin: three weights, no blended colour, no capitals, and a day in the printed recipe', () => {
+  const bad = []; for (const d of SHEETS) for (const f of [...styles(d), ...code(d)]) { const s = read(f).replace(/\/\*[^]*?\*\//g, '');
+    for (const [, w] of s.matchAll(/font(?:-weight)?:\s*(\d{3})\b(?! \d{3})/g)) if (!['400', '600', '700'].includes(w)) bad.push(`${name(f)}: weight ${w}`);
+    if (/text-transform:\s*uppercase/.test(s)) bad.push(`${name(f)}: capitals`);
+    for (const [g] of s.matchAll(/linear-gradient\((?:[^()]|\([^()]*\))*\)/g)) { const n = (g.match(/\d+% *\d+%|\) \d+%/g) ?? []).length; if (n < 2) bad.push(`${name(f)}: ${g.slice(0, 60)}`); } }
+  assert.deepEqual(bad, []);
+  for (const d of SHEETS) { const s = read(`${d}/styles/proposal.css`); assert.match(s, /\.lg-cover \{ background: color-mix\(in oklab, var\(--c\) 14%, white\); border-color: color-mix\(in oklab, var\(--c\) 58%, white\)/, name(d)); }
+});
+test('satin: every kept design has its Satin copy, by fingerprint, and nothing else is in the folder', () => {
+  const at = `${ROOT}links/cea-26/`, have = readdirSync(`${at}satin`).filter(f => f !== 'README.md'), kept = Object.entries(JSON.parse(read(`${at}known.json`))).filter(([n]) => n !== 'today').map(([n, d]) => [n, sheetOf(have, d)]);
+  assert.deepEqual(kept.filter(([, f]) => !f).map(([n]) => n), []); assert.deepEqual(have.filter(f => !SHARED.includes(f) && !kept.some(k => k[1] === f)), []); assert.deepEqual(SHARED.filter(f => !have.includes(f)), []);
 });
 test('satin: every token a page uses is defined, so nothing falls back to no colour at all', () => {
   for (const d of SHEETS) { const css = styles(d).map(read).join(''), has = new Set([...css.matchAll(/(--[\w-]+)\s*:/g)].map(m => m[1]));
@@ -26,6 +45,13 @@ test('satin: every class the proposal sheet prints is one its stylesheet knows, 
     const NAMES = 'cover plain ident-main ident-minor psec head4 foot-id dot link-designer-grid shift-cell type-rd cov-foot-label min-cell lg-rd p4gone bb-dense chg tag-none isnew p4side p4note cov-heat cov-heat--dense p5gtk ff-title pmh'.split(' ');
     const lost = new Set([...body.matchAll(/class="([^"]*)"/g)].flatMap(m => m[1].split(/\s+/)).filter(c => c && !css.includes(`.${c}`) && !NAMES.includes(c))); assert.deepEqual([...lost], []);
     assert.doesNotMatch(h, /<style/, 'the look is the stylesheets\', not the page\'s');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+test('satin: the sheet of the link says it is the link, and any other says what it is beside', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'link-')), S = SHEETS.find(d => d.includes('cea-26')), page = (g, n, c) => { execFileSync('node', [`${S}/supplied.mjs`, `${S}/../${g}`, n, 'x', c], { env: { ...process.env, HTML_ONLY: '1', OUT: join(dir, `${c}.pdf`) }, stdio: 'pipe' }); return read(join(dir, `${c}.html`)).replace(/&nbsp;|\u00a0/g, ' '); };
+  try { const v6 = page('results/balanced-v6.json', 'Balanced V6', 'MB-26-V6'), other = page('results/clockface.json', 'Clockface', 'CF-26-T5');
+    assert.match(v6, /<h1>The new CEA link<\/h1>/); assert.match(v6, /<title>[^<]*the new CEA link/); assert.match(other, /<title>[^<]*proposed new CEA link/); assert.match(v6, /This is the new link, from January 2027/); assert.match(other, /<h1>Proposed new CEA link<\/h1>/); assert.match(other, /Balanced V6 is the new CEA link/);
+    for (const h of [v6, other]) assert.doesNotMatch(h, /which link is used|For discussion, not a decision|\{chosen\}/);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 test('satin: a sheet already sent is never printed over, and a new one is stored', () => {

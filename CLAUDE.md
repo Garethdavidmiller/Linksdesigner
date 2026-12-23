@@ -25,6 +25,7 @@ conversations like this one. There is no app here. The owner asks; you measure, 
 | Making or changing a rota | `knowledge/METHOD.md` |
 | What a figure means, or two that disagree | `knowledge/MEASURES.md` |
 | Who decides, or anything colleagues will read | `knowledge/PEOPLE.md` |
+| How a page or a slide looks | `knowledge/SATIN.md` |
 | "Says who?" | `knowledge/SOURCES.md` |
 | A word | `knowledge/GLOSSARY.md` |
 | Which script | `tools/README.md` |

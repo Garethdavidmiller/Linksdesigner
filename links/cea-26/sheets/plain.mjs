@@ -20,6 +20,9 @@ import { dutyMinutes, startMinutes, endMinutes, fitCmp } from '../../../tools/re
 import { WAIVERS } from './fresh.mjs';
 import { leave } from '../../../tools/leave.mjs';
 import { kindBlocks, blockText } from '../../../tools/blocks.mjs';
+import { readFileSync } from 'node:fs';
+/** What is settled about the link, in one place for the sheets and the presentations. */
+export const WORDS = JSON.parse(readFileSync(new URL('../presentations/words.json', import.meta.url), 'utf8'));
 
 const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -418,10 +421,12 @@ function front({ T, P, meta, pages, coverHead }) {
   // from). The one-line description under the name is typed (STRAPS in fresh.mjs), so it is the exception (30 Oct 2026)
   const head1 = must(coverHead.replace(/\s*<div class="strip">[\s\S]*?<\/div>/, ''), /(<div class="meta">Prepared [^·<]*)·[^<]*<\/div>/,
     `$1· every figure but the description under the name is calculated from the rota</div>`, 'the masthead date line');
+  // THE DESIGN THAT IS THE LINK SAYS SO (23 Dec 2026): a sheet of Balanced V6 still said "which link is used" was to settle, two weeks after it was
+  const isLink = meta.identity.fingerprint === WORDS.chosen.fingerprint, headed = isLink ? must(must(head1, /<h1>Proposed new CEA link<\/h1>/, '<h1>The new CEA link</h1>', 'the title'), /<div class="ident-eyebrow">Proposal<\/div>/, '<div class="ident-eyebrow">The new link</div>', 'the name\'s label') : head1;
   const page1 = `<section class="page cover plain">
-  ${head1}
+  ${headed}
   <p class="pbottom"><span class="pb-k">In short</span>${bottom}</p>
-  <p class="pcaveat"><b>For discussion, not a decision.</b> This proposal has not yet been through the roster office. Still to settle: which link is used — colleagues’ views come first — and then who starts on which line; the rota does not say who works which week.</p>
+  <p class="pcaveat">${isLink ? WORDS.sheet.chosen : WORDS.sheet.other.replace(/\{chosen\}/g, WORDS.chosen.name)}</p>
   ${takes}
   <h2 class="psec">Can it work?</h2>
   <div class="tiles head4">${work}</div>

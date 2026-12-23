@@ -1,8 +1,12 @@
 {
-  "about": "THE WORDS A PRESENTATION NEEDS THAT NO ROTA HOLDS (22 Dec 2026). Read by sheets/deck.mjs. Everything else on a slide is worked out from the rota. Change these as things are decided, and never write a figure here: {lines}, {todayLines}, {more} and {cover} are filled in from the link. `chosen` is the design that is the new link; any other is called a proposal, shown to compare. HOW IT WAS CHOSEN, AND BY WHOM, IS NOT SAID (knowledge/PEOPLE.md).",
+  "about": "THE WORDS A PRESENTATION NEEDS THAT NO ROTA HOLDS (22 Dec 2026). Read by sheets/deck.mjs, and by sheets/plain.mjs for a sheet's first page. Everything else on a slide is worked out from the rota. Change these as things are decided, and never write a figure here: {lines}, {todayLines}, {more} and {cover} are filled in from the link. `chosen` is the design that is the new link; any other is called a proposal, shown to compare. HOW IT WAS CHOSEN, AND BY WHOM, IS NOT SAID (knowledge/PEOPLE.md).",
   "start": "January 2027",
   "link": "new CEA link",
   "chosen": { "name": "Balanced V6", "fingerprint": "1818a1c2" },
+  "sheet": {
+    "chosen": "<b>This is the new link, from January 2027.</b> It has not yet been through the roster office. Still to settle: the day it starts, and who starts on which line; the rota does not say who works which week.",
+    "other": "<b>Here to compare.</b> {chosen} is the new CEA link, from January 2027. This design has not been through the roster office, and the rota does not say who works which week."
+  },
   "why": [
     { "icon": "train", "head": "A new timetable in December 2026", "text": "More trains, at new times. The new link follows in January 2027." },
     { "icon": "people", "head": "More of us on the link", "text": "It grows from {todayLines} weeks to {lines}, so {more} more colleagues join it." },

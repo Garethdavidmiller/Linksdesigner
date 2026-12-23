@@ -78,6 +78,7 @@ H:2861, H:3801). Ask before you carry one into another design.
 | 25 Sep | …and must be easy to follow | "headline analysis, deep analysis, but for dummies" | 24:1873 |
 | 5 Nov | The technical record stays out of what colleagues are sent | "Leave it out of the pack." | H:4262 |
 | 22 Dec | Everything made here is Satin 1.1: sheets, drafts, comparisons, the summary, the rules and presentations. Anything already sent keeps the look it had | "Everything created in links designer now on must be in Satin 1.1" | session |
+| 23 Dec | The app's Satin guide is kept here too: `knowledge/SATIN.md`, with the whole guide behind it. Every kept design is stored in the new look as well, in `links/cea-26/satin/` | "Maybe the guide should be added to the repo" | session |
 | 8 Nov | An outside reviewer's view is advice | "only use this as advice" | H:6479 |
 
 ## 4. Names, versions and what is kept

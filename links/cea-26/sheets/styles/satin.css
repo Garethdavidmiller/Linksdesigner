@@ -1,5 +1,5 @@
-/* SATIN 1.1 ON PAPER (22 Dec 2026): the look of the app's own printouts, and the ground every page made here stands on. The rules are the
-   app's design guide's (roster-app, design/satin/SATIN_DESIGN_LANGUAGE.md §6.12 and §3.3) and the values its shared.css, copied on that day.
+/* SATIN 1.1 ON PAPER (22 Dec 2026): the look of the app's own printouts, and the ground every page made here stands on. The rules are
+   the app's design guide's (knowledge/SATIN.md: what of it applies to a page here, and where the whole guide is) and the values its shared.css's.
    This file is what every page shares: the colours, the type, the masthead, the headings, the marks and the footer. Each kind of page adds
    its own beside it: proposal.css (the proposal sheet and a draft), beside.css (side by side, what it means), folder.css (every design on
    one page, and the rules).
@@ -15,5 +15,5 @@ html, body { background: white; color: var(--ink); margin: 0; font: 400 calc(10.
 /* the masthead: what it is and when, the title, one line of context, a navy rule. White, never a navy band */
 .mast { position: relative; border-bottom: 2pt solid var(--navy); padding-bottom: 6px; } .mast .top { display: flex; justify-content: space-between; } .mast .top, .mast .eyebrow, .mast .meta { font-size: 9.5px; line-height: 1.34; font-weight: 600; color: var(--mid); } .mast .meta { position: absolute; top: 0; right: 0; } .mast h1 { margin: 2px 0 1px; font-size: 18pt; line-height: 1.15; font-weight: 700; color: var(--navy); letter-spacing: -.2px; } .mast .sub { font-size: 10pt; color: var(--ink); }
 .mast .draft { color: var(--cost-ink); font-weight: 700; }
-h2 { font-size: calc(11pt * var(--k)); font-weight: 700; color: var(--navy); margin: calc(9px * var(--k)) 0 calc(4px * var(--k)); padding-bottom: 2px; border-bottom: 1px solid var(--rule); display: flex; align-items: baseline; gap: 10px; } h2 small { font-size: calc(9.4px * var(--k)); font-weight: 500; color: var(--mid); }
+h2 { font-size: calc(11pt * var(--k)); font-weight: 700; color: var(--navy); margin: calc(9px * var(--k)) 0 calc(4px * var(--k)); padding-bottom: 2px; border-bottom: 1px solid var(--rule); display: flex; align-items: baseline; gap: 10px; } h2 small { font-size: calc(9.4px * var(--k)); font-weight: 400; color: var(--mid); }
 .foot { position: absolute; bottom: 0; left: 1px; right: 1px; display: flex; justify-content: space-between; gap: 16px; font-size: 8.8px; color: var(--mid); border-top: 1px solid var(--rule); padding-top: 4px; }

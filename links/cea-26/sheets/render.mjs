@@ -6,7 +6,7 @@ import { browser, fitPages, styleLinks } from '../../../tools/print.mjs';
 import { classifyShift, DAYS, hmFromHours, dutyMinutes, startMinutes, endMinutes, MAX_CONSECUTIVE_WORKED_DAYS, family, folderStats, weekdayFit, fitCmp } from '../../../tools/report-data.mjs';
 import { TODAY } from '../../../engine/today.js';
 import { freshMeta, freshWords } from './fresh.mjs';
-import { plainEdition } from './plain.mjs';
+import { plainEdition, WORDS as SETTLED } from './plain.mjs';
 import { draftEdition } from './draft.mjs';
 
 const SHEETS = new URL('./', import.meta.url);
@@ -421,7 +421,7 @@ export async function renderPdf(D, out) {
   <div class="foot"><span>Page 2 of 10 — How to read the numbers</span><span class="foot-id"><b>${esc(meta.identity.name)}</b> · ${esc(meta.identity.code)} · ${esc(meta.identity.fingerprint)} · Marylebone Roster — Link Designer</span></div>
 </section>
 `;
-  let html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>${esc(meta.identity.name)} (${esc(meta.identity.code)}) — proposed new CEA link, from ${esc(LINK_STARTS)}</title>
+  let html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>${esc(meta.identity.name)} (${esc(meta.identity.code)}) — ${meta.identity.fingerprint === SETTLED.chosen.fingerprint ? 'the' : 'proposed'} new CEA link, from ${esc(LINK_STARTS)}</title>
 ${styleLinks(SHEETS, ['satin.css', 'proposal.css'])}</head><body>
 
 <section class="page cover">

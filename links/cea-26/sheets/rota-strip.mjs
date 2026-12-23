@@ -54,7 +54,7 @@ const html = `<!doctype html><meta charset="utf-8">${styleLinks(new URL('./', im
 body{width:${W}px;line-height:1.2} i{margin:0}
 .row{position:relative;height:${TOP + CELL + 54}px;padding:${TOP}px ${PAD}px 0;display:grid;grid-template-columns:repeat(${PER},1fr);gap:${GAP}px;box-sizing:border-box}
 .c{position:relative;height:${CELL}px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-sizing:border-box}
-.c b{font-size:42px;font-weight:800;line-height:1} .c span{font-size:30px;letter-spacing:0;line-height:1.1}
+.c b{font-size:42px;font-weight:700;line-height:1} .c span{font-size:30px;letter-spacing:0;line-height:1.1}
 /* a week wears its kind, as a day does on the rota: an early orange, a late blue, a cover week purple, a mixed week half of each */
 .E{--c:var(--cost);--i:var(--cost-ink)} .L{--c:var(--late);--i:color-mix(in oklab,var(--late) 78%,var(--navy))} .C{--c:var(--links);--i:var(--links)} .M{--i:var(--navy)}
 .E,.L,.C{background:color-mix(in oklab,var(--c) 16%,white);border:2px solid color-mix(in oklab,var(--c) 46%,white);color:var(--i)} .c b{color:inherit}

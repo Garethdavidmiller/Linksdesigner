@@ -23,6 +23,7 @@
     "test:solvers": "python3 tools/test/solvers.py",
     "test:decks": "python3 tools/test/decks.py",
     "sheets": "node links/cea-26/sheets/regenerate.mjs --no-ship",
-    "sheets:check": "node links/cea-26/sheets/regenerate.mjs --check"
+    "sheets:check": "node links/cea-26/sheets/regenerate.mjs --check",
+    "sheets:store": "node tools/satin-copies.mjs"
   }
 }

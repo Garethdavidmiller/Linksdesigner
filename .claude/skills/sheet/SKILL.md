@@ -10,13 +10,14 @@ keeping, and its front page sets it beside that design, every figure from the ju
 **A proposal:**
 
 1. The design must be kept first (`record` skill). A sheet carries its fingerprint.
-2. Read `knowledge/PEOPLE.md`, "What colleagues may be told". Who is it for?
+2. Read `knowledge/PEOPLE.md`, "What colleagues may be told". Who is it for? Then `knowledge/SATIN.md`: how it must look.
 3. Add one entry to `links/cea-26/sheets/regenerate.mjs` and its strap: what it is, naming no other design. Then `node links/cea-26/sheets/regenerate.mjs --no-ship`; it writes to
    `links/cea-26/sheets/out/`.
 4. **Look at every page as a picture.** Text under the footer, a table cut off, a figure split from its unit: none of the checks see all of it.
 5. **Read every sentence against the figures.** "Only", "most", "none": true of every design, today as well?
 6. Put it beside another sheet made since 22 Dec 2026. Same sizes, same footer height? The printer refuses a page that is too long, too wide or too small to read, and says which.
-7. `npm run sheets:check`, then show the owner the pictures before calling it done. Nothing is sent or published unless they ask.
+7. `npm run sheets:check`, then show the owner the pictures before calling it done. Nothing is sent or published unless they ask. Once a kept
+   design's sheet is right, `npm run sheets:store` puts it in `links/cea-26/satin/`.
 
 **A choice between designs:** two pages, any two to four designs, one side of A4 each, from `links/cea-26/sheets/side-by-side.mjs`.
 
