@@ -15,6 +15,7 @@ description: Write down a ruling, a finished search, a new design or a retired o
 | A figure turned out to mislead | `knowledge/MEASURES.md` |
 | We learnt where a fact comes from | `knowledge/SOURCES.md` |
 | Where things stand has changed | `START_HERE.md`, and its date |
+| Something was settled, sent out or started | An entry in `CHANGES.md`, and a git tag of the same name once it is on `main`. Its first lines say how |
 
 Then `npm test`. Write what happened, not what you hope. **"Reason not given" is a good entry**; a made-up reason is the worst one, because it will be believed.
 Never a colleague's name beside a line, leave or pay.
