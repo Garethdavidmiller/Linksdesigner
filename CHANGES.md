@@ -3,13 +3,14 @@
 What changed here, and when, in plain words. Newest first. **This repository has dates, not version numbers** (owner, 23 December 2026): there is one copy,
 `main`, and git keeps every commit. A **design's** version is its code and fingerprint (MB-26-V6 · `1818a1c2`), and nothing on this page changes that.
 
-**When to add an entry:** when something is settled, sent out or starts, not for every commit. Each entry has a git tag of the same name, `YYYY-MM-DD-what-it-was`, on
-the commit that holds it. A tag is never moved or used again. To see the repository as it stood: `git checkout 2026-12-23-new-home`.
+**When to add an entry:** when something is settled, sent out or starts, not for every commit. There are no git tags: the dated heading is the
+name, so once written it is never reworded or used again. The commit that added it is the repository as it stood. To find that commit:
+`git log --oneline -S "## 23 December 2026: a new home" -- CHANGES.md`.
 
 **What an entry says:** the rules, the figures, the tools and the records, each only if it changed. **Always say whether figures from before can still be put beside
 figures from after.** That is the line somebody will need later.
 
-## 2026-12-23-new-home
+## 23 December 2026: a new home
 
 Link design has moved out of the Marylebone Roster app and into this repository.
 
