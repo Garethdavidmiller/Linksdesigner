@@ -1,7 +1,7 @@
 // EVERYTHING MADE HERE IS SATIN 1.1 (owner, 22 Dec 2026: "Everything created in links designer now on must be in Satin 1.1"). The look has one home,
 // each link's sheets/styles/satin.css, and these hold every page and every slide to it, so a new page cannot arrive in a look of its own.
 import { test } from 'node:test'; import assert from 'node:assert/strict'; import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path';
-import { execFile, execFileSync } from 'node:child_process'; import { promisify } from 'node:util'; import { browser, keepSent } from '../print.mjs';
+import { execFile, execFileSync } from 'node:child_process'; import { promisify } from 'node:util'; import { browser, fitPages, keepSent } from '../print.mjs';
 const ROOT = new URL('../../', import.meta.url).pathname, SHEETS = readdirSync(`${ROOT}links`).map(l => `${ROOT}links/${l}/sheets`).filter(existsSync), read = f => readFileSync(f, 'utf8');
 const files = (dir, re) => readdirSync(dir).filter(f => re.test(f)).map(f => join(dir, f)), code = d => files(d, /\.(mjs|py)$/), styles = d => files(`${d}/styles`, /\.css$/), name = f => f.slice(ROOT.length);
 
@@ -43,4 +43,20 @@ test('satin: one of each kind of page prints, and fits its paper', async t => {
     await Promise.all([run('rules-sheet.mjs', ['--no-ship']), run('summary-sheet.mjs', ['--no-ship']), run('draft.mjs', [`${S}/../results/balanced-v8.json`, '--beside', 'Balanced V6', '--title', 'A', '--line', 'b', '--out', at('draft')])]);
     for (const n of ['compare', 'means', 'sheet', 'draft']) assert.ok(existsSync(at(n)), n);
   } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+// Three things the first Satin sheets lost and the words could not show: the four answers level, the floor rows the strong ones (the page's own key says
+// so), and today's fatigue warnings in their colour. Read off the drawn page, because each is a colour or a place, not a word.
+test('satin: the drawn sheet does what its keys say', async t => {
+  let b; try { b = await browser(); } catch { return t.skip('no browser here to draw with'); }
+  const dir = mkdtempSync(join(tmpdir(), 'drawn-')), S = `${ROOT}links/cea-26/sheets`; try {
+    execFileSync('node', [`${S}/supplied.mjs`, `${S}/../results/balanced-v6.json`, 'Balanced V6', 'x', 'MB-26-V6'], { env: { ...process.env, HTML_ONLY: '1', OUT: join(dir, 'a.pdf') }, stdio: 'pipe' });
+    const p = await b.newPage(); await p.goto(`file://${join(dir, 'a.html')}`); await fitPages(p, 'the drawn sheet');
+    const d = await p.evaluate(() => { const cs = (e, x) => getComputedStyle(e, x), tops = [...document.querySelectorAll('.ptile b')].map(e => Math.round(e.getBoundingClientRect().top)), row = c => [...document.querySelectorAll(`th.${c}`)].map(th => +cs(th).fontWeight);
+      const lum = e => { const c = document.createElement('canvas').getContext('2d'); c.fillStyle = cs(e).backgroundColor; c.fillRect(0, 0, 1, 1); const [r, g, l] = c.getImageData(0, 0, 1, 1).data; return r + g + l; };
+      const all = [...document.querySelectorAll('table.p5t tr')].filter(r => r.querySelector('th.cov-heat-day') && !r.querySelector('.office-day, .floor-day, .dem-day')), pick = (rs, k) => rs.flatMap(r => [...r.querySelectorAll(`.heat-b${k}`)]).map(lum), floor = [...document.querySelectorAll('th.floor-day')].map(x => x.parentElement);
+      return { tops, floor: row('floor-day'), office: row('office-day'), all3: pick(all, 3), floor3: pick(floor, 3), today: [...document.querySelectorAll('table.ff td.ff-present:nth-child(2)')].map(e => cs(e, '::before').backgroundColor), clear: [...document.querySelectorAll('table.ff td.ff-clear:nth-child(2)')].map(e => cs(e, '::before').content) }; });
+    assert.equal(d.tops.length, 4); assert.equal(new Set(d.tops).size, 1, `the four answers stand at ${d.tops}`);
+    assert.ok(d.floor.length && d.floor.every(w => w >= 700) && d.office.every(w => w < 700)); assert.ok(d.all3.length && d.floor3.length && Math.min(...d.all3) > Math.max(...d.floor3), 'the same step is paler in the everyone row than on the floor');
+    assert.equal(d.today.length, 4); assert.ok(d.today.every(c => c && !/^rgba\(0, 0, 0, 0\)$/.test(c)), 'today\'s four warnings wear their colour'); assert.ok(d.clear.every(c => c === 'none'));
+  } finally { await b.close(); rmSync(dir, { recursive: true, force: true }); }
 });
