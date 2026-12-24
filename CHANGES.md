@@ -10,6 +10,11 @@ name, so once written it is never reworded or used again. The commit that added 
 **What an entry says:** the rules, the figures, the tools and the records, each only if it changed. **Always say whether figures from before can still be put beside
 figures from after.** That is the line somebody will need later.
 
+## 24 December 2026: a film of Balanced V6
+
+- **New:** a two-minute film of Balanced V6 beside the link worked today, in `links/cea-26/film/`. It is also made ready for the Marylebone Roster app's New CEA Link page.
+- **Figures, rules and tools:** none changed, so figures from before and after can be compared.
+
 ## 23 December 2026: a new home
 
 Link design has moved out of the Marylebone Roster app and into this repository.
