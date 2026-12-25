@@ -32,7 +32,7 @@
 // Then skeleton-start.mjs lays the duty table onto it and space-polish.mjs (LOCK_REST=1 or not) searches the times.
 // FULL_CYCLE=1 (25 December 2026, off unless set): the random numbers run their full cycle instead of falling into a loop of
 // 10,466 (tools/random.mjs says why). Unset, every recorded run of skeleton.mjs comes out as it did; set, a seed gives a new run.
-import { LINES, COVER_LINES, HEADS, EARLIES } from './link.mjs';
+import { LINES, COVER_LINES, HEADS, EARLIES, SETTINGS } from './link.mjs';
 import { seeded } from './random.mjs';
 const [SEED_, ITERS_, GAP_] = process.argv.slice(2); const GAP = Number(GAP_ ?? 5);
 const MIXED_MAX = Number(process.env.MIXED_MAX ?? 0);
@@ -109,10 +109,10 @@ function measure() {
 function leaveOf(seq) {
   const n = seq.length, isCover = i => seq[i] === 'S', costs = i => seq[i] !== 'R' && (i % 7) !== 0;   // a rest day or a Sunday costs nothing
   const run = s => { let c = 0, len = 0; const used = {};
-    for (;;) { const i = (s + len) % n; if (costs(i)) { if (isCover(i)) { const wk = `${Math.floor(i / 7)}|${Math.floor((s + len) / n)}`; used[wk] = (used[wk] ?? 0) + 1; if (used[wk] <= 4) c++; } else c++; }
+    for (;;) { const i = (s + len) % n; if (costs(i)) { if (isCover(i)) { const wk = `${Math.floor(i / 7)}|${Math.floor((s + len) / n)}`; used[wk] = (used[wk] ?? 0) + 1; if (used[wk] <= SETTINGS.coverWeekDuties) c++; } else c++; }
       if (c > 14 || len >= n) return len; len++; } };
   let best = 0, worst = 1e9, sum = 0; for (let s = 0; s < n; s++) { const r = run(s); if (r > best) best = r; if (r < worst) worst = r; sum += r; }
-  let four = 1e9; for (let s = 0; s < n; s += 7) { let c = 0; const used = {}; for (let i = 0; i < 28; i++) { const j = (s + i) % n; if (costs(j)) { if (isCover(j)) { const wk = `${Math.floor(j / 7)}|${Math.floor((s + i) / n)}`; used[wk] = (used[wk] ?? 0) + 1; if (used[wk] <= 4) c++; } else c++; } } if (c < four) four = c; }
+  let four = 1e9; for (let s = 0; s < n; s += 7) { let c = 0; const used = {}; for (let i = 0; i < 28; i++) { const j = (s + i) % n; if (costs(j)) { if (isCover(j)) { const wk = `${Math.floor(j / 7)}|${Math.floor((s + i) / n)}`; used[wk] = (used[wk] ?? 0) + 1; if (used[wk] <= SETTINGS.coverWeekDuties) c++; } else c++; } } if (c < four) four = c; }
   return { best, worst, avg: +(sum / n).toFixed(1), four };
 }
 const CHG_W = Number(process.env.CHG_W ?? 0);   // cost per change of family between consecutive working weeks

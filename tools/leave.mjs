@@ -11,7 +11,7 @@
 // which is what `--check` asserts.
 //   node leave.mjs <rota.json>...      node leave.mjs --check
 import { today } from './report-data.mjs';
-import { LINK_DIR } from './link.mjs';
+import { LINK_DIR, SETTINGS } from './link.mjs';
 const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 /** Every first day's stretch: the days off in a row that `budget` days of leave buys from each day of the rotation, in order. */
 export function leaveRuns(p, budget = 14) { return walk(p, budget).runs; }
@@ -27,7 +27,7 @@ function walk(p, budget) {
   const n = seq.length;
   const cost = (start, len) => { let c = 0; const used = {}; const out = [];
     for (let i = 0; i < len; i++) { const x = seq[(start + i) % n], wk = `${x.week}|${Math.floor((start + i) / n)}`;
-      if (!x.sun && !x.rd) { if (x.cover) { used[wk] = (used[wk] ?? 0) + 1; if (used[wk] <= 4) c++; } else c++; }
+      if (!x.sun && !x.rd) { if (x.cover) { used[wk] = (used[wk] ?? 0) + 1; if (used[wk] <= SETTINGS.coverWeekDuties) c++; } else c++; }
       out.push(c); } return out; };
   const runs = []; for (let s = 0; s < n; s++) { const c = cost(s, n); let len = 0; while (len < n && c[len] <= budget) len++; runs.push(len); }
   let four = Infinity; for (let s = 0; s < n; s += 7) four = Math.min(four, cost(s, 28)[27]);

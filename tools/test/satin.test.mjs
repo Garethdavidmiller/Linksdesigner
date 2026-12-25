@@ -1,8 +1,8 @@
 // EVERYTHING MADE HERE IS SATIN 1.1 (owner, 22 Dec 2026: "Everything created in links designer now on must be in Satin 1.1"). The look has one home,
 // each link's sheets/styles/satin.css, and these hold every page and every slide to it, so a new page cannot arrive in a look of its own.
-import { test } from 'node:test'; import assert from 'node:assert/strict'; import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path';
+import { test } from 'node:test'; import assert from 'node:assert/strict'; import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { fileURLToPath } from 'node:url';
 import { execFile, execFileSync } from 'node:child_process'; import { promisify } from 'node:util'; import { browser, fitPages, keepSent } from '../print.mjs'; import { SHARED, sheetOf } from '../satin-copies.mjs';
-const ROOT = new URL('../../', import.meta.url).pathname, SHEETS = readdirSync(`${ROOT}links`).map(l => `${ROOT}links/${l}/sheets`).filter(existsSync), read = f => readFileSync(f, 'utf8');
+const ROOT = fileURLToPath(new URL('../../', import.meta.url)), SHEETS = readdirSync(`${ROOT}links`).map(l => `${ROOT}links/${l}/sheets`).filter(existsSync), read = f => readFileSync(f, 'utf8');
 const files = (dir, re) => readdirSync(dir).filter(f => re.test(f)).map(f => join(dir, f)), code = d => files(d, /\.(mjs|py)$/), styles = d => files(`${d}/styles`, /\.css$/), name = f => f.slice(ROOT.length);
 
 test('satin: no page, slide or stylesheet states a colour of its own: every one is a Satin token', () => {

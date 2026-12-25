@@ -27,4 +27,7 @@ test('no shared tool types the shape of one link', () => {
   // the ten that did (Dec 2026) each said `L = 26` or named the cover lines. Comments may; code may not
   for (const f of [...readdirSync(TOOLS), ...readdirSync(`${TOOLS}exact`).map(f => `exact/${f}`)].filter(f => /\.(mjs|py)$/.test(f))) {
     let code = readFileSync(`${TOOLS}${f}`, 'utf8'); code = f.endsWith('.py') ? code.replace(/"""[\s\S]*?"""/g, '').replace(/#.*$/gm, '') : code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '$1');
-    assert.doesNotMatch(code, /\bL(INES)?\b[^=\n]*= ?26\b|\[1, 6, 11, 16, 21\]|\{1, 6, 11, 16, 21\}|, 26, (true|false)\)|\b44,?100\b/, f); } });
+    assert.doesNotMatch(code, /\bL(INES)?\b[^=\n]*= ?26\b|\[1, 6, 11, 16, 21\]|\{1, 6, 11, 16, 21\}|, 26, (true|false)\)|\b44,?100\b/, f);
+    // nor how many duties a cover week counts as (link.json's coverWeekDuties). Until 25 Dec 2026 link.mjs, check.mjs and leave.mjs each typed 4:
+    // with the setting at 5 the judge said 228.63 days a year, link.mjs 218.60, and the self-check that everything agreed
+    assert.doesNotMatch(code, /\b4 \* (cover\b|COVER_WEEKS|own\.cover)|\[wk\] <= 4\b/, `${f} types the duties of a cover week`); } });

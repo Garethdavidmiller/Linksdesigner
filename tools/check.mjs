@@ -24,7 +24,7 @@ const T0 = today(), TA = { patterns: T0.patterns, ...assess(T0.patterns, T0.line
 
 // ── 1 · the settings ──────────────────────────────────────────────────────────────────────────
 ok(WORKING_LINES === LINES - COVER_WEEKS && CONTRACT_MINUTES === WORKING_LINES * SETTINGS.contractHours * 60, `contract: ${WORKING_LINES} working lines × ${SETTINGS.contractHours}h = ${CONTRACT_MINUTES} minutes`);
-const maxDuties = Math.floor(DAYS_CEILING * LINES * 7 / 365 - 4 * COVER_WEEKS);
+const maxDuties = Math.floor(DAYS_CEILING * LINES * 7 / 365 - SETTINGS.coverWeekDuties * COVER_WEEKS);
 const builtTo = 5 * HEADS.weekday + HEADS.sat;
 ok(builtTo <= maxDuties, `headcounts ${HEADS.weekday} a weekday + ${HEADS.sat} on a Saturday = ${builtTo} Mon–Sat duties, the ceiling allows ${maxDuties}`);
 const evenDefault = coverSpread(Object.fromEntries(Array.from({ length: LINES }, (_, i) => [String(i + 1),
@@ -43,7 +43,7 @@ const own = {
   cover: keys.filter(k => DAYS.every(d => p[k][d] === 'SPARE')).map(Number),
   daily: Object.fromEntries(DAYS.map(d => [d, keys.filter(k => timed(p[k][d])).length])),
 };
-own.days = (own.duties + 4 * own.cover.length) / LINES * 365 / 7;
+own.days = (own.duties + SETTINGS.coverWeekDuties * own.cover.length) / LINES * 365 / 7;
 const A = assess(p, LINES);
 ok(own.minutes === monSatMinutes(p) && own.minutes === CONTRACT_MINUTES, `Mon–Sat minutes: recount ${own.minutes}, tooling ${monSatMinutes(p)}, contract ${CONTRACT_MINUTES}`);
 ok(Math.abs(own.days - daysAYear(p)) < 1e-9, `days a year: recount ${own.days.toFixed(2)}, tooling ${daysAYear(p).toFixed(2)}`);

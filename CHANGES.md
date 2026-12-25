@@ -10,6 +10,31 @@ name, so once written it is never reworded or used again. The commit that added 
 **What an entry says:** the rules, the figures, the tools and the records, each only if it changed. **Always say whether figures from before can still be put beside
 figures from after.** That is the line somebody will need later.
 
+## 25 December 2026: faults found by reading the code, mended where proved
+
+Every script was read line by line. The owner's word on what to do with what was found: "Do all your recommendations only where proof exists".
+So a fault is mended here only where a run or a trial showed it first, and each mend has a test that was seen to fail without it.
+
+- **Figures and rules:** none changed. All 18 designs measure as they did (`npm run known`) and the 18 sheets print as they were stored
+  (`npm run sheets:check`), so figures from before and after can be compared.
+- **Keeping a design:** `npm run keep` refuses a kept design's name or code however it is typed, refuses cells already kept under a second code, and keeps
+  nothing while a known figure has moved. It used to write every design's figures afresh, moved or not.
+- **Sheets:** no proposal sheet is made for a rota that breaks a hard limit. `npm run sheets:check` fails when a design's source grid is missing; it
+  used to say "skip". A date printed in a September has its month in full. A deck says when no PDF was made.
+- **Searches:** the seven searches' random numbers fell into one loop of 10,466 whatever the seed. `FULL_CYCLE=1` gives a full cycle; it is off unless set,
+  so **every recorded run rebuilds as it did**. A run made with it is a different run from the same seed: say so wherever the seed is written down.
+- **Solvers:** a solve that finds nothing says that nothing was written and ends with an error. It used to end as if all was well, with an older file
+  left in place to be taken for the answer. `exact-rota.py` refuses an `OBJ` it does not know. The two pulp scripts run on pulp 3.3.2 and on 4.3.1.
+  `exact/check_model.py` ends with an error when the repair model and the judge disagree. They do disagree today, on some trial grids: that model is older
+  than the rule of 31 October on cover Sundays (`tools/README.md`), and it is not mended.
+- **Other tools:** the duties a cover week counts as are read from `link.json` everywhere (three scripts typed 4); the bilingual check counts a week in whole
+  minutes; `handover` refuses a day that is not in the calendar; a wrong name, folder or link is said in a line, not a stack; the tools run from a
+  folder with a space in its name.
+- **Tests:** the judge is now tested at its edges (a minute off the contract, 11h 30m of rest, a Sunday duty under eight hours, ten minutes of handover),
+  and the engine's own numbers are held to `link.json`. Each of these could be changed before with every test still passing.
+- **Not mended:** what a reader reported and no run has shown, and anything that would change a figure or the words on a sheet already sent. The owner
+  has the list (25 December 2026).
+
 ## 24 December 2026: a film of Balanced V6
 
 - **New:** a two-minute film of Balanced V6 beside the link worked today, in `links/cea-26/film/`. It is also made ready for the Marylebone Roster app's New CEA Link page.

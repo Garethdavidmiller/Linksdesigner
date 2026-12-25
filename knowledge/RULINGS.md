@@ -79,6 +79,7 @@ H:2861, H:3801). Ask before you carry one into another design.
 | 5 Nov | The technical record stays out of what colleagues are sent | "Leave it out of the pack." | H:4262 |
 | 22 Dec | Everything made here is Satin 1.1: sheets, drafts, comparisons, the summary, the rules and presentations. Anything already sent keeps the look it had | "Everything created in links designer now on must be in Satin 1.1" | session |
 | 23 Dec | The app's Satin guide is kept here too: `knowledge/SATIN.md`, with the whole guide behind it. Every kept design is stored in the new look as well, in `links/cea-26/satin/` | "Maybe the guide should be added to the repo" | session |
+| 25 Dec | A fault found by reading the code is mended only where a run or a trial has shown it. What is only suspected is left as it is. So is anything that would change a figure, or the words on a sheet already sent: that waits for the owner | "Do all your recommendations only where proof exists" | session |
 | 8 Nov | An outside reviewer's view is advice | "only use this as advice" | H:6479 |
 
 ## 4. Names, versions and what is kept

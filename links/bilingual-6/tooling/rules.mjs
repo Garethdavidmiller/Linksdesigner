@@ -46,7 +46,8 @@ export function onTheQuarter(day, v) {
 /** Mon–Sat days and hours of one line. */
 export function week(line) {
     const worked = MON_SAT.filter(d => isDuty(line[d]));
-    return { days: worked.length, hours: worked.reduce((s, d) => s + hours(line[d]), 0) };
+    // counted in whole minutes, then turned to hours: adding hours as fractions read one exact 35-hour week in twelve as not 35 (25 Dec 2026)
+    return { days: worked.length, hours: worked.reduce((s, d) => s + (endOf(line[d]) - startOf(line[d])), 0) / 60 };
 }
 
 /** Every weekend is a line's Saturday and the NEXT line's Sunday, because the roster week starts on a

@@ -1,5 +1,5 @@
 // READING A ROTA, one way for every new command: a design's name, a grid file or an import file.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { DAYS } from '../engine/design.js';
@@ -12,6 +12,7 @@ export const fingerprint = p => createHash('sha256').update(JSON.stringify(Objec
 export function readRota(what) {
   if (what instanceof URL) what = fileURLToPath(what);
   if (what.toLowerCase() === 'today') return { name: "today's link", patterns: today().patterns, today: true };
+  if (existsSync(what) && statSync(what).isDirectory()) throw new Error(`${what} is a folder, not a rota: name a grid (.json), an import file (.txt) or a design`);
   const file = existsSync(what) ? what : null, flat = s => s.toLowerCase().replace(/[-_ ]/g, '');
   const ship = file ? null : shippedDesigns().find(d => flat(d.name) === flat(what) || flat(d.code) === flat(what));
   if (!file && !ship) throw new Error(`no file and no design called "${what}". Designs: ${shippedDesigns().map(d => d.name).join(', ')}`);

@@ -28,6 +28,15 @@ describe('a hard limit broken is a rota refused', () => {
   test('a duty past midnight, and one before the open', () => {
     for (const c of ['16:00-00:10', '06:00-14:00']) { const p = clone(V6); p['3'].tue = c; assert.ok(broken(p).includes('hours'), c); } });
   test('less than twelve hours between two shifts, inside a week', () => { const p = clone(V6); p['3'].tue = '15:45-23:55'; p['3'].wed = '06:20-14:20'; assert.ok(broken(p).includes('rest')); });
+  // THE EDGES (25 Dec 2026). Until then each limit was broken here by hours, never by minutes: the judge could have allowed eleven
+  // hours of rest, or a contract a quarter of an hour out, and every test passed (shown by changing each and running them).
+  test('a minute short of the contract, and a minute over', () => {
+    for (const to of ['06:20-14:19', '06:20-14:21']) { const p = clone(V6), [k, d] = where(p, '06:20-14:20', 'mon')[0]; p[k][d] = to; assert.deepEqual(broken(p), ['contract'], to); } });
+  test('eleven and a half hours between two shifts is refused, and twelve exactly is allowed', () => {
+    // two days with a rest day either side, so no other rest in the rota changes
+    const k = Object.keys(V6).find(k => V6[k].mon === 'RD' && /^\d/.test(V6[k].tue) && /^\d/.test(V6[k].wed) && V6[k].thu === 'RD'); assert.ok(k, 'a line with Tuesday and Wednesday worked between two rest days');
+    const p = clone(V6); p[k].tue = '14:00-22:30'; p[k].wed = '10:00-18:30'; assert.ok(broken(p).includes('rest')); assert.equal(hardLimits(p).find(h => h.key === 'rest').n, 690);
+    p[k].wed = '10:30-19:00'; assert.ok(!broken(p).includes('rest'), 'twelve hours exactly'); assert.equal(hardLimits(p).find(h => h.key === 'rest').n, 720); });
   test('… from a Saturday into the next line’s Sunday, and from the last line into the first', () => {
     // the first line is a cover week, so the wheel is turned by one to put a working week at the end of it
     const p = clone(V6); p['3'].sat = '15:15-23:55'; p['4'].sun = '07:15-15:30'; assert.ok(broken(p).includes('rest'), 'Saturday into Sunday');
@@ -47,7 +56,7 @@ describe('a hard limit broken is a rota refused', () => {
 
 describe('a staffing rule missed is named', () => {
   const drop = (p, duty, day, to = 'RD') => { const [k, d] = where(p, duty, day)[0]; p[k][d] = to; return p; };
-  const all = (p, day, test, to) => { for (const k of Object.keys(p)) if (test(p[k][day])) p[k][day] = to; return p; };
+  const all = (p, day, test, to, end) => { for (const k of Object.keys(p)) if (test(p[k][day])) p[k][day] = end ? `${p[k][day].slice(0, 6)}${end}` : to; return p; };
   for (const [name, key, make] of [
     ['three at the open', 'open', p => all(p, 'mon', c => c.startsWith('06:20') && c !== '06:20-14:20', '07:00-15:00')],
     ['two at the close', 'close', p => drop(p, '15:45-23:55', 'tue')],
@@ -58,7 +67,15 @@ describe('a staffing rule missed is named', () => {
     ['more shift times than today', 'times', p => { let i = 0; for (const k of Object.keys(p)) for (const d of WEEK) if (p[k][d] === '14:00-22:30' && i < 9) p[k][d] = `13:${String(10 + i++).padStart(2, '0')}-21:30`; return p; }],
     ['nobody but the office on the floor', 'floor', p => all(p, 'thu', c => c.startsWith('06:20') && c !== '06:20-14:20', '09:00-17:00')],
     ['a closer with nobody to take over from', 'handover', p => all(p, 'sun', c => /^07:15/.test(c), '07:15-15:15')],
+    ['a Sunday duty under eight hours', 'sunlen', p => { const k = Object.keys(p).find(k => /^09:00/.test(p[k].sun)); p[k].sun = '09:00-16:30'; return p; }],
   ]) test(name, () => { const m = missed(make(clone(V6))); assert.ok(m.includes(key), `${key} should be missed; missed: ${m.join(', ') || 'nothing'}`); });
+  test('a closer is handed over to for fifteen minutes: ten is not enough, on a weekday or a Sunday', () => {
+    const floor = p => judge(p, 'test').december.find(x => x.key === 'handover').value.split(' · ')[0], cut = (p, day, end) => all(p, day, c => /^\d/.test(c) && !/-23:[25]5$/.test(c) && c.slice(6) > end, null, end);
+    assert.equal(floor(clone(V6)), 'floor met');
+    assert.equal(floor(cut(clone(V6), 'mon', '15:55')), 'floor not met', 'everybody else on a Monday gone ten minutes after the 15:45 closers come');
+    assert.equal(floor(cut(clone(V6), 'mon', '16:00')), 'floor met', 'fifteen minutes');
+    assert.equal(floor(all(clone(V6), 'sun', c => /^07:15/.test(c), '07:15-15:25')), 'floor not met', 'a Sunday’s openers gone ten minutes after the 15:15 closers come');
+    assert.equal(floor(all(clone(V6), 'sun', c => /^07:15/.test(c), '07:15-15:30')), 'floor met'); });
   test('thirteen on a Saturday, uneven cover weeks and a 15:15 weekday closer are aims missed', () => {
     const a = clone(V6), k = Object.keys(a).find(k => /^11|^12/.test(a[k].sat)) ?? where(a, '15:15-23:55', 'sat')[0][0]; a[k].sat = 'RD'; assert.ok(aims(a).includes('saturday'));
     const b = clone(V6); [b['20'], b['21']] = [b['21'], b['20']]; assert.ok(aims(b).includes('cover'));

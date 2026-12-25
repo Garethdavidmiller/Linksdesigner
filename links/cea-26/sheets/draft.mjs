@@ -126,7 +126,8 @@ if (process.argv[1]?.endsWith('/draft.mjs')) {
   const a = process.argv.slice(2), opt = k => { const i = a.indexOf(`--${k}`); if (i < 0) return undefined; const [, v] = a.splice(i, 2); return v; };
   const beside = opt('beside'), title = opt('title'), line = opt('line'), notes = opt('notes'), to = opt('out');
   if (a.length !== 1 || !beside || !title || !line) { console.error('npm run draft -- <rota> --beside "<design>" --title "…" --line "…" [--notes notes.json] [--out file.pdf]'); process.exit(2); }
-  const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = resolve(HERE, '../../..'), p = readRota(a[0]), q = readRota(beside);
+  const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = resolve(HERE, '../../..'); let p, q;
+  try { p = readRota(a[0]); q = readRota(beside); } catch (e) { console.error(`draft: ${e.message}`); process.exit(2); }   // a wrong name used to end in a stack (25 Dec 2026)
   try {
     const src = relative(ROOT, resolve(a[0])), d = draftOf(p.patterns, q.patterns, { title, beside: q.name, notes: notes ? JSON.parse(readFileSync(notes, 'utf8')) : {}, source: src.startsWith('..') || !/\.(json|txt)$/.test(src) ? '' : src });
     const base = `draft-${basename(a[0]).replace(/\.\w+$/, '').replace(/ /g, '-')}-${fingerprint(p.patterns)}`, tmp = mkdtempSync(join(tmpdir(), 'draft-')), file = join(tmp, 'draft.json'), out = to ? resolve(to) : `${HERE}/out/${base}.pdf`; mkdirSync(dirname(out), { recursive: true });

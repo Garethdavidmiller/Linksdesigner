@@ -1,11 +1,14 @@
 // THE LINK BEING WORKED ON. LINK=<folder under links/> chooses it; cea-26 unless said. Every figure comes from that folder's
 // link.json, so a link of another length is a settings file, not a hunt through the scripts. The Python solvers read the same
 // file through linkcfg.py. (Until Dec 2026 ten scripts each typed the 26-line shape; record/links-26/tooling/ has them.)
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { startMinutes, endMinutes, DAYS } from '../engine/design.js';
 
 export const LINK_ID = process.env.LINK ?? 'cea-26';
 export const LINK_DIR = new URL(`../links/${LINK_ID}/`, import.meta.url);
+if (!existsSync(new URL('link.json', LINK_DIR))) {   // said plainly (25 Dec 2026): it used to stop with ENOENT and a stack
+  const links = readdirSync(new URL('../links/', import.meta.url)).filter(f => existsSync(new URL(`../links/${f}/link.json`, import.meta.url)));
+  console.error(`LINK=${LINK_ID}: there is no links/${LINK_ID}/link.json. The links here: ${links.join(', ')}`); process.exit(2); }
 export const SETTINGS = JSON.parse(readFileSync(new URL('link.json', LINK_DIR), 'utf8'));
 const clock = t => +t.slice(0, 2) * 60 + +t.slice(3);
 
@@ -30,12 +33,12 @@ export const WEEKDAY_MINUTES = Math.round(CONTRACT_MINUTES * HEADS.weekday / (5 
 /** When the link starts, as anything printed may say it: a MONTH until the day is agreed (RULINGS.md). */
 export const LINK_STARTS = SETTINGS.starts;
 const timed = s => !!s && s !== 'RD' && s !== 'SPARE' && s !== 'OFF' && startMinutes(s) !== null;
-/** Contracted days a year: Monday to Saturday, a cover week counted as four days, Sunday left out (it is overtime). */
+/** Contracted days a year: Monday to Saturday, a cover week counted as the settings' coverWeekDuties (four), Sunday left out (it is overtime). */
 export function daysAYear(p) {
   const keys = Object.keys(p); let duties = 0, cover = 0;
   for (const k of keys) { const r = p[k]; if (DAYS.every(d => r[d] === 'SPARE')) { cover++; continue; }
     for (const d of DAYS) if (d !== 'sun' && timed(r[d])) duties++; }
-  return (duties + 4 * cover) / keys.length * 365 / 7;
+  return (duties + SETTINGS.coverWeekDuties * cover) / keys.length * 365 / 7;
 }
 /** The cover lines of a design, and whether they are as evenly spread as the link allows: gaps differing by one at most. */
 export function coverSpread(p) {
@@ -62,19 +65,21 @@ export function monSatMinutes(p) {
  *  "&nbsp;" ("8&nbsp;Nov 2026"), and this matched only a typed space or no-break space, so from 6 Nov every proposal sheet
  *  kept "Prepared 8 Nov 2026", "Created 7 Nov 2026" and four dates in its text, under summary sheets reading "Prepared
  *  8 November 2026", and nothing said so. The separator now takes the entity as well, and a short date left in the text
- *  after the change is refused. */
+ *  after the change is refused.
+ *  "SEPT" IS SHORT TOO (25 Dec 2026). In a September Node writes the short month as "Sept", which this did not know: "Prepared 5 Sept
+ *  2026" went through as it was, and was not refused either. */
 const MONTHS = { Jan: 'January', Feb: 'February', Mar: 'March', Apr: 'April', Jun: 'June', Jul: 'July', Aug: 'August',
   Sep: 'September', Oct: 'October', Nov: 'November', Dec: 'December' };
 const START_DAY = /\b(?:from|starts?(?: on)?|follows(?: from)?) (\d{1,2}(?:st|nd|rd|th)? Jan(?:uary)? 2027)\b|\b(January 1st)\b/gi;
 const SP = '(?: | |&nbsp;|&#160;)';
 const SHORT_DATE = new RegExp('(<style[\\s\\S]*?</style>|<script[\\s\\S]*?</script>|<title>[\\s\\S]*?</title>|<[^>]+>)'
-  + `|\\b(\\d{1,2})${SP}(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)${SP}(20\\d\\d)\\b`, 'g');
+  + `|\\b(\\d{1,2})${SP}(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)${SP}(20\\d\\d)\\b`, 'g');
 const textOf = html => html.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>|<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/\s+/g, ' ');
 export const longDates = html => {
   const said = [...textOf(html).matchAll(START_DAY)].find(m => (m[1] ?? m[2]) !== LINK_STARTS);
   if (said) throw new Error(`a sheet dates the new link's start to a day ("${said[0]}"); it starts ${/^\d/.test(LINK_STARTS) ? 'on' : 'in'} ${LINK_STARTS} (owner, 8 Nov 2026: the day not yet set)`);
-  const out = html.replace(SHORT_DATE, (m, keep, d, mon, y) => keep ?? `${d} ${MONTHS[mon]} ${y}`);
-  const left = textOf(out).match(/\b\d{1,2} (?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec) 20\d\d\b/);
+  const out = html.replace(SHORT_DATE, (m, keep, d, mon, y) => keep ?? `${d} ${MONTHS[mon.slice(0, 3)]} ${y}`);
+  const left = textOf(out).match(/\b\d{1,2} (?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec) 20\d\d\b/);
   if (left) throw new Error(`longDates: "${left[0]}" is still a short date in the sheet's text; the pack writes the month in full`);
   return out;
 };

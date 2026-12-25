@@ -4,7 +4,8 @@
 //   npm run known              exit 1 if anything moved
 //   npm run known -- --write   after a change that was MEANT to move a figure; say why in the commit
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { LINK_DIR, LINK_ID } from './link.mjs';
@@ -16,6 +17,7 @@ const ships = shippedDesigns();
 if (!ships.length) { console.log(`${LINK_ID} ships no designs yet: nothing to check`); process.exit(0); }
 if (ships.length > 1) execFileSync('node', [fileURLToPath(new URL('league.mjs', import.meta.url))], { env: { ...process.env, REF_IN_RANGE: '1', LEAGUE: '', JSON: tmp }, stdio: 'ignore' });
 const league = existsSync(tmp) ? JSON.parse(readFileSync(tmp, 'utf8')) : null;
+rmSync(dirname(tmp), { recursive: true, force: true });   // until 25 Dec 2026 every run left its folder behind
 const score = name => { const r = (league?.proposals ?? []).find(x => x.name === name); if (league && !r) throw new Error(`the league did not score ${name}`); return r ? +(r.score ?? r.total).toFixed(1) : null; };
 const now = Object.fromEntries(ships.map(d => { const j = JSON.parse(readFileSync(d.url, 'utf8')), r = judge(j.patterns ?? j, d.name);
   if (!r.readable) throw new Error(`${d.name}: ${r.why.join('; ')}`);

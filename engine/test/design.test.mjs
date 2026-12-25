@@ -618,6 +618,17 @@ test('runDesignChecks longest stretch wraps the cycle', () => {
     assert.equal(runDesignChecks(patterns, 2).longestStretch, 2);
 });
 
+test('runDesignChecks longest stretch runs on from the last line into the first', () => {
+    // 25 Dec 2026: the test above never leaves the last line worked on its Saturday, so with the wrap from the last line to
+    // the first taken out of runLengthsWhere it still passed, with every other test in this file. Here the longest run is
+    // the one that crosses: line 2 Thursday to Saturday, then line 1 Sunday to Tuesday. Six days; three without the wrap.
+    const patterns = {
+        '1': { sun: '08:00-16:30', mon: '06:20-14:20', tue: '06:20-14:20', wed: 'RD', thu: 'RD', fri: 'RD', sat: 'RD' },
+        '2': { sun: 'RD', mon: 'RD', tue: 'RD', wed: 'RD', thu: '06:20-14:20', fri: '06:20-14:20', sat: '06:20-14:20' },
+    };
+    assert.equal(runDesignChecks(patterns, 2).longestStretch, 6);
+});
+
 // The live main and bilingual rosters are the regression pin for this: they reported 15 and 14
 // consecutive worked days until v19.79 because a spare week counted as SEVEN. Four duties in seven
 // days cannot fill a week, so a spare week always contains a rest day and can never fuse the blocks

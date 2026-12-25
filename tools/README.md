@@ -55,4 +55,5 @@ Each takes a design's name, a grid or an import file, as `judge` does.
 | `candidates.mjs <rota> …` | a quick line each. **`hard=0` does not mean legal** |
 
 `report-data.mjs` is what every sheet and tool reads its figures from; `link.mjs` and `linkcfg.py` read the settings; `rota.mjs` reads a rota;
-`cover-placement.mjs` places the cover weeks every way.
+`cover-placement.mjs` places the cover weeks every way; `random.mjs` is the seven searches' random numbers. **A seed is a new run only with
+`FULL_CYCLE=1`** (25 December 2026): unset, the numbers fall into one loop of 10,466 whatever the seed, as every recorded run did.
