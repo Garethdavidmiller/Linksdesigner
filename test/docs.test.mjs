@@ -46,3 +46,13 @@ test('nothing private is in the tree: no payslip, no leave figure, no phone, no 
   const bad = []; for (const f of FILES.filter(f => /\.(md|json|mjs|js|py|txt|yml)$/.test(f))) { const t = readFileSync(f, 'utf8');
     if (/[\w.+-]+@(?!anthropic\.com|types\/)[\w-]+\.(?:com|co\.uk|org|net)\b/.test(t)) bad.push(`${rel(f)}: an email address`); if (/\b07\d{3} ?\d{6}\b/.test(t)) bad.push(`${rel(f)}: a phone number`); if (/\bNI (?:no|number)[:.]? ?[A-Z]{2}\d/i.test(t)) bad.push(`${rel(f)}: an NI number`); }
   assert.deepEqual(bad, []); });
+
+test('the versions in CHANGES.md go up by 0.01 from 1.01, newest first, with none missed and none used twice', () => {
+  // owner, 25 December 2026: numbered versions, "Starting with 1.01 and moving up by .01 per time". Every entry from 1.01 up has the next
+  // number in its heading; the entries written before the numbers sit below 1.01 with their dates alone
+  const heads = readFileSync(join(ROOT, 'CHANGES.md'), 'utf8').split('\n').filter(l => l.startsWith('## '));
+  const first = heads.findIndex(h => h.startsWith('## 1.01 · ')); assert.ok(first >= 0, 'CHANGES.md has no entry for version 1.01');
+  heads.slice(0, first + 1).forEach((h, i) => { const want = ((101 + first - i) / 100).toFixed(2);
+    assert.match(h, new RegExp(`^## ${want.replace('.', '\\.')} · \\d{1,2} [A-Z][a-z]+ 20\\d\\d: \\S`), `entry ${i + 1} from the top should be version ${want}, as "## ${want} · 8 January 2027: a few words"; it is "${h}"`); });
+  for (const h of heads.slice(first + 1)) assert.match(h, /^## \d{1,2} [A-Z][a-z]+ 20\d\d: \S/, `an entry from before the numbers has its date alone: "${h}"`);
+});

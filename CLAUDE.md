@@ -29,7 +29,7 @@ conversations like this one. There is no app here. The owner asks; you measure, 
 | "Says who?" | `knowledge/SOURCES.md` |
 | A word | `knowledge/GLOSSARY.md` |
 | Which script | `tools/README.md` |
-| What changed here, and when | `CHANGES.md` |
+| What changed here, and when; which version this is | `CHANGES.md` |
 
 **Jobs have skills** in `.claude/skills/`: judge, what-if, read-a-rota, search, start-link, sheet, record. Use the one that fits.
 **A question that names no design** means Balanced V6 unless the talk was about another: say which you took.

@@ -94,7 +94,7 @@ H:2861, H:3801). Ask before you carry one into another design.
 | 3 Nov | The pack to send out is built when asked for, never stored | "build it on demand" | H:3089 |
 | 7 Nov | The Balanced designs live together, inside the 30-day folder | "Put all the Balanced proposals in their own subfolder" | H:6120 |
 | 9 Nov | Deleting a design is the owner's word, every time: this one was for four, by name | "very carefully" | H:7300 |
-| 23 Dec | The repository has dates, not version numbers: a dated entry in `CHANGES.md` when something is settled, sent out or starts, and no git tags. If a page for moving shifts by hand is ever built, that page has its own number, from 1.0 | "take tags out and rely on the dated entries" | session |
+| 25 Dec | The repository has version numbers. The first is 1.01, and each new entry in `CHANGES.md` (when something is settled, sent out or starts) is the next, up by 0.01. Still no git tags. A design's version is still its code and fingerprint. If a page for moving shifts by hand is ever built, that page has its own number, from 1.0 | "I feel like numbered versions, even though this is now not an app in itself might be helpful. Starting with 1.01 and moving up by .01 per time" | session |
 
 Codes and fingerprints are for good: a code is never given to other cells, so an old printout means what it said. **Before 7 November a code
 stayed when cells changed**, so match an old printout by its fingerprint.
@@ -135,3 +135,4 @@ The history states each of these plainly. None is true now.
 | Short Run, Even Step or Common Ground is on the shortlist | 8 Nov | Balanced V6, Level Crossing, Middle Ground |
 | "No two 06:20 weeks fall together" on Middle Ground | 8 Nov | Withdrawn. Only its closing weeks are apart |
 | The Balanced designs stay whatever they score | 9 Nov | V5 was discarded with the owner's word |
+| The repository has dates, not version numbers | 25 Dec | Version numbers, from 1.01, up by 0.01 with each entry in `CHANGES.md` |

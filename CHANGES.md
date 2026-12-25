@@ -1,14 +1,24 @@
 # Changes
 
-What changed here, and when, in plain words. Newest first. **This repository has dates, not version numbers** (owner, 23 December 2026): there is one copy,
-`main`, and git keeps every commit. A **design's** version is its code and fingerprint (MB-26-V6 · `1818a1c2`), and nothing on this page changes that.
+What changed here, and when, in plain words. Newest first. **This repository has version numbers** (owner, 25 December 2026): the first is 1.01, and
+each new entry on this page is the next, up by 0.01 (1.02, 1.03 and so on; after 1.99 comes 2.00). **The newest entry is the version this is.** There is
+still one copy, `main`, and git keeps every commit. A **design's** version is its code and fingerprint (MB-26-V6 · `1818a1c2`), and nothing on this page changes that.
 
-**When to add an entry:** when something is settled, sent out or starts, not for every commit. There are no git tags: the dated heading is the
-name, so once written it is never reworded or used again. The commit that added it is the repository as it stood. To find that commit:
-`git log --oneline -S "## 23 December 2026: a new home" -- CHANGES.md`.
+**When to add an entry:** when something is settled, sent out or starts, not for every commit. Its heading is the number, the date and a few words. There
+are no git tags: the heading is the name, so once written it is never reworded or used again. The commit that added it is the repository at that
+version. To find that commit: `git log --oneline -S "## 1.01 ·" -- CHANGES.md`. The entries from before the numbers have their dates alone, and are
+found the same way.
 
 **What an entry says:** the rules, the figures, the tools and the records, each only if it changed. **Always say whether figures from before can still be put beside
 figures from after.** That is the line somebody will need later.
+
+## 1.01 · 25 December 2026: versions are numbered
+
+- **New:** the repository has version numbers from here. The owner's words: "Starting with 1.01 and moving up by .01 per time". This is 1.01; the next
+  entry on this page will be 1.02.
+- **What 1.01 holds:** everything below, with the mends of the same morning. The three entries below were written when the repository went by dates
+  alone. They keep their dated names and have no numbers.
+- **Figures, rules and tools:** none changed with this entry, so figures from before and after can be compared.
 
 ## 25 December 2026: faults found by reading the code, mended where proved
 
