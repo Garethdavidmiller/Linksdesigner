@@ -117,7 +117,8 @@ in three. The bilingual contract is being phased out. In full: `links/bilingual-
 
 **25 Dec, for its sheets:** bilingual colleagues are supplementary, so a bilingual sheet is about fatigue, rest days and weekends off, never demand or
 cover: "Meeting demand is really irrelevant. That's the main cea rosters job. These are supplementary staff." The three keep their names: Option A,
-Option B and Wildcard.
+Option B and Wildcard. The rotas are laid out as on the CEA sheets, pay is in pounds at the CEA rate ("Yes, same as cea rate"), and the person to ask is
+Sara Silva, as there. Whether to look for a design with fewer Sundays or late finishes, now that cover is not asked of it: "Will decide".
 
 ## 7. Once true, now replaced
 
