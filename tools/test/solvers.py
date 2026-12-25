@@ -2,7 +2,9 @@
 1. exact-rota.py rebuilds Clockface and Short Working, cell for cell, from the recipes in its own header.
 2. The chosen link, Balanced V6, fits the model with its own floors, and with one tighter it does not.
 3. The same solver, on links/_example-28's settings alone, lays a 28-line rota that the judge says can be run.
-4. The repair model's train profile is the engine's (engine/demand.js), which Python cannot import."""
+4. The repair model's train profile is the engine's (engine/demand.js), which Python cannot import.
+5. exact-floor.py really runs on the pulp installed (25 December 2026; about 10 seconds more). Importing pulp was not enough:
+   pulp 4 imports, and the script then stopped at its first variable. Tested on pulp 3.3.2 and 4.3.1."""
 import hashlib, json, os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); TOOLS = os.path.join(HERE, '..'); LINK = os.path.join(TOOLS, '..', 'links', 'cea-26')
@@ -40,4 +42,9 @@ js = "import('../engine/demand.js').then(m=>console.log(JSON.stringify(m.DEC_202
 eng = json.loads(subprocess.run(['node', '-e', js], cwd=TOOLS, capture_output=True, text=True).stdout)
 kinds = (('wk', 'weekday'), ('sat', 'sat'), ('sun', 'sun'))   # the first and last hour hold only the trains while the station is open
 ok(all(eng[k]['cars'][h] == v or (h in (min(mine[c]), max(mine[c])) and v < eng[k]['cars'][h]) for c, k in kinds for h, v in mine[c].items()), "the repair model's trains are the engine's")
+def floor(args, secs):   # exact-floor.py, the pulp script: what it printed, or how it stopped
+    r = subprocess.run([sys.executable, 'exact-floor.py', *args], cwd=TOOLS, env={**os.environ, 'LIMIT': str(secs), 'WORKERS': '2'}, capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else f'stopped: {r.stderr.strip()[-300:]}'
+said = floor(['1', '6', 'fam'], 10); ok('Infeasible' in said, f'exact-floor.py on pulp {pulp.__version__} says so when a layout cannot be made: {said}')
+said = floor(['5', '6'], 8); ok(re.search(r'minimum single rest days = \d+ \(', said), f'…and finds one when it can: {said}')
 print('solvers: ' + (f'{bad} FAILED' if bad else 'all as they were')); sys.exit(1 if bad else 0)

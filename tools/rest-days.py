@@ -229,3 +229,5 @@ if r in (cp_model.OPTIMAL, cp_model.FEASIBLE) and A.get('OUT'):
     kind = (lambda k, d: S.Value(f[k])) if MIXEDN is None else (lambda k, d: S.Value(ek[(k, d)]))
     out = {str(k): {d: ('SPARE' if k in COVER else (('07:30-16:00' if kind(k, d) else '14:00-22:30') if S.Value(on[(k, d)]) else 'RD')) for d in DAYS} for k in range(1, L + 1)}
     json.dump({'patterns': out}, open(A['OUT'], 'w'), indent=1)
+elif A.get('OUT'):   # 25 December 2026: asked for a file and found nothing, this used to end as if it had written one
+    sys.exit(f'rest-days: no layout found ({S.StatusName(r)}), so nothing was written' + (f"; {A['OUT']} is an older file, left as it was" if __import__('os').path.exists(A['OUT']) else ''))

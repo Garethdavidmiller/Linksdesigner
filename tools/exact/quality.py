@@ -33,3 +33,6 @@ if r in (cp_model.OPTIMAL, cp_model.FEASIBLE):
                 'iso': s.Value(Q['iso']), 'heavy': s.Value(Q['heavy']), 'one': s.Value(Q['one'])})
     json.dump({'patterns': extract(s, x, WORK, base)}, open(a.out, 'w'), indent=1)
 print(json.dumps(res))
+# 25 December 2026: with no grid found, nothing is written and the run ends 1. It used to end 0, beside whatever an older run left there.
+if r not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+    sys.exit('quality: no grid found, so nothing was written' + (f'; {a.out} is an older file, left as it was' if __import__('os').path.exists(a.out) else ''))

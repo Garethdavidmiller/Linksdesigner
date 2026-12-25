@@ -21,6 +21,9 @@ feasible with its own figures:
   GAP weeks apart, at most ISO single rest days, the three leave figures (leave.mjs: LV_WORST, LV_BEST, LV_FOUR), the
   week-to-week step (scoreOrder's gentleMean, at most STEP minutes), and blocks of early or late weeks at most BLOCK —
   a stricter stand-in for scoreOrder's longest block, which a family change always ends.
+  FF11_WORST AND THE JUDGE CAN DIFFER BY ONE (25 December 2026): this worst view counts a cover week as four duties, and the
+  judge, since the rule of 31 October 2026 on cover Sundays, counts the cover week's Sunday as well, so the judge can read one
+  more. Balanced V6's recipe below holds FF11_WORST=18, and `npm run -s judge -- "Balanced V6"` says 19.
 Not modelled unless asked, so checked afterwards by the sheets: the 55-hour worst case with cover weeks placed every way
 (H55=, below the H7 rule; 7 Nov 2026), and the rules a duty table settles on its own (the December rules, FF2, the late
 finishes).
@@ -30,6 +33,8 @@ CP-SAT runs in parallel, so two runs of one command need not return the same rot
 mode did not either (two runs with the same seed and budget differed, 27 Oct 2026) — so a design it finds is committed as
 its grid, and FIX= checks that grid against the model.
   python3 exact-rota.py <table.json> <out.json> [seconds]
+  ends 0 with a rota written; 1 with none found, and then nothing is written and an older <out.json> is left as it was; 2 for an
+  OBJ it does not know, one of the values on the next line or sunmax or sunmin (both since 25 December 2026; it ended 0 before)
   env: OBJ=one|step|both|chg|heavy|four|best|rest|iso|gentle|league  ONE_MIN= STEP= LIGHT= MAXCHG= (at most n early/late switches the step can see)
        HINT=<rota.json> (start from it)  FIX=<rota.json> (check a rota against the model)  WORKERS=4  LOG=1
        BEST_LEN= (the days in a row OBJ=best prices; 29 unless set)
@@ -138,6 +143,10 @@ Even Step's closing weeks 13 and 14 sit together, as do Short Run's 24, 25 and 2
 import sys, json, os, math
 from ortools.sat.python import cp_model
 TABLE, OUT = sys.argv[1], sys.argv[2]; LIMIT = float(sys.argv[3]) if len(sys.argv) > 3 else 600
+# 25 December 2026: an OBJ this does not know is refused. Until then a typing slip (OBJ=gentel) ran as OBJ=both and said nothing.
+OBJS = ('one', 'step', 'both', 'chg', 'heavy', 'four', 'best', 'rest', 'iso', 'gentle', 'league', 'sunmax', 'sunmin')
+if os.environ.get('OBJ', 'one') not in OBJS:
+    print(f"exact-rota: OBJ={os.environ['OBJ']} is not a value this knows, so nothing was run. It knows: {', '.join(OBJS)} (one unless set).", file=sys.stderr); sys.exit(2)
 env = lambda k, d: int(os.environ.get(k, d))
 REST, HEAVY, H7, GAP, ISO, BLOCK = env('REST', 875), env('HEAVY', 2490), env('H7', 3090), env('GAP', 5), env('ISO', 4), env('BLOCK', 5)
 from linkcfg import L, COVER, WORK   # the link's own shape (links/<LINK>/link.json)
@@ -537,3 +546,6 @@ if r in (cp_model.OPTIMAL, cp_model.FEASIBLE):
         if k in COVER: P[str(k)] = {d: 'SPARE' for d in DAYS}; continue
         P[str(k)] = {d: next((t for t in TYPES[d] if S.Value(x[(k, d, t)])), 'RD') for d in DAYS}
     json.dump({'patterns': P}, open(OUT, 'w'), indent=1); print('wrote', OUT)
+else:   # 25 December 2026: no rota used to end as a rota does (exit 0), with whatever an older run left at OUT still there to be judged
+    print(f'exact-rota: no rota found ({S.StatusName(r)}), so nothing was written' + (f'; {OUT} is an older file, left as it was' if os.path.exists(OUT) else ''), flush=True)
+    sys.exit(1)

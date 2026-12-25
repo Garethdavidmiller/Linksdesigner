@@ -2,7 +2,7 @@
 
 Commands first, scripts second. Anything not here explains itself in its first lines.
 
-**Setting up.** Node 22 or later runs everything but the solvers: nothing to install. Solvers: `pip install ortools pulp`. Printing: Chromium with
+**Setting up.** Node 22 or later runs everything but the solvers: nothing to install. Solvers: `pip install ortools pulp` (tested on ortools 9.15.6755 with pulp 3.3.2 and with pulp 4.3.1). Printing: Chromium with
 Playwright, both on the cloud image; `npm i -g playwright` elsewhere, or name a browser in `PLAYWRIGHT_CHROMIUM`.
 **Another link:** put `LINK=<folder under links/>` before any command.
 

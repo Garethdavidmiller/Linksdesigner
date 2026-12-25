@@ -91,3 +91,4 @@ if __name__ == '__main__':
         for k, v in list(seen.items()) + list(fac.items()): both.setdefault(k, set()).add(v)
     print(f'{len(grids)} grids, {nbad} mismatches')
     print('seen both ways:', sorted(k for k, v in both.items() if len(v) == 2), '· only one way:', {k: sorted(v) for k, v in both.items() if len(v) < 2})
+    sys.exit(1 if nbad else 0)   # 25 December 2026: any disagreement with the judge ends 1; it used to end 0 whatever it found

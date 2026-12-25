@@ -149,6 +149,7 @@ if os.environ.get('HINT'):
 if os.environ.get('OBJ') == 'cheap': M.Minimize(cheap * 10000 + sum(s.values()) * 100 + sum(zs))
 else: M.Minimize(sum(s.values()) * 100 + sum(zs))
 os.makedirs(OUT, exist_ok=True)
+wrote = 0
 for t in range(1, COUNT + 1):
     S = cp_model.CpSolver(); S.parameters.num_workers = env('WORKERS', 4); S.parameters.max_time_in_seconds = LIMIT; S.parameters.random_seed = env('SEED', 0)
     r = S.Solve(M)
@@ -162,6 +163,8 @@ for t in range(1, COUNT + 1):
         P[str(k)] = {d: (('06:20-14:20' if S.Value(f[k]) else '14:00-22:30') if S.Value(on[(k, d)]) else 'RD') for d in DAYS}
         if S.Value(f[k]) and S.Value(on[(k, 'sun')]): P[str(k)]['sun'] = '07:15-15:45'
         if not S.Value(f[k]) and S.Value(on[(k, 'sun')]): P[str(k)]['sun'] = '14:30-22:30'
-    json.dump({'patterns': P}, open(f'{OUT}/skel-{t}.json', 'w'), indent=1)
+    json.dump({'patterns': P}, open(f'{OUT}/skel-{t}.json', 'w'), indent=1); wrote += 1
     ones = [v for v in on.values() if S.Value(v)]; zeros = [v for v in on.values() if not S.Value(v)]
     M.Add(sum(1 - v for v in ones) + sum(zeros) >= DIFF)
+if not wrote:   # 25 December 2026: a run that found nothing used to end as if it had, beside whatever an older run left in the folder
+    sys.exit('leave-layouts: no layout found, so nothing was written' + (f'; {OUT}/skel-1.json is an older file, left as it was' if os.path.exists(f'{OUT}/skel-1.json') else ''))

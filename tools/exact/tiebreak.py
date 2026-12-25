@@ -78,7 +78,7 @@ if a.hold_fit:
     if a.hold_fit_each:
         for c in DEV: m.Add(FT[c] * REF[c] <= DEV[c] * FT[c + '_C'])
 OBJ = {'fit': (Q.get('fit'), 'min'), 'wk': (Q['wk'], 'max'), 'gap': (Q['gap'], 'min'), 'iso': (Q['iso'], 'min'), 'heavy': (Q['heavy'], 'min'), 'one': (Q['one'], 'max'), 'size': (Q['size'], 'min'), 'changes': (changes, 'min')}
-hint = start
+hint = start; found = False
 for name in a.stages.split(','):
     expr, sense = OBJ[name]
     m.ClearHints()
@@ -88,8 +88,12 @@ for name in a.stages.split(','):
     t0 = time.time(); r = s.Solve(m)
     if r not in (cp_model.OPTIMAL, cp_model.FEASIBLE): print(json.dumps({'stage': name, 'status': s.StatusName(r)})); break
     val = int(round(s.ObjectiveValue()))
-    hint = extract(s, x, WORK, base)
+    hint = extract(s, x, WORK, base); found = True
     print(json.dumps({'stage': name, 'value': val, 'bound': s.BestObjectiveBound(), 'proven': r == cp_model.OPTIMAL, 'time': round(time.time() - t0),
                       'changes': int(s.Value(changes)), 'factors': [f for f, v in z.items() if s.Value(v)]}), flush=True)
     m.Add(expr >= val) if sense == 'max' else m.Add(expr <= val)
+# 25 December 2026: when the first stage found nothing, the grid it STARTED from used to be written as the answer. Now nothing
+# is written and the run ends 1. A later stage that finds nothing still leaves the grid of the stage before it, as it did.
+if not found:
+    sys.exit('tiebreak: no repair found, so nothing was written' + (f'; {a.out} is an older file, left as it was' if __import__('os').path.exists(a.out) else ''))
 json.dump({'patterns': hint}, open(a.out, 'w'), indent=1)
