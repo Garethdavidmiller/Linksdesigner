@@ -8,6 +8,8 @@ rule there names its number here. The station's hours and the fatigue assessment
 ## Facts the rules start from
 
 - **The bilingual contract is being phased out.** No new ones are added, and bilingual cover is not needed at all times.
+- **It must still work as a link until then**, so R5 and R7 stay (owner, 25 December 2026: "Leave the cover rules … the roster needs to be in place
+  like a functioning link, even if it is likely being phased out in the long run").
 - **Today's link is 8 lines** (`bilingualRoster` in `roster-cycle-data.js`): 6 with fixed duties and 2 cover weeks. Its
   duties start at 07:00 or later and finish before the close, except Saturday's 14:25–23:55 and Sunday's 15:25–23:25.
 - **A weekend is a line's Saturday and the next line's Sunday**, because the roster week starts on a Sunday. It is off
