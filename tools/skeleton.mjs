@@ -30,14 +30,17 @@
 // in blocks, which is what keeps the week-to-week step small).
 //   [MIXED_MAX=0] [CHG_W=0.5] [COVER_RUN=6] node skeleton.mjs <seed> <iterations> [GAP=5]   → skel8-<seed>-g<GAP>-c<run>-m<mixed>.json
 // Then skeleton-start.mjs lays the duty table onto it and space-polish.mjs (LOCK_REST=1 or not) searches the times.
+// FULL_CYCLE=1 (25 December 2026, off unless set): the random numbers run their full cycle instead of falling into a loop of
+// 10,466 (tools/random.mjs says why). Unset, every recorded run of skeleton.mjs comes out as it did; set, a seed gives a new run.
 import { LINES, COVER_LINES, HEADS, EARLIES } from './link.mjs';
+import { seeded } from './random.mjs';
 const [SEED_, ITERS_, GAP_] = process.argv.slice(2); const GAP = Number(GAP_ ?? 5);
 const MIXED_MAX = Number(process.env.MIXED_MAX ?? 0);
 const NOFAM = process.env.NOFAM === '1', MAXRUN = Number(process.env.MAXRUN ?? 6), COVER_OK = process.env.COVER_OK === '1', COVER_RUN = Number(process.env.COVER_RUN ?? process.env.MAXRUN ?? 6);   // COVER_RUN: the run allowed when a cover week's duties fall badly   // relaxations, to see which rule costs the singles
 const L = LINES, COVER = new Set(COVER_LINES), WORK = []; for (let i = 1; i <= L; i++) if (!COVER.has(i)) WORK.push(i);
 const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 const byDay = o => Object.fromEntries(DAYS.map(d => [d, o[d === 'sun' || d === 'sat' ? d : 'weekday']])), ON = byDay(HEADS), EARLY = byDay(EARLIES);
-let seed = Number(SEED_ ?? 1); const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+const rnd = seeded(Number(SEED_ ?? 1));
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 // state: on[line][day] 0/1, fam[line] 'E'|'L'
 const on = {}, fam = {};
@@ -119,10 +122,10 @@ const ITERS = Number(ITERS_ ?? 200000);
 for (let i = 0; i < ITERS; i++) {
   const T = 3000 * Math.pow(0.3 / 3000, i / ITERS); let undo;
   const r = rnd();
-  if (r < 0.7) { const d = DAYS[Math.floor(rnd() * 7)], a = WORK[Math.floor(rnd() * 21)], b = WORK[Math.floor(rnd() * 21)];
+  if (r < 0.7) { const d = DAYS[Math.floor(rnd() * 7)], a = WORK[Math.floor(rnd() * WORK.length)], b = WORK[Math.floor(rnd() * WORK.length)];
     if (on[a][d] === on[b][d]) continue; [on[a][d], on[b][d]] = [on[b][d], on[a][d]]; undo = () => { [on[a][d], on[b][d]] = [on[b][d], on[a][d]]; }; }
-  else if (r < 0.85) { const a = WORK[Math.floor(rnd() * 21)], was = fam[a]; fam[a] = was === 'E' ? 'L' : was === 'L' ? (MIXED_MAX ? 'M' : 'E') : 'E'; undo = () => { fam[a] = was; }; }
-  else { const a = WORK[Math.floor(rnd() * 21)], b = WORK[Math.floor(rnd() * 21)]; if (a === b) continue; [on[a], on[b]] = [on[b], on[a]]; [fam[a], fam[b]] = [fam[b], fam[a]]; undo = () => { [on[a], on[b]] = [on[b], on[a]]; [fam[a], fam[b]] = [fam[b], fam[a]]; }; }
+  else if (r < 0.85) { const a = WORK[Math.floor(rnd() * WORK.length)], was = fam[a]; fam[a] = was === 'E' ? 'L' : was === 'L' ? (MIXED_MAX ? 'M' : 'E') : 'E'; undo = () => { fam[a] = was; }; }
+  else { const a = WORK[Math.floor(rnd() * WORK.length)], b = WORK[Math.floor(rnd() * WORK.length)]; if (a === b) continue; [on[a], on[b]] = [on[b], on[a]]; [fam[a], fam[b]] = [fam[b], fam[a]]; undo = () => { [on[a], on[b]] = [on[b], on[a]]; [fam[a], fam[b]] = [fam[b], fam[a]]; }; }
   const m = measure(), s = score(m);
   if (s <= cs || rnd() < Math.exp((cs - s) / T)) { cur = m; cs = s; if (s < best.s) best = { m, s, on: JSON.stringify(on), fam: JSON.stringify(fam) }; } else undo();
 }

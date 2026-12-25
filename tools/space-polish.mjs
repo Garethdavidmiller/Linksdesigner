@@ -25,18 +25,21 @@
 // This polishes a rota that is already close; it cannot remove a structural fault such as a six-day week, so the rotas
 // it starts from come from anneal.mjs with its spacing terms (GAP_W, ISO_X, DAYS_X, HEAVY_W) switched on.
 //   [floors] node space-polish.mjs <start.json> <out.json> <seed> <iterations>
+// FULL_CYCLE=1 (25 December 2026, off unless set): the random numbers run their full cycle instead of falling into a loop of
+// 10,466 (tools/random.mjs says why). Unset, every recorded run of space-polish.mjs comes out as it did; set, a seed gives a new run.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { runDesignChecks, DAYS, startMinutes, endMinutesAbs } from '../engine/design.js';
 import { assessFatigue } from '../engine/fatigue.js';
 import { scoreOrder } from '../engine/adjacency.js';
 import { feel, dutyMinutes, tightestRest } from './report-data.mjs';
 import { leave } from './leave.mjs';
+import { seeded } from './random.mjs';
 
 const [SRC, OUT, SEED_, ITERS_] = process.argv.slice(2);
 if (!ITERS_) { console.error('usage: node space-polish.mjs <start.json> <out.json> <seed> <iterations>'); process.exit(2); }
 const load = f => { const j = JSON.parse(readFileSync(f, 'utf8')); return j.patterns ?? j; };
 const p = load(SRC), L = Object.keys(p).length, KEYS = Object.keys(p), WORK = KEYS.filter(k => p[k].mon !== 'SPARE');
-let seed = Number(SEED_); const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+const rnd = seeded(Number(SEED_));
 const timed = s => /^\d\d:\d\d-\d\d:\d\d$/.test(s), off = s => !timed(s) && s !== 'SPARE';
 
 export function weekendGaps(q) {
@@ -141,8 +144,13 @@ for (let i = 0; i < ITERS; i++) {
   else undo();
 }
 const r = m => `run ${m.fixedRun} · mixed ${m.mixed} · leave ${m.leaveBest}/${m.leaveWorst}/${m.leaveFour} · weekends ${m.wkends} · max gap ${m.maxGap} (${m.gaps.join(' ')}) · single rest days ${m.iso} · one-turn ${m.one} · heaviest ${m.heavy.toFixed(2)}h · lightest ${m.light.toFixed(2)}h · rest ${m.rest} · step ${m.step}${LIKE ? ` · factor values over ${+m.likeOver.toFixed(2)}` : ''}`;
+// 25 December 2026: when no move at all was accepted and the start misses a floor, the start is the closest there is
+// (this used to stop with a TypeError); and an OUT that does not end .json has .closest.json added to its name, where
+// the closest rota used to be written to OUT itself, the one place a rota that misses its floors must never go.
+if (!best && !closest) closest = { m: S0, s: score(S0), n: misses(S0).length, p: load(SRC) };
+const CLOSEST = /\.json$/.test(OUT) ? OUT.replace(/\.json$/, '.closest.json') : `${OUT}.closest.json`;
 console.log(`start  ${r(S0)}\n${best ? `best   ${r(best.m)}` : `NONE kept — closest missed ${misses(closest.m).join(', ')}: ${r(closest.m)}`}`);
 // With nothing kept, the closest rota is written beside OUT (<out>.closest.json) so a rerun can polish on from it with
 // the floor it missed set where it landed; the run still exits 1, so a pipeline never mistakes it for a kept result.
 if (best) writeFileSync(OUT, JSON.stringify({ patterns: best.p }, null, 1));
-else { writeFileSync(OUT.replace(/\.json$/, '.closest.json'), JSON.stringify({ patterns: closest.p, misses: misses(closest.m) }, null, 1)); process.exitCode = 1; }
+else { writeFileSync(CLOSEST, JSON.stringify({ patterns: closest.p, misses: misses(closest.m) }, null, 1)); process.exitCode = 1; }

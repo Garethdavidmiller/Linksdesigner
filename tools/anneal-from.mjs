@@ -1,13 +1,16 @@
 // Anneal FROM a given grid (anneal.mjs's moves, cost and polish, but a chosen start and temperature), so a carried
 // structure is improved rather than thrown away. MODE=rules node anneal-from.mjs <start.json> <out.json> <seed> <steps> <T0>   (Second Nature: HISTORY.md)
+// FULL_CYCLE=1 (25 December 2026, off unless set): the random numbers run their full cycle instead of falling into a loop of
+// 10,466 (tools/random.mjs says why). Unset, every recorded run of anneal-from.mjs comes out as it did; set, a seed gives a new run.
 import fs from 'node:fs';
+import { seeded } from './random.mjs';
 
 const { evaluate } = await import('./anneal.mjs');
 const [SRC, OUT, SEED_, STEPS_, T0_] = process.argv.slice(2);
 const j = JSON.parse(fs.readFileSync(SRC)); const p = structuredClone(j.patterns ?? j);
 const DAYS = ['sun','mon','tue','wed','thu','fri','sat'];
 const WORK = Object.keys(p).filter(k => p[k].mon !== 'SPARE');
-let seed = Number(SEED_); const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+const rnd = seeded(Number(SEED_));
 const STEPS = Number(STEPS_), T0 = Number(T0_), T1 = 15;
 const clone = q => structuredClone(q);
 let cur = evaluate(p).cost, best = cur, bestP = clone(p);

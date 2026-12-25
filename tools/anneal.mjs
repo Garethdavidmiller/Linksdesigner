@@ -7,6 +7,9 @@ import { runDesignChecks, startMinutes, DAYS, dutyMinutes } from '../engine/desi
 import { assessFatigue } from '../engine/fatigue.js';
 import { scoreOrder } from '../engine/adjacency.js';
 import { LINES, COVER_LINES } from './link.mjs';
+import { seeded } from './random.mjs';
+// FULL_CYCLE=1 (25 December 2026, off unless set): the random numbers run their full cycle instead of falling into a loop of
+// 10,466 (tools/random.mjs says why). Unset, every recorded run of anneal.mjs comes out as it did; set, a seed gives a new run.
 const MODE = process.env.MODE ?? 'feel';   // 'feel' = like today's roster · 'rules' = fatigue-first, no feel terms
 const GAP_W = Number(process.env.GAP_W ?? 0), ISO_X = Number(process.env.ISO_X ?? 0);
 const GAP_CAP = Number(process.env.GAP_CAP ?? 0), GAP_CAP_W = Number(process.env.GAP_CAP_W ?? 60000), MIX_X = Number(process.env.MIX_X ?? 0), STEP_X = Number(process.env.STEP_X ?? 0);
@@ -40,7 +43,7 @@ const dayDuties = () => { if (!SLOTS) throw new Error('anneal: TABLE=<table.json
 function family(t) { const s = startMinutes(t); if (s === null) return null; return s < 9*60 ? 'E' : 'L'; }
 
 // ── PRNG ─────────────────────────────────────────────────────────────────────────────────────
-let seed = SEED0; const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+const rnd = seeded(SEED0);
 const shuffle = a => { for (let i = a.length-1; i > 0; i--) { const j = Math.floor(rnd()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
 
 // ── initial grid: each day's duties dealt across the working lines at random ─────────────────
@@ -165,7 +168,7 @@ function polish(p) { // steepest descent over every same-day swap and every line
 if (process.argv[1].endsWith('anneal.mjs')) {
   let globalBest = null;
   for (let r = 0; r < RESTARTS; r++) {
-    seed = SEED0 + r * 1000;
+    rnd.reseed(SEED0 + r * 1000);
     const p = initial();
     const a = anneal(p, STEPS, 4000, 15);
     const q = polish(a.p);

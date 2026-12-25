@@ -6,11 +6,14 @@
 // penalty is zero ("feasible"). Among feasible results the score rewards weekends off, one-turn weeks, an even week.
 //   REST_CAP=1 node rota-polish.mjs <start.json> <out.json> <seed> <iters> <reference.json>
 // REST_CAP=1 also holds the shortest rest to the reference's. ISO_W=<points> rewards fewer single rest days (below).
+// FULL_CYCLE=1 (25 December 2026, off unless set): the random numbers run their full cycle instead of falling into a loop of
+// 10,466 (tools/random.mjs says why). Unset, every recorded run of rota-polish.mjs comes out as it did; set, a seed gives a new run.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { runDesignChecks, DAYS } from '../engine/design.js';
 import { assessFatigue } from '../engine/fatigue.js';
 import { scoreOrder } from '../engine/adjacency.js';
 import { feel, dutyMinutes, tightestRest } from './report-data.mjs';
+import { seeded } from './random.mjs';
 
 const [SRC, OUT, SEED_, ITERS_, REF_] = process.argv.slice(2);
 if (!REF_) { console.error('usage: node rota-polish.mjs <start.json> <out.json> <seed> <iters> <reference.json>'); process.exit(2); }
@@ -18,15 +21,19 @@ const REF = REF_;
 const load = f => { const j = JSON.parse(readFileSync(f, 'utf8')); return j.patterns ?? j; };
 const p = load(SRC), rp = load(REF);
 const KEYS = Object.keys(p), WORK = KEYS.filter(k => !Object.values(p[k]).includes('SPARE'));
-let seed = Number(SEED_ ?? 1); const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+const rnd = seeded(Number(SEED_ ?? 1));
 const SKIP = new Set(['FF2', 'FF18']);   // standing factors: set by the station's hours and by rotating at all
+// 25 December 2026: both are now skipped by their code. The test was on the first four letters of code and title together,
+// which is never 'FF2', so a start with more 05:00-07:00 starts than its reference carried 20,000 a start for ever and
+// could not be called feasible. The count never moves in a run (no move changes a day's duties), so the moves taken are
+// the same as before; a run whose start has no more such starts than its reference gives the result it always gave.
 
 function measure(q) {
   const c = runDesignChecks(q, Object.keys(q).length), f = assessFatigue(q, Object.keys(q).length), fe = feel(q, Object.keys(q).length), a = scoreOrder(q, KEYS, { maxRunTarget: 6 });
   const wk = WORK.map(k => ['mon','tue','wed','thu','fri','sat'].reduce((s, d) => s + (q[k][d] === 'RD' ? 0 : dutyMinutes(q[k][d])), 0) / 60);
   const days = WORK.map(k => DAYS.filter(d => q[k][d] !== 'RD').length);
   return { turn: c.turnarounds.length, run: c.longestStretch, wkends: c.weekendsOff, present: f.present,
-    ff: f.results.map(r => [r.code + r.title, Number(r.value)]), one: fe.oneTurn, iso: fe.isolatedRest, block: a.longestBlock, step: a.gentleMean,
+    ff: f.results.map(r => [r.code + r.title, Number(r.value), r.code]), one: fe.oneTurn, iso: fe.isolatedRest, block: a.longestBlock, step: a.gentleMean,
     heavy: Math.max(...wk), light: Math.min(...wk), badDays: days.filter(n => n < 4 || n > 5).length, rest: tightestRest(q, Object.keys(q).length)?.minutes ?? 9999 };
 }
 const R = measure(rp); const refFF = new Map(R.ff); const ISO_W = Number(process.env.ISO_W ?? 0);
@@ -37,7 +44,7 @@ function score(q) {
     + Math.max(0, m.heavy - R.heavy) * 1000 + Math.max(0, R.light - m.light) * 1000 + Math.max(0, m.step - R.step) * 50
     + (process.env.REST_CAP ? Math.max(0, R.rest - m.rest) * 100 : 0)
     + Math.max(0, R.wkends - m.wkends) * 4000 + Math.max(0, R.one - m.one) * 2000;
-  for (const [k, v] of m.ff) { if (SKIP.has(k.slice(0, 4)) || !Number.isFinite(v)) continue; const r = refFF.get(k); if (Number.isFinite(r) && v > r + 1e-9) pen += (v - r) * 2e4; }
+  for (const [k, v, code] of m.ff) { if (SKIP.has(code) || !Number.isFinite(v)) continue; const r = refFF.get(k); if (Number.isFinite(r) && v > r + 1e-9) pen += (v - r) * 2e4; }
   // ISO_W=<points> also rewards FEWER single rest days than the reference, not only none more (26 lines, 1 Oct 2026: the
   // 26-line searches reach every rule and no fatigue factor, and single rest days are what then separates them).
   const gain = 1000 * m.wkends + 300 * m.one - ISO_W * m.iso - 100 * Math.max(0, m.heavy - 42) - 60 * Math.max(0, 28 - m.light) - m.step / 10;

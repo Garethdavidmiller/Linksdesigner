@@ -14,14 +14,17 @@
 //   · SUN_EXTRA=<time> is the Sunday early that is not a 07:15 (default 09:00-18:00), placed on an early line with
 //     Monday off where there is one.
 import { readFileSync, writeFileSync } from 'node:fs';
+// FULL_CYCLE=1 (25 December 2026, off unless set): the random numbers run their full cycle instead of falling into a loop of
+// 10,466 (tools/random.mjs says why). Unset, every recorded run of skeleton-start.mjs comes out as it did; set, a seed gives a new run.
 import { LINES, COVER_LINES, LINK_DIR } from './link.mjs';
+import { seeded } from './random.mjs';
 const [SK, OUT, SEED_] = process.argv.slice(2);
 // TABLE=<table.json> lays another duty table onto the skeleton (3 Oct 2026, for Second Gear's); Second Nature's by default
 const T = JSON.parse(readFileSync(process.env.TABLE ?? new URL('results/second-nature-table.json', LINK_DIR), 'utf8')).slots;
 const { on, fam } = JSON.parse(readFileSync(SK, 'utf8'));
 const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'], L = LINES, COVER = new Set(COVER_LINES);
 const WORK = Object.keys(on).map(Number).sort((a, b) => a - b);
-let seed = Number(SEED_ ?? 1); const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+const rnd = seeded(Number(SEED_ ?? 1));
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const start = t => +t.slice(0, 2) * 60 + +t.slice(3, 5), famOf = t => start(t) < 11 * 60 ? 'E' : 'L', nonEarly = t => start(t) >= 7 * 60;
 const famOn = (k, d) => { if (fam[k] !== 'M') return fam[k]; let seen = false; for (const x of DAYS) { if (!on[k][x]) seen = true; if (x === d) return seen ? 'E' : 'L'; } };

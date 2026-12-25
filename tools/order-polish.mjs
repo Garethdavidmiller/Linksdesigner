@@ -18,20 +18,26 @@
 // from anneal.mjs's evaluate — so final.mjs picks it by the same rule as every seeded run. MODE must match the start's
 // (anneal.mjs reads it when imported, and the two modes score on different scales: 12,700 against 38,060 for the same
 // rotation), so a mismatch is refused rather than written.
+// 25 December 2026: the result's `mode` is the MODE its cost was really scored in. It used to say 'rules' whatever MODE
+// was; a start with no mode of its own (a plain grid) run without MODE=rules was scored in 'feel' and labelled 'rules'.
+// FULL_CYCLE=1 (25 December 2026, off unless set): the random numbers run their full cycle instead of falling into a loop of
+// 10,466 (tools/random.mjs says why). Unset, every recorded run of order-polish.mjs comes out as it did; set, a seed gives a new run.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { runDesignChecks, DAYS } from '../engine/design.js';
 import { assessFatigue } from '../engine/fatigue.js';
 import { scoreOrder } from '../engine/adjacency.js';
 import { feel, dutyMinutes } from './report-data.mjs';
 import { evaluate } from './anneal.mjs';
+import { seeded } from './random.mjs';
 
 const SRC = process.argv[2], OUT = process.argv[3], SEED = Number(process.argv[4] ?? 1), ITERS = Number(process.argv[5] ?? 40000), LABEL = process.argv[6] ?? `o${SEED}`;
 const src = JSON.parse(readFileSync(SRC, 'utf8')); const p = src.patterns ?? src;
-if (src.mode && src.mode !== (process.env.MODE ?? 'feel')) throw new Error(`the start was scored in MODE=${src.mode}; run with MODE=${src.mode} so the written cost is comparable`);
+const MODE = process.env.MODE ?? 'feel';   // the mode anneal.mjs's evaluate scores the written cost in
+if (src.mode && src.mode !== MODE) throw new Error(`the start was scored in MODE=${src.mode}; run with MODE=${src.mode} so the written cost is comparable`);
 const KEYS = Object.keys(p);
 const WORK = KEYS.filter(k => !Object.values(p[k]).includes('SPARE'));
 let MAXH = Infinity, MINH = -Infinity, MAXSTEP = Infinity, BASE = { iso: Infinity, block: Infinity }; let CAP = null;
-let seed = SEED; const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+const rnd = seeded(SEED);
 
 function score(q) {
   const c = runDesignChecks(q, Object.keys(q).length);
@@ -68,4 +74,4 @@ for (let i = 0; i < ITERS; i++) {
 const r = x => `iso ${x.iso} · block ${x.block} · wkends ${x.wk} · one-turn ${x.one} · heaviest ${x.heavy.toFixed(2)}h · lightest ${x.light.toFixed(2)}h · step ${x.step} · score ${x.s.toFixed(0)}`;
 console.log('start', r(start)); console.log('best ', r(best));
 const ev = evaluate(best.p);
-writeFileSync(OUT, JSON.stringify({ variant: src.variant ?? 'F', mode: 'rules', seed: LABEL, from: SRC.split('/').pop(), polishSeed: SEED, iterations: ITERS, cost: ev.cost, terms: ev.terms, facts: ev.facts, patterns: best.p }, null, 1));
+writeFileSync(OUT, JSON.stringify({ variant: src.variant ?? 'F', mode: MODE, seed: LABEL, from: SRC.split('/').pop(), polishSeed: SEED, iterations: ITERS, cost: ev.cost, terms: ev.terms, facts: ev.facts, patterns: best.p }, null, 1));
