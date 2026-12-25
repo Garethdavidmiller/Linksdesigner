@@ -10,8 +10,9 @@ rule there names its number here. The station's hours and the fatigue assessment
 - **The bilingual contract is being phased out.** No new ones are added, and bilingual cover is not needed at all times.
 - **Today's link is 8 lines** (`bilingualRoster` in `roster-cycle-data.js`): 6 with fixed duties and 2 cover weeks. Its
   duties start at 07:00 or later and finish before the close, except Saturday's 14:25–23:55 and Sunday's 15:25–23:25.
-- **A weekend is a line's Saturday and the next line's Sunday**, because the roster week starts on a Sunday. A cover
-  week's Sunday is not rostered, so it counts as off; a cover week's own Saturday depends on what that week is given.
+- **A weekend is a line's Saturday and the next line's Sunday**, because the roster week starts on a Sunday. It is off
+  only when both are rest days, as on the CEA sheets. One that touches a cover week, by its Saturday or its Sunday, depends
+  on what that week is given. (Until 25 December 2026 a cover week's Sunday counted as off. Owner: "Cea way".)
 
 ## The rules every option keeps
 

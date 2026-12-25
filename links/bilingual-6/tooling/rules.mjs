@@ -51,8 +51,8 @@ export function week(line) {
 }
 
 /** Every weekend is a line's Saturday and the NEXT line's Sunday, because the roster week starts on a
- *  Sunday. A cover week's Sunday is not rostered, so it counts as off; a cover week's own Saturday
- *  depends on what that week is given. */
+ *  Sunday. Counted as the CEA sheets count (owner, 25 Dec 2026: "Cea way"): a weekend is off only when both
+ *  days are rest days, so one that touches a cover week depends on what that week is given, its Sunday included. */
 export function weekends(lines) {
     const n = lines.length, out = { off: 0, one: 0, both: 0, depends: 0, each: [] };
     lines.forEach((l, i) => {
@@ -61,18 +61,18 @@ export function weekends(lines) {
         if (isCover(l)) kind = 'depends';
         else {
             const sat = isDuty(l.sat), sun = !isCover(next) && isDuty(next.sun);
-            kind = sat && sun ? 'both' : sat || sun ? 'one' : 'off';
+            kind = sat && sun ? 'both' : sat || sun ? 'one' : isCover(next) ? 'depends' : 'off';
         }
         out[kind]++; out.each.push(kind);
     });
     return out;
 }
 
-/** Lines with Friday and Saturday off and the next line's Sunday off too. */
+/** Lines with Friday and Saturday off and the next line's Sunday off too; a cover week's Sunday is not counted as off. */
 export function longBreaks(lines) {
     return lines.filter((l, i) => {
         const next = lines[(i + 1) % lines.length];
-        return !isCover(l) && !isDuty(l.fri) && !isDuty(l.sat) && (isCover(next) || !isDuty(next.sun));
+        return !isCover(l) && !isDuty(l.fri) && !isDuty(l.sat) && !isCover(next) && !isDuty(next.sun);
     }).length;
 }
 

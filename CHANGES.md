@@ -12,6 +12,14 @@ found the same way.
 **What an entry says:** the rules, the figures, the tools and the records, each only if it changed. **Always say whether figures from before can still be put beside
 figures from after.** That is the line somebody will need later.
 
+## 1.02 · 25 December 2026: the bilingual link counts weekends as the CEA sheets do
+
+- **Rule changed:** on the bilingual link, a weekend that ends on a cover week's Sunday is no longer counted as off, nor is a Friday-to-Sunday break. The
+  owner's words: "Cea way". The rule is in `links/bilingual-6/RULES.md`, the sum in `links/bilingual-6/tooling/rules.mjs`, and a test holds the two ways together.
+- **Figures from before and after cannot be compared** for bilingual weekends off and Friday-to-Sunday breaks. Weekends off a year: today 7, now none;
+  Option A 9, now none; Option B and the wildcard 17, unchanged. The November PDF keeps the old count, and its README says so.
+- **Every other figure** is as it was: no CEA figure, rota or limit changed.
+
 ## 1.01 · 25 December 2026: versions are numbered
 
 - **New:** the repository has version numbers from here. The owner's words: "Starting with 1.01 and moving up by .01 per time". This is 1.01; the next

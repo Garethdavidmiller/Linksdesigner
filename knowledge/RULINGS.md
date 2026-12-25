@@ -120,7 +120,8 @@ cover: "Meeting demand is really irrelevant. That's the main cea rosters job. Th
 Option B and Wildcard. The rotas are laid out as on the CEA sheets, pay is in pounds at the CEA rate ("Yes, same as cea rate"), and the person to ask is
 Sara Silva, as there. Whether to look for a design with fewer Sundays or late finishes, now that cover is not asked of it: "Will decide".
 The sheets follow the main CEA proposal page for page, less staffing, and must be plainer: "Remember clarity, plain english, for dummies too". The design is to be
-fixed so that later proposals can use it: "We need to get this design nailed down as I may look to create better proposals".
+fixed so that later proposals can use it: "We need to get this design nailed down as I may look to create better proposals". Weekends, and breaks of
+three days, are counted as the CEA sheets count them, so one that ends on a cover week's Sunday is not off: "Cea way".
 
 ## 7. Once true, now replaced
 

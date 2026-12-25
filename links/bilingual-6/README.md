@@ -6,6 +6,11 @@ being phased out (`RULES.md` → Facts), which is why a shorter link is being lo
 
 **Patterns only.** Nothing here may name a colleague: the rosters are patterns, which the app already publishes.
 
+**The PDF counts weekends the old way.** Since 25 December 2026 a weekend that ends on a cover week's Sunday is no longer
+counted as off (`RULES.md` → Facts). The PDF was shared before that and stays as it was, so its 7 for today and 9 for
+Option A are now none; Option B and the wildcard keep their 17. Do not rebuild it for this
+alone: its sentences were written for the old figures.
+
 ## What is in this folder
 
 | | What it is |
