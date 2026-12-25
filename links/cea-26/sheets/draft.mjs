@@ -44,8 +44,11 @@ const WAY = {
 };
 const parts = v => { const m = /^(\S+) \(up to (\S+)\)$/.exec(v); return m ? [m[1], m[2]] : v.split(', '); };
 const num = s => { const t = /^(\d+)h (\d+)m/.exec(s); return t ? +t[1] * 60 + +t[2] : parseFloat(s); };
-// within 5% is "about the same" (knowledge/MEASURES.md) for times and fits; a count that differs always differs
-const near = (a, b) => (/h \d+m|\./.test(a) || /h \d+m|\./.test(b)) && Math.abs(num(a) - num(b)) <= 0.05 * Math.max(num(a), num(b));
+// within 5% is "about the same" (knowledge/MEASURES.md) for times and fits; a count that differs always differs.
+// A FIT IS A FIT WHATEVER ITS DIGITS (25 December 2026): a figure was taken for a time or a fit only when it held "h Nm" or a decimal
+// point, so a fit that came out whole was read as a count, and 40 against 41 was listed as worse where 40.2 against 41.2 was about
+// the same. A fit is now known by its row's name; a time always carries its "h Nm".
+const near = (a, b, what = '') => (/^Fit to the trains/.test(what) || /h \d+m|\./.test(a) || /h \d+m|\./.test(b)) && Math.abs(num(a) - num(b)) <= 0.05 * Math.max(num(a), num(b));
 const kept = l => Object.fromEntries(l);
 
 /** Every figure that differs between two scorecards: { better, worse, weigh }, each { what, was, now }. */
@@ -54,7 +57,7 @@ export function differences(was, now) {
   for (const [k, v] of now) {
     if (!WAY[k]) throw new Error(`draft: judge has a figure this sheet does not know, "${k}". Say which way is better in draft.mjs's WAY`);
     const a = parts(W[k]), b = parts(v); if (a.length === 1 && WAY[k].length === 2) a.push(a[0]); if (b.length === 1 && WAY[k].length === 2) b.push(b[0]);
-    WAY[k].forEach(([what, way], i) => { if (num(a[i]) === num(b[i]) || Number.isNaN(num(a[i]) - num(b[i])) && a[i] === b[i] || near(a[i], b[i])) return;
+    WAY[k].forEach(([what, way], i) => { if (num(a[i]) === num(b[i]) || Number.isNaN(num(a[i]) - num(b[i])) && a[i] === b[i] || near(a[i], b[i], what)) return;
       const d = Math.sign(num(b[i]) - num(a[i])) * way; out[Number.isNaN(d) || !d ? 'weigh' : d > 0 ? 'better' : 'worse'].push({ what, was: a[i], now: b[i] }); });
   }
   return out;

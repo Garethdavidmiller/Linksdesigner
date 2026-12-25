@@ -12,7 +12,7 @@
 // slides and refuses any text that does not fit. Before 22 Dec 2026 each deck was edited from another by hand: record/links-26/tooling/.
 //
 // ✓ and ▲ compare with TODAY'S link only. A design is compared with others only where --beside names them. None is recommended.
-import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, existsSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, resolve, relative } from 'node:path';
@@ -223,19 +223,24 @@ function whyRows(T, D, J, name, beside) {
   return { kind: 'ticks', title: `${name} beside ${beside.length === 1 ? beside[0].name : `the other ${word(beside.length)}`}`, sub: 'What they share, then what only this one adds (+) and costs (−)', items, bar: `Better than ${other} on ${s_(up.length, 'figure')}, worse on ${down.length}. The first two of each are here; all are in the notes.`, notes: `Times and fits within 5% count as the same. Better than ${other}: ${up.join('; ') || 'nothing these figures show'}. Worse than ${other}: ${down.join('; ') || 'nothing these figures show'}.` };
 }
 
-/** Draw one deck: the slides as data, the picture of the weeks, then the .pptx and its .pdf. */
+/** Draw one deck: the slides as data, the picture of the weeks, then the .pptx and its .pdf. Returns whether a .pdf was made this time:
+ *  soffice can end without an error and write nothing, and until 25 December 2026 the line below said ".pptx and .pdf" all the same. */
 export function draw(deck, p, file, { pdf = true } = {}) {
+  const made = file.replace(/\.pptx$/, '.pdf'), stamp = () => existsSync(made) ? statSync(made).mtimeMs : null, before = stamp();
   const tmp = mkdtempSync(join(tmpdir(), 'deck-')); try {
     if (deck.slides.some(s => s.kind === 'strip')) { writeFileSync(join(tmp, 'grid.json'), JSON.stringify({ patterns: p })); execFileSync(process.execPath, [join(HERE, 'rota-strip.mjs'), join(tmp, 'grid.json'), join(tmp, 'strip.png')], { stdio: ['ignore', 'ignore', 'inherit'] }); deck.strip = join(tmp, 'strip.png'); }
     writeFileSync(join(tmp, 'deck.json'), JSON.stringify(deck)); execFileSync('python3', [join(HERE, 'deck-draw.py'), join(tmp, 'deck.json'), file], { stdio: 'inherit', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
     if (pdf) execFileSync('soffice', [`-env:UserInstallation=file://${tmp}/office`, '--headless', '--convert-to', 'pdf', '--outdir', join(file, '..'), file], { stdio: ['ignore', 'ignore', 'pipe'] });
   } finally { rmSync(tmp, { recursive: true, force: true }); }
+  return pdf && stamp() !== null && stamp() !== before;
 }
 export const kept = fp => shippedDesigns().find(d => fingerprint(readRota(d.name).patterns) === fp);
-/** Whose rota this is: a kept design by its cells, or a draft. */
-export function whoIs(what, title) { const { patterns } = readRota(what), fp = fingerprint(patterns), k = kept(fp);
+/** Whose rota this is: a kept design by its cells, or a draft. A draft may not take a kept design's name or code, however it is
+ *  spelt: since 25 December 2026 the name is matched as loosely as readRota (tools/rota.mjs) matches one, with capitals, spaces,
+ *  hyphens and underscores set aside. Until then "Balanced-V6=changed.json" and "Balanced  V6=…" were let through as drafts. */
+export function whoIs(what, title) { const { patterns } = readRota(what), fp = fingerprint(patterns), k = kept(fp), flat = s => s.toLowerCase().replace(/[-_ ]/g, '');
   if (!k && !title) throw new Error('this rota is not a kept design, so give it a working name: --title "A name" (npm run deck), or "A name=rota.json" (npm run compare and means). It will be marked as a draft');
-  if (!k && shippedDesigns().some(d => d.name.toLowerCase() === title.trim().toLowerCase())) throw new Error(`"${title}" is a kept design, and this is not its rota: give the changed one a name of its own`);
+  if (!k && shippedDesigns().some(d => flat(d.name) === flat(title) || flat(d.code) === flat(title))) throw new Error(`"${title}" is a kept design, and this is not its rota: give the changed one a name of its own`);
   return { patterns, who: { name: k ? k.name : title, code: k?.code, fingerprint: fp, draft: !k } }; }
 
 if (process.argv[1]?.endsWith('/deck.mjs')) {
@@ -245,6 +250,6 @@ if (process.argv[1]?.endsWith('/deck.mjs')) {
   try {
     const { patterns, who } = whoIs(a[0], title), different = notes ? JSON.parse(readFileSync(notes, 'utf8')).different ?? [] : [], others = (beside ?? '').split(',').map(s => s.trim()).filter(Boolean).map(n => { const q = readRota(n); if (q.today) throw new Error('every slide already compares with today’s link'); return { name: q.name, facts: deckFacts(q.patterns, q.name) }; });
     const two = decks(patterns, who, { beside: others, different }), dir = resolve(out ?? join(ROOT, who.draft ? 'private' : 'links/cea-26/sheets/out')); mkdirSync(dir, { recursive: true });
-    for (const k of ['colleagues', 'managers']) { if (only && only !== k) continue; const f = join(dir, `${who.name.replace(/[^\w]+/g, '-')}-for-${k}.pptx`); draw(two[k], patterns, f); console.log(`${relative(process.cwd(), f)} and .pdf: ${two[k].slides.length} slides${who.draft ? ', marked as a draft' : ''}`); }
+    for (const k of ['colleagues', 'managers']) { if (only && only !== k) continue; const f = join(dir, `${who.name.replace(/[^\w]+/g, '-')}-for-${k}.pptx`); const pdf = draw(two[k], patterns, f); console.log(`${relative(process.cwd(), f)}${pdf ? ' and .pdf' : ''}: ${two[k].slides.length} slides${who.draft ? ', marked as a draft' : ''}${pdf ? '' : '. No .pdf was made: soffice ended without writing one'}`); }
   } catch (e) { console.error(e.message); process.exit(1); }
 }

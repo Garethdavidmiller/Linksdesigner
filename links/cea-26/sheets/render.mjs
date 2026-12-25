@@ -75,13 +75,17 @@ const hourHead = () => `<tr><th class="cov-heat-hour"></th>${Array.from({length:
 export async function renderPdf(D, out) {
   const { today: T, prop: P, meta } = D;
   // THE MANAGERS' EDITION is the default (fresh.mjs): one question, one rule set, no history. The family branches
-  // below — BB, QT, PT, EF and the rest — are the old edition's, reachable with LEGACY=1; in this edition every
-  // family flag is off and the standalone words replace them.
+  // below — BB, QT, PT, EF and the rest — are the old edition's; in this edition every family flag is off and the
+  // standalone words replace them. LEGACY=1 was the way to the old edition, and it no longer gets there (found on
+  // 25 December 2026): with it set the sheet stops at `longDates: "0 Dec 2026" is still a short date` and nothing is made.
   const FRESH = !process.env.LEGACY;
   // meta.date is when the DESIGN was prepared; a re-render changes what the sheet says, so it says so.
   // ONE DATE FORM (pack polish, 1 Nov 2026): "Prepared 31 October 2026" sat over "Created 31 Oct 2026" on the same page, and every
   // footer, chip and settled-on date in the pack is "31 Oct 2026"
-  const RENDERED = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  // THE MONTH IN FULL, FROM THE START (25 December 2026): the short form relied on longDates (link.mjs) to spell the month out, and
+  // in a September Node writes "5 Sept 2026", which longDates does not know and let through. The no-break spaces are the ones
+  // longDates put in, so in every other month the page is what it was, to the character.
+  const RENDERED = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/ /g, '\u00a0');
   // the app's weeklyHours rounds the average to 2dp of an hour before it is formatted, which can drop half a minute
   // (Fifteen Turns: 35h 02.5m printed as 35h 02m). The sheet formats the unrounded figure, same definition.
   if (FRESH) for (const X of [P, T]) { const L = Object.keys(X.patterns).length, cov = Object.values(X.patterns).filter(r => r.mon === 'SPARE').length;

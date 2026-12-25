@@ -62,7 +62,8 @@ fs.mkdirSync(new URL('out/', SHEETS), { recursive: true });
 // seventh 30-day design printed "and the undefined where 14 days' leave buys 30 days off". The list runs to twenty now, a
 // larger count prints as a figure, and the page is refused below if "undefined" or "NaN" reaches it from anywhere
 const countWord = n => 'no one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ')[n] ?? String(n);
-const PREPARED = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+// in full, with the no-break spaces longDates (link.mjs) used to put in: a short September is "Sept", which longDates lets through (25 December 2026)
+const PREPARED = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/ /g, '\u00a0');
 const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>New CEA link proposals — at a glance</title>
 ${styleLinks(SHEETS, ['satin.css', 'proposal.css', 'folder.css'])}</head><body class="every"><section class="page">
 <div class="mast"><div><div class="eyebrow">Marylebone Roster · Link design · At a glance</div><h1>New CEA link proposals — at a glance</h1>

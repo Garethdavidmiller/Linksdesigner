@@ -200,6 +200,9 @@ const checkShipped = (label, fp, dir) => { const r = shippedFp(fp, dir);
 
 for (const s of SUPPLIED) {
     if (only && !s.code.startsWith(only)) continue;
+    // A MISSING SOURCE GRID FAILS THE CHECK (25 December 2026). --check said "skip", counted one design fewer and ended as if all
+    // was well, so a kept design could lose its grid and nothing said so. A full run still skips it, as it always has.
+    if (checkOnly && !existsSync(s.file)) { console.log(`FAIL ${s.code}: ${s.name}’s source grid, ${s.file}, is missing, so its sheet cannot be held to it`); failed++; continue; }
     if (!existsSync(s.file)) { console.log(`skip ${s.code} — ${s.file} is not on this branch`); continue; }
     const j = JSON.parse(readFileSync(s.file, 'utf8'));
     const got = fingerprint(j.patterns ?? j);

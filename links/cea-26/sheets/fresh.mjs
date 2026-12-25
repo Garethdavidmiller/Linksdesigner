@@ -5,7 +5,8 @@
 // that. So in this edition every sheet answers ONE question — is this better than today's link, and does it meet
 // the December 2026 rules? — against ONE rule set (sheetRules in report-data.mjs since 30 Sep 2026 — imported here under the old name
 // currentRules, so the code below reads unchanged), in words built from its own
-// figures. Nothing here changes a figure; it replaces the words around them. `LEGACY=1` renders the old edition.
+// figures. Nothing here changes a figure; it replaces the words around them. `LEGACY=1` was the way to the old edition and
+// no longer renders it (found on 25 December 2026): the sheet stops at `longDates: "0 Dec 2026" is still a short date`.
 //
 // The one-line descriptions are the only typed words about a design, and each says what the design IS, never
 // what it was derived from. Four had come to name the design they started from ("Next Step with an even Sunday",
@@ -166,6 +167,9 @@ export const waivedRows = (code, rows) => rows.filter(r => !r.ok && (WAIVERS[cod
 export const waivedPhrase = keys => keys.length === 1 ? `the ${WAIVE[keys[0]].short} rule is waived` : `the ${keys.slice(0, -1).map(k => WAIVE[k].short).join(', ')} and ${WAIVE[keys[keys.length - 1]].short} rules are waived`;
 
 /** The standalone words for one sheet. `folder` is folderStats() — every shipped design, with its rules. */
+/** "28 Sep 2026" and "28 Sept 2026" with the month in full, and "28 September 2026" left alone. Until 25 December 2026 the Created
+ *  date was put through replace('Sep', 'September'), which made a date already in full read "28 Septembertember 2026". */
+export const fullSeptember = s => s.replace(/\bSept?\b/g, 'September');
 export function freshMeta({ T, P, meta, folder, rendered }) {
   const lc = t => /^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)s?\b/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1);
   const code = meta.identity.code, name = meta.identity.name;
@@ -329,7 +333,7 @@ export function freshMeta({ T, P, meta, folder, rendered }) {
       // No Sunday chip: the 23:25 finish is SETTLED (owner, 28 Sep 2026 — no duty runs past it, agreed practice). The
       // external review asked for an amber "undecided" chip here; it shipped for one release and was withdrawn the same day.
     metaLine: `Prepared ${rendered} · every figure is calculated from the rota, not entered by hand`,
-    identExtra: `<div class="ident-row ident-minor"><span class="ident-k">Family</span><span class="ident-v">${FAMILY[code.split('-')[0]] ?? '—'}</span></div><div class="ident-row ident-minor"><span class="ident-k">Created</span><span class="ident-v">${(FIRST[code] ?? meta.date ?? '—').replace('Sep', 'September')}</span></div>`,
+    identExtra: `<div class="ident-row ident-minor"><span class="ident-k">Family</span><span class="ident-v">${FAMILY[code.split('-')[0]] ?? '—'}</span></div><div class="ident-row ident-minor"><span class="ident-k">Created</span><span class="ident-v">${fullSeptember(FIRST[code] ?? meta.date ?? '—')}</span></div>`,
     sub1: `How this rota would work from ${LINK_STARTS}, and how it compares with today’s link`,   // the link starts then, after the December timetable (owner, 2 Nov 2026); the month alone since 8 Nov 2026, the day not yet set (link.mjs)
     intro, intro2: '',
     // page 1 must not call a fatigue count clear where a worked cover week would cross 55 hours (audit, 30 Sep 2026)

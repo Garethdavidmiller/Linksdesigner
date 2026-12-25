@@ -14,6 +14,7 @@ import { assess, today, demand, startMinutes, endMinutes, weekdayFit, weekdayFlo
 import { renderPdf } from './render.mjs';
 import { DAYS, calcHourlyCoverage } from '../../../engine/design.js';
 import { LINES, COVER_WEEKS, WORKING_LINES } from '../../../tools/link.mjs';
+import { judge } from '../../../tools/judge.mjs';
 
 // a meta file names its parent and its alternatives from the link's folder; what this writes goes to sheets/out/, gitignored
 const inLink = f => fileURLToPath(new URL(`../${f}`, import.meta.url)), OUT_DIR = fileURLToPath(new URL('out', import.meta.url));
@@ -28,6 +29,11 @@ const OVER = existsSync(file.replace(/\.json$/, '.meta.json'))
 const fingerprint = p => createHash('sha256').update(JSON.stringify(Object.keys(p).sort((a,b)=>a-b).map(k => DAYS.map(d => p[k][d])))).digest('hex').slice(0, 8);
 
 if (Object.keys(patterns).length !== LINES) throw new Error(`${file}: ${Object.keys(patterns).length} lines, the link has ${LINES} (link.mjs)`);
+// A ROTA THAT BREAKS A HARD LIMIT HAS NO SHEET (25 December 2026). Until then this printed a proposal for a rota the judge
+// refuses: Balanced V6 with one Tuesday seven minutes short of the contract came out as "rendered". deck.mjs and draft.mjs
+// already refuse one (deck-facts.mjs deckFacts), and this says the same words, before anything is written or printed.
+{ const J = judge(patterns, NAME);
+  if (J.readable && !J.ok) { console.error(`${NAME} breaks a hard limit (${J.hard.filter(h => !h.ok).map(h => h.rule).join('; ')}), so there is nothing to present. npm run judge says where`); process.exit(1); } }
 const P = { patterns, lines: LINES, ...assess(patterns, LINES) };
 
 // CHANGED CELLS AGAINST THE PARENT (24 Sep 2026). A hand-edited design names its parent in its
