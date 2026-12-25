@@ -115,6 +115,10 @@ Six lines, five working and one cover. **Every** line is exactly 4 days and 35 h
 reason to reject anything new. Every time is on a quarter hour. Weekday shifts end by 23:30. One Saturday in two and one Sunday
 in three. The bilingual contract is being phased out. In full: `links/bilingual-6/RULES.md`.
 
+**25 Dec, for its sheets:** bilingual colleagues are supplementary, so a bilingual sheet is about fatigue, rest days and weekends off, never demand or
+cover: "Meeting demand is really irrelevant. That's the main cea rosters job. These are supplementary staff." The three keep their names: Option A,
+Option B and Wildcard.
+
 ## 7. Once true, now replaced
 
 The history states each of these plainly. None is true now.
