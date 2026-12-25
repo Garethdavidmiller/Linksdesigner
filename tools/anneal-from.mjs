@@ -1,7 +1,7 @@
 // Anneal FROM a given grid (anneal.mjs's moves, cost and polish, but a chosen start and temperature), so a carried
 // structure is improved rather than thrown away. MODE=rules node anneal-from.mjs <start.json> <out.json> <seed> <steps> <T0>   (Second Nature: HISTORY.md)
-// FULL_CYCLE=1 (25 December 2026, off unless set): the random numbers run their full cycle instead of falling into a loop of
-// 10,466 (tools/random.mjs says why). Unset, every recorded run of anneal-from.mjs comes out as it did; set, a seed gives a new run.
+// FULL_CYCLE=1 (25 December 2026, off unless set): the random numbers run their full cycle instead of falling into a short
+// loop (tools/random.mjs says why, and how short). Unset, every recorded run of anneal-from.mjs comes out as it did; set, a seed gives a new run.
 import fs from 'node:fs';
 import { seeded } from './random.mjs';
 

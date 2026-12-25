@@ -70,7 +70,7 @@ m += pulp.lpSum(s.values()) + 0.01 * pulp.lpSum(zs)   # the floor objective solv
 wrote = 0
 for t in range(1, COUNT + 1):
     t0 = __import__('time').time(); st = solve(1500); took = __import__('time').time() - t0
-    st = st + ('' if took < 1495 else ' (time limit — a layout found, not proven fewest)')
+    st = st + ('' if took < 1495 else ' (the time limit was reached, so nothing is proven)')   # it said "a layout found", which CP-SAT's "Stopped" does not promise (25 December 2026)
     if st != 'Optimal': print(f'solution {t}: {st} — stopping'); break
     singles = sum(int(round(v.value())) for v in s.values())
     if singles > SINGLES: print(f'solution {t}: {singles} single rest days — stopping'); break

@@ -33,8 +33,8 @@ CP-SAT runs in parallel, so two runs of one command need not return the same rot
 mode did not either (two runs with the same seed and budget differed, 27 Oct 2026) — so a design it finds is committed as
 its grid, and FIX= checks that grid against the model.
   python3 exact-rota.py <table.json> <out.json> [seconds]
-  ends 0 with a rota written; 1 with none found, and then nothing is written and an older <out.json> is left as it was; 2 for an
-  OBJ it does not know, one of the values on the next line or sunmax or sunmin (both since 25 December 2026; it ended 0 before)
+  ends 0 with a rota written; 1 with none found (nothing is written, and an older <out.json> is left as it was); 2 for an OBJ it
+  does not know. It knows the values on the next line, and sunmax and sunmin. (1 and 2 since 25 December 2026: both ended 0 before.)
   env: OBJ=one|step|both|chg|heavy|four|best|rest|iso|gentle|league  ONE_MIN= STEP= LIGHT= MAXCHG= (at most n early/late switches the step can see)
        HINT=<rota.json> (start from it)  FIX=<rota.json> (check a rota against the model)  WORKERS=4  LOG=1
        BEST_LEN= (the days in a row OBJ=best prices; 29 unless set)
@@ -547,5 +547,5 @@ if r in (cp_model.OPTIMAL, cp_model.FEASIBLE):
         P[str(k)] = {d: next((t for t in TYPES[d] if S.Value(x[(k, d, t)])), 'RD') for d in DAYS}
     json.dump({'patterns': P}, open(OUT, 'w'), indent=1); print('wrote', OUT)
 else:   # 25 December 2026: no rota used to end as a rota does (exit 0), with whatever an older run left at OUT still there to be judged
-    print(f'exact-rota: no rota found ({S.StatusName(r)}), so nothing was written' + (f'; {OUT} is an older file, left as it was' if os.path.exists(OUT) else ''), flush=True)
+    print(f'exact-rota: ' + ('the rota given with FIX= does not fit' if os.environ.get('FIX') else 'no rota found') + f' ({S.StatusName(r)}), so nothing was written' + (f'; {OUT} is an older file, left as it was' if os.path.exists(OUT) else ''), flush=True)
     sys.exit(1)

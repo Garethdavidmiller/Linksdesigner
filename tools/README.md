@@ -2,7 +2,7 @@
 
 Commands first, scripts second. Anything not here explains itself in its first lines.
 
-**Setting up.** Node 22 or later runs everything but the solvers: nothing to install. Solvers: `pip install ortools pulp` (tested on ortools 9.15.6755 with pulp 3.3.2 and with pulp 4.3.1). Printing: Chromium with
+**Setting up.** Node 22 or later runs everything but the solvers: nothing to install. Solvers: `pip install ortools pulp` (tested on ortools 9.15.6755 with pulp 3.3.2 and with pulp 4.3.1; on pulp 4 `exact-skeletons.py` has been run only as far as a layout that cannot be made). Printing: Chromium with
 Playwright, both on the cloud image; `npm i -g playwright` elsewhere, or name a browser in `PLAYWRIGHT_CHROMIUM`.
 **Another link:** put `LINK=<folder under links/>` before any command.
 
@@ -56,4 +56,4 @@ Each takes a design's name, a grid or an import file, as `judge` does.
 
 `report-data.mjs` is what every sheet and tool reads its figures from; `link.mjs` and `linkcfg.py` read the settings; `rota.mjs` reads a rota;
 `cover-placement.mjs` places the cover weeks every way; `random.mjs` is the seven searches' random numbers. **A seed is a new run only with
-`FULL_CYCLE=1`** (25 December 2026): unset, the numbers fall into one loop of 10,466 whatever the seed, as every recorded run did.
+`FULL_CYCLE=1`** (25 December 2026): unset, the numbers fall into a short loop (10,466 numbers for most seeds), as every recorded run did.

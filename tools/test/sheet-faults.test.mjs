@@ -1,5 +1,6 @@
 // SEVEN FAULTS IN THE SHEET SCRIPTS, EACH SHOWN BEFORE IT WAS MENDED (25 December 2026). Every test here failed on the code as it
-// stood that morning. Nothing is printed: pages are made as .html only, in a temporary folder, and the two programs a deck is drawn
+// stood that morning. Nothing is printed: pages are made as .html only, in a temporary folder (supplied.mjs also leaves its two working files in the
+// link's sheets/out/, which git ignores), and the two programs a deck is drawn
 // with (python3 and soffice) are stand-ins, so this runs where there is no browser, no python-pptx and no LibreOffice.
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -37,7 +38,7 @@ test('a sheet made in a September says September, once, in its Prepared date and
   // Node writes a short September as "Sept", which the long-date step (longDates, link.mjs) does not know. The clock is set to
   // 5 September 2026 for one run, on a rota with no code of its own, so that its Created date is the day it was made
   const clock = join(DIR, 'september.mjs'); writeFileSync(clock, 'const Real = Date, AT = Real.UTC(2026, 8, 5, 12);\nglobalThis.Date = class extends Real { constructor(...a) { super(...(a.length ? a : [AT])); } static now() { return AT; } };\n');
-  const r = node(['--import', clock, join(SHEETS, 'supplied.mjs'), grid('v6-copy.json', V6), 'Balanced V6', 'x', 'ZZ-26-A9'], { HTML_ONLY: '1', OUT: join(DIR, 'september.pdf') });
+  const r = node(['--import', clock, join(SHEETS, 'supplied.mjs'), grid('v6-copy.json', V6), 'Balanced V6', 'x', 'ZZ-26-A9'], { HTML_ONLY: '1', OUT: join(DIR, 'september.pdf'), TZ: 'UTC' });   // the date is read in local time: in Auckland noon UTC is the 6th
   assert.equal(r.status, 0, r.stderr);
   const text = readFileSync(join(DIR, 'september.html'), 'utf8').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|\u00a0/g, ' ').replace(/\s+/g, ' ');
   const said = k => text.match(new RegExp(`${k} \\d+ \\S+ 20\\d\\d`))?.[0];
@@ -74,7 +75,7 @@ test('a fit to the trains within 5% is about the same whether or not it comes ou
 
 test('a changed rota cannot take a kept design’s name or code, however it is spelt', () => {
   // readRota (tools/rota.mjs) reads all of these as Balanced V6, so a column or a deck under any of them would be taken for it
-  for (const n of ['balanced v6', 'Balanced-V6', 'Balanced  V6', 'balanced_v6', 'BalancedV6', ' Balanced V6 ', 'MB-26-V6', 'mb26v6']) {
+  for (const n of ['balanced v6', 'Balanced-V6', 'Balanced  V6', 'balanced_v6', 'BalancedV6', ' Balanced V6 ', 'Balanced V6\t', 'Balanced\u00a0V6', 'MB-26-V6', 'mb26v6']) {
     assert.equal(readRota(n.trim()).name, 'Balanced V6', n); assert.throws(() => column(`${n}=${SWAPPED}`), /is a kept design, and this is not its rota/, `compare and means: ${n}`); assert.throws(() => whoIs(SWAPPED, n), /is a kept design, and this is not its rota/, `deck: ${n}`); }
   const mine = column(`Two weeks swapped=${SWAPPED}`); assert.equal(mine.name, 'Two weeks swapped'); assert.equal(mine.draft, true);
   const kept = whoIs(grid('v6-again.json', V6), 'Balanced-V6').who; assert.equal(kept.name, 'Balanced V6'); assert.equal(kept.draft, false, 'its own rota is still itself, whatever it is called');

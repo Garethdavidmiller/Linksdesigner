@@ -6,7 +6,7 @@
 // the December 2026 rules? — against ONE rule set (sheetRules in report-data.mjs since 30 Sep 2026 — imported here under the old name
 // currentRules, so the code below reads unchanged), in words built from its own
 // figures. Nothing here changes a figure; it replaces the words around them. `LEGACY=1` was the way to the old edition and
-// no longer renders it (found on 25 December 2026): the sheet stops at `longDates: "0 Dec 2026" is still a short date`.
+// no longer renders it (found on 25 December 2026): the sheet stops at longDates' "is still a short date" (for Balanced V6: "0 Dec 2026").
 //
 // The one-line descriptions are the only typed words about a design, and each says what the design IS, never
 // what it was derived from. Four had come to name the design they started from ("Next Step with an even Sunday",

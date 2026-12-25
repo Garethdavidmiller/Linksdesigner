@@ -18,6 +18,7 @@ import { week } from '../../links/bilingual-6/tooling/rules.mjs';
 const ROOT = fileURLToPath(new URL('../../', import.meta.url)), COPY = join(mkdtempSync(join(tmpdir(), 'tool faults ')), 'a copy');
 for (const d of ['engine', 'tools', 'links', 'today']) cpSync(join(ROOT, d), join(COPY, d), { recursive: true, filter: f => !/\.(pdf|pptx|mp4|png|jpe?g|vtt|woff2?|ttf|pyc)$|\/(out|satin|film|presentations|__pycache__|test)$/.test(f) });
 after(() => rmSync(dirname(COPY), { recursive: true, force: true }));
+rmSync(join(COPY, 'links/cea-26/handover.json'), { force: true });   // `npm run handover` leaves one in the real folder, and git does not ignore it
 mkdirSync(join(COPY, 'knowledge')); copyFileSync(join(ROOT, 'knowledge/TRIED.md'), join(COPY, 'knowledge/TRIED.md'));
 const run = (script, args = [], env = {}) => { const r = spawnSync('node', [join(COPY, 'tools', script), ...args], { env: { ...process.env, ...env }, encoding: 'utf8' }); return { code: r.status, out: `${r.stdout}${r.stderr}` }; };
 const KNOWN = join(COPY, 'links/cea-26/known.json'), kept = () => readdirSync(join(COPY, 'links/cea-26/designs'), { recursive: true }).filter(f => /ZZ-26/.test(f));
@@ -32,13 +33,19 @@ describe('keep: a name and a code are for good, however they are typed', () => {
     for (const name of ['Balanced v6', 'BALANCED V6', 'Balanced  V6']) { const r = run('keep.mjs', [NEW, name, 'ZZ-26-A1']); assert.equal(r.code, 1, r.out); assert.match(r.out, /Balanced V6 \(MB-26-V6\) already has that name or code/); }
     assert.deepEqual(kept(), []); });
   test('cells already kept are not kept again under a second code', () => {
-    const r = run('keep.mjs', [SAME, 'Balanced V6', 'ZZ-26-A2']); assert.equal(r.code, 1, r.out); assert.match(r.out, /these cells are Balanced V6 \(MB-26-V6 · \w{8}\): a design is kept once/); assert.deepEqual(kept(), []); });
+    const r = run('keep.mjs', [SAME, 'Balanced V6', 'ZZ-26-A2']); assert.equal(r.code, 1, r.out); assert.match(r.out, /these cells are Balanced V6 \(MB-26-V6 · \w{8}\): a design is kept once/); assert.deepEqual(kept(), []);
+    // nor under its own name and code: that wrote a second copy of the design into another folder
+    const copies = () => readdirSync(join(COPY, 'links/cea-26/designs'), { recursive: true }).filter(f => /Balanced-V6-MB-26-V6\.json$/.test(f)).length, before = copies();
+    const again = run('keep.mjs', [SAME, 'Balanced V6', 'MB-26-V6']); assert.equal(again.code, 1, again.out); assert.match(again.out, /is already kept, with these cells: nothing to do/); assert.equal(copies(), before); });
   test('nothing is kept while a known figure has moved, and the moved figure is not written over', () => {
-    const was = readFileSync(KNOWN, 'utf8'), j = JSON.parse(was); j.Clockface.hard.days = '99 days'; writeFileSync(KNOWN, JSON.stringify(j, null, 1) + '\n'); const altered = readFileSync(KNOWN, 'utf8');
-    const r = run('keep.mjs', [NEW, 'Test Design', 'ZZ-26-A3']); assert.equal(r.code, 1, r.out); assert.match(r.out, /do not measure as they always have[\s\S]*1 figures moved/);
-    assert.equal(readFileSync(KNOWN, 'utf8'), altered, 'known.json is as it was found'); assert.deepEqual(kept(), []); writeFileSync(KNOWN, was);
+    const was = readFileSync(KNOWN, 'utf8'), j = JSON.parse(was); Object.values(j)[0].hard.days = '99 days'; writeFileSync(KNOWN, JSON.stringify(j, null, 1) + '\n'); const altered = readFileSync(KNOWN, 'utf8');
+    try { const r = run('keep.mjs', [NEW, 'Test Design', 'ZZ-26-A3']); assert.equal(r.code, 1, r.out); assert.match(r.out, /do not measure as they always have[\s\S]*1 figures moved/);
+      assert.equal(readFileSync(KNOWN, 'utf8'), altered, 'known.json is as it was found'); assert.deepEqual(kept(), []); } finally { writeFileSync(KNOWN, was); }
     // and a switch that moves the figures (LEGACY=1 moves 46) does not reach known.json through `keep`
     const l = run('keep.mjs', [NEW, 'Test Design', 'ZZ-26-A3'], { LEGACY: '1' }); assert.equal(l.code, 1, l.out); assert.equal(readFileSync(KNOWN, 'utf8'), was); assert.deepEqual(kept(), []); });
+  test('a link with designs and no known.json yet is not refused for it', () => {
+    const was = readFileSync(KNOWN, 'utf8'); rmSync(KNOWN);
+    try { const r = run('keep.mjs', [SAME, 'Balanced V6', 'ZZ-26-A2']); assert.doesNotMatch(r.out, /do not measure as they always have|ENOENT/, r.out); assert.match(r.out, /a design is kept once/); } finally { writeFileSync(KNOWN, was); } });
   test('a rota nobody has kept is still kept, with its figures', () => {
     const r = run('keep.mjs', [NEW, 'Test Design', 'ZZ-26-A3']); assert.equal(r.code, 0, r.out); assert.match(r.out, /kept as links\/cea-26\/designs\//);
     assert.equal(JSON.parse(readFileSync(KNOWN, 'utf8'))['Test Design'].code, 'ZZ-26-A3'); assert.equal(kept().length, 2); });
@@ -59,7 +66,8 @@ describe('a command says what is wrong in plain words', () => {
     const r = spawnSync('node', ['-e', `import(${JSON.stringify(pathToFileURL(join(COPY, 'tools/satin-copies.mjs')).href)}).then(m => console.log(typeof m.sheetOf))`], { encoding: 'utf8' });
     assert.equal(r.stdout.trim(), 'function', r.stderr); });
   test('known leaves no folder behind', () => {
-    const tmp = mkdtempSync(join(tmpdir(), 'known-test-')), r = run('known.mjs', [], { TMPDIR: tmp }); assert.match(r.out, /measure as they always have|figures moved/); assert.deepEqual(readdirSync(tmp), []); });
+    const tmp = mkdtempSync(join(tmpdir(), 'known-test-')), r = run('known.mjs', [], { TMPDIR: tmp }); assert.match(r.out, /measure as they always have|figures moved/); assert.deepEqual(readdirSync(tmp), []);
+    const none = run('known.mjs', [], { TMPDIR: tmp, LINK: '_example-28' }); assert.match(none.out, /ships no designs yet/); assert.deepEqual(readdirSync(tmp), [], 'nor when the link ships nothing'); rmSync(tmp, { recursive: true, force: true }); });
 });
 
 test('bilingual: a week of exactly 35 hours is read as 35, whatever its four lengths', () => {

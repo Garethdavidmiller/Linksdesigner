@@ -17,7 +17,7 @@ import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readRota, fingerprint } from '../../../tools/rota.mjs';
+import { readRota, fingerprint, flat } from '../../../tools/rota.mjs';
 import { shippedDesigns } from '../../../tools/report-data.mjs';
 import { deckFacts, dash, hm, fitCmp, PAY } from './deck-facts.mjs';
 import { differences, notesOf } from './draft.mjs';
@@ -238,7 +238,7 @@ export const kept = fp => shippedDesigns().find(d => fingerprint(readRota(d.name
 /** Whose rota this is: a kept design by its cells, or a draft. A draft may not take a kept design's name or code, however it is
  *  spelt: since 25 December 2026 the name is matched as loosely as readRota (tools/rota.mjs) matches one, with capitals, spaces,
  *  hyphens and underscores set aside. Until then "Balanced-V6=changed.json" and "Balanced  V6=…" were let through as drafts. */
-export function whoIs(what, title) { const { patterns } = readRota(what), fp = fingerprint(patterns), k = kept(fp), flat = s => s.toLowerCase().replace(/[-_ ]/g, '');
+export function whoIs(what, title) { const { patterns } = readRota(what), fp = fingerprint(patterns), k = kept(fp);
   if (!k && !title) throw new Error('this rota is not a kept design, so give it a working name: --title "A name" (npm run deck), or "A name=rota.json" (npm run compare and means). It will be marked as a draft');
   if (!k && shippedDesigns().some(d => flat(d.name) === flat(title) || flat(d.code) === flat(title))) throw new Error(`"${title}" is a kept design, and this is not its rota: give the changed one a name of its own`);
   return { patterns, who: { name: k ? k.name : title, code: k?.code, fingerprint: fp, draft: !k } }; }

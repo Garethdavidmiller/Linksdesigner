@@ -21,13 +21,13 @@ So a fault is mended here only where a run or a trial showed it first, and each 
   nothing while a known figure has moved. It used to write every design's figures afresh, moved or not.
 - **Sheets:** no proposal sheet is made for a rota that breaks a hard limit. `npm run sheets:check` fails when a design's source grid is missing; it
   used to say "skip". A date printed in a September has its month in full. A deck says when no PDF was made.
-- **Searches:** the seven searches' random numbers fell into one loop of 10,466 whatever the seed. `FULL_CYCLE=1` gives a full cycle; it is off unless set,
+- **Searches:** the seven searches' random numbers fell into a short loop: 10,466 numbers for 293 of seeds 1 to 300, fewer for the rest (`tools/random.mjs`). `FULL_CYCLE=1` gives a full cycle; it is off unless set,
   so **every recorded run rebuilds as it did**. A run made with it is a different run from the same seed: say so wherever the seed is written down.
 - **Solvers:** a solve that finds nothing says that nothing was written and ends with an error. It used to end as if all was well, with an older file
   left in place to be taken for the answer. `exact-rota.py` refuses an `OBJ` it does not know. The two pulp scripts run on pulp 3.3.2 and on 4.3.1.
-  `exact/check_model.py` ends with an error when the repair model and the judge disagree. They do disagree today, on some trial grids: that model is older
+  `tools/exact/check_model.py` ends with an error when the repair model and the judge disagree. They do disagree today, on some trial grids: that model is older
   than the rule of 31 October on cover Sundays (`tools/README.md`), and it is not mended.
-- **Other tools:** the duties a cover week counts as are read from `link.json` everywhere (three scripts typed 4); the bilingual check counts a week in whole
+- **Other tools:** the duties a cover week counts as are read from `link.json` in the shared tools (four scripts typed 4; two of this link's sheet scripts still do); the bilingual check counts a week in whole
   minutes; `handover` refuses a day that is not in the calendar; a wrong name, folder or link is said in a line, not a stack; the tools run from a
   folder with a space in its name.
 - **Tests:** the judge is now tested at its edges (a minute off the contract, 11h 30m of rest, a Sunday duty under eight hours, ten minutes of handover),

@@ -14,8 +14,8 @@
 //   · SUN_EXTRA=<time> is the Sunday early that is not a 07:15 (default 09:00-18:00), placed on an early line with
 //     Monday off where there is one.
 import { readFileSync, writeFileSync } from 'node:fs';
-// FULL_CYCLE=1 (25 December 2026, off unless set): the random numbers run their full cycle instead of falling into a loop of
-// 10,466 (tools/random.mjs says why). Unset, every recorded run of skeleton-start.mjs comes out as it did; set, a seed gives a new run.
+// FULL_CYCLE=1 (25 December 2026, off unless set): the random numbers run their full cycle instead of falling into a short
+// loop (tools/random.mjs says why, and how short). Unset, every recorded run of skeleton-start.mjs comes out as it did; set, a seed gives a new run.
 import { LINES, COVER_LINES, LINK_DIR } from './link.mjs';
 import { seeded } from './random.mjs';
 const [SK, OUT, SEED_] = process.argv.slice(2);

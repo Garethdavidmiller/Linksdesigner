@@ -75,6 +75,7 @@ m += pulp.lpSum(s.values())
 LIMIT = int(__import__('os').environ.get('LIMIT', '600')); t0 = __import__('time').time()
 status = solve(LIMIT); took = __import__('time').time() - t0
 # CBC can report "Optimal" for the best layout it had when the clock ran out: say which it was
+# an Infeasible model has no fewest: it used to print "minimum single rest days = 0 (proven)" all the same (25 December 2026)
 found = pulp.value(m.objective); found = 'none' if found is None else int(round(found))   # pulp 4 has no value when nothing was found
 proof = 'proven' if took < LIMIT - 5 else f'the fewest found in {LIMIT}s — NOT proven'
-print(f'{"FOUR WEEKS ≤ " + str(FOUR) + " days · " if FOUR else ""}GAP {GAP} · fixed run ≤{FIXED_RUN}{" · pure weeks + family rules" if FAM else ""}: {status} — minimum single rest days = {found} ({proof})')
+print(f'{"FOUR WEEKS ≤ " + str(FOUR) + " days · " if FOUR else ""}GAP {GAP} · fixed run ≤{FIXED_RUN}{" · pure weeks + family rules" if FAM else ""}: {status} — ' + ('no layout can be made' if status == 'Infeasible' else f'minimum single rest days = {found} ({proof})'))

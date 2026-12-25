@@ -20,8 +20,8 @@
 // rotation), so a mismatch is refused rather than written.
 // 25 December 2026: the result's `mode` is the MODE its cost was really scored in. It used to say 'rules' whatever MODE
 // was; a start with no mode of its own (a plain grid) run without MODE=rules was scored in 'feel' and labelled 'rules'.
-// FULL_CYCLE=1 (25 December 2026, off unless set): the random numbers run their full cycle instead of falling into a loop of
-// 10,466 (tools/random.mjs says why). Unset, every recorded run of order-polish.mjs comes out as it did; set, a seed gives a new run.
+// FULL_CYCLE=1 (25 December 2026, off unless set): the random numbers run their full cycle instead of falling into a short
+// loop (tools/random.mjs says why, and how short). Unset, every recorded run of order-polish.mjs comes out as it did; set, a seed gives a new run.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { runDesignChecks, DAYS } from '../engine/design.js';
 import { assessFatigue } from '../engine/fatigue.js';

@@ -6,8 +6,8 @@
 // penalty is zero ("feasible"). Among feasible results the score rewards weekends off, one-turn weeks, an even week.
 //   REST_CAP=1 node rota-polish.mjs <start.json> <out.json> <seed> <iters> <reference.json>
 // REST_CAP=1 also holds the shortest rest to the reference's. ISO_W=<points> rewards fewer single rest days (below).
-// FULL_CYCLE=1 (25 December 2026, off unless set): the random numbers run their full cycle instead of falling into a loop of
-// 10,466 (tools/random.mjs says why). Unset, every recorded run of rota-polish.mjs comes out as it did; set, a seed gives a new run.
+// FULL_CYCLE=1 (25 December 2026, off unless set): the random numbers run their full cycle instead of falling into a short
+// loop (tools/random.mjs says why, and how short). Unset, every recorded run of rota-polish.mjs comes out as it did; set, a seed gives a new run.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { runDesignChecks, DAYS } from '../engine/design.js';
 import { assessFatigue } from '../engine/fatigue.js';

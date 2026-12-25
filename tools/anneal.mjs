@@ -8,8 +8,8 @@ import { assessFatigue } from '../engine/fatigue.js';
 import { scoreOrder } from '../engine/adjacency.js';
 import { LINES, COVER_LINES } from './link.mjs';
 import { seeded } from './random.mjs';
-// FULL_CYCLE=1 (25 December 2026, off unless set): the random numbers run their full cycle instead of falling into a loop of
-// 10,466 (tools/random.mjs says why). Unset, every recorded run of anneal.mjs comes out as it did; set, a seed gives a new run.
+// FULL_CYCLE=1 (25 December 2026, off unless set): the random numbers run their full cycle instead of falling into a short
+// loop (tools/random.mjs says why, and how short). Unset, every recorded run of anneal.mjs comes out as it did; set, a seed gives a new run.
 const MODE = process.env.MODE ?? 'feel';   // 'feel' = like today's roster · 'rules' = fatigue-first, no feel terms
 const GAP_W = Number(process.env.GAP_W ?? 0), ISO_X = Number(process.env.ISO_X ?? 0);
 const GAP_CAP = Number(process.env.GAP_CAP ?? 0), GAP_CAP_W = Number(process.env.GAP_CAP_W ?? 60000), MIX_X = Number(process.env.MIX_X ?? 0), STEP_X = Number(process.env.STEP_X ?? 0);

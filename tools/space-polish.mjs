@@ -25,8 +25,8 @@
 // This polishes a rota that is already close; it cannot remove a structural fault such as a six-day week, so the rotas
 // it starts from come from anneal.mjs with its spacing terms (GAP_W, ISO_X, DAYS_X, HEAVY_W) switched on.
 //   [floors] node space-polish.mjs <start.json> <out.json> <seed> <iterations>
-// FULL_CYCLE=1 (25 December 2026, off unless set): the random numbers run their full cycle instead of falling into a loop of
-// 10,466 (tools/random.mjs says why). Unset, every recorded run of space-polish.mjs comes out as it did; set, a seed gives a new run.
+// FULL_CYCLE=1 (25 December 2026, off unless set): the random numbers run their full cycle instead of falling into a short
+// loop (tools/random.mjs says why, and how short). Unset, every recorded run of space-polish.mjs comes out as it did; set, a seed gives a new run.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { runDesignChecks, DAYS, startMinutes, endMinutesAbs } from '../engine/design.js';
 import { assessFatigue } from '../engine/fatigue.js';
