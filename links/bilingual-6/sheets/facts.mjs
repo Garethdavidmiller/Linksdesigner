@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const ROOT = new URL('../../../', import.meta.url), use = p => import(new URL(p, ROOT));
 const { DAYS, TODAY, TODAY_TIMES, isDuty, isCover, startOf, endOf, measure, breaches, wildcardOf } = await use('links/bilingual-6/tooling/rules.mjs');
-const { feel } = await use('tools/report-data.mjs'), { leave } = await use('tools/leave.mjs'), { kindBlocks } = await use('tools/blocks.mjs');
+const { feel } = await use('tools/report-data.mjs'), { leaveFor } = await use('tools/leave.mjs'), { kindBlocks } = await use('tools/blocks.mjs');
 const { hiddenCosts } = await use('tools/judge.mjs'), { personal, weekendGap } = await use('links/cea-26/sheets/plain.mjs'), { fingerprint } = await use('tools/rota.mjs'), { scoreOrder } = await use('engine/adjacency.js');
 const { assessFatigue, toSequence, longestWorkedRun, worstHoursInAny7Days } = await use('engine/fatigue.js');
 export { DAYS, TODAY, TODAY_TIMES, isDuty, isCover, startOf, endOf };
@@ -29,7 +29,7 @@ function seven(l) {
 function wait(each) { if (!each.includes('off')) return null; const at = each.map((k, i) => k === 'off' ? i : -1).filter(i => i >= 0), L = each.length; return Math.max(...at.map((k, i) => i < at.length - 1 ? at[i + 1] - k : at[0] + L - k)); }
 
 export function facts(l) {
-  const L = l.length, y = 52 / L, p = asRota(l), q = fixedOnly(p), m = measure(l), P = personal(p), f = feel(p, L), lv = leave(p), b = kindBlocks(p), s7 = seven(l), cells = l.flatMap((w, i) => DAYS.filter(d => isDuty(w[d])).map(d => ({ line: i + 1, d, v: w[d] })));
+  const L = l.length, y = 52 / L, p = asRota(l), q = fixedOnly(p), m = measure(l), P = personal(p), f = feel(p, L), lv = leaveFor(p, 28), b = kindBlocks(p), s7 = seven(l), cells = l.flatMap((w, i) => DAYS.filter(d => isDuty(w[d])).map(d => ({ line: i + 1, d, v: w[d] })));
   const W = assessFatigue(p, L), F = assessFatigue(q, L), says = worstHoursInAny7Days(toSequence(p, L)); if (Math.abs(s7.worst / 60 - says) > .051) throw new Error(`the seven-day worst case: ${s7.worst} minutes here, ${says} hours by the engine`);
   const times = [...new Set(cells.map(c => c.v))].sort(), h = hiddenCosts(p), sum = d => cells.filter(c => c.d === d).reduce((n, c) => n + len(c.v), 0) * y, span = k => { const a = cells.filter(c => kind(c.v) === k).map(c => len(c.v)); return a.length ? [Math.min(...a), Math.max(...a)] : null; };
   if (wait(m.weekends.each) !== weekendGap(p)) throw new Error('full weekends off are counted differently here and on the CEA sheets');

@@ -29,6 +29,25 @@ rule there names its number here. The station's hours and the fatigue assessment
 | R7 | **Cover through the day.** Every day from Monday to Saturday has an early and a bilingual colleague until at least 23:30, as today. Monday to Friday each has 3 or 4 on, not counting cover. |
 | R8 | **One of the six lines starts at 07:00 every day, Monday to Saturday**, as today, in every design after the November three (owner, 28 December 2026: "One out of the six lines. Yes"). Option A was set without this rule and has no 07:00 start on a Friday. |
 
+## The CEA link's aims, followed here too
+
+Owner, 28 December 2026: "We should be following similar rules to cea links like as many weekends off as possible", and "Follow the other cea rules apart
+from train fit". As on the CEA link (`../cea-26/RULES.md`), an aim shapes a design and never rules one out. `tooling/check.mjs` says which each design misses.
+
+| | Aim | On six lines |
+|---|---|---|
+| G1 | **As many full weekends off as the Saturdays allow** | Working lines less Saturday duties: 5 less 3 (R5) is **2 in six weeks, about 17 a year** |
+| G2 | **28 days off in a row for 14 days' leave.** It takes the place of the CEA link's 30 days for 14 (owner: "a different form … as there are only 6 weeks on the roster") | **14 is the fewest there can be.** Six weeks hold 24 days at work, and the 14 days left outside the break hold at most 10 of them (four in the one whole week, and at most six in the two part weeks), so the other 28 cost at least 14 |
+| G3 | **No two closing weeks in a row.** A closing week has three or more weekday finishes at 23:00 or later | |
+| G4 | **Two rest days or more at every change between earlies and lates** | |
+| G5 | **No more shift times than today** | Today has 10 |
+
+The CEA link's hard limits are in R1 and R6 already, its Sunday length in R4, and its 219 days a year is met by R1 (208.6). Its other wishes stand too: weeks
+on one shift time, few shift times, no long run of one kind of week, shorter earlies. **A 06:20 start is neither a gain nor a cost on a sheet**, and a small gain in a league, as there.
+Its numbers on duty, its ticket office and its fit to the trains do not apply: bilingual colleagues are extra to that link.
+
+**Option C is the only one of the five that meets all of G1 to G5.** Option A misses G1 and G4; Option B and the Wildcard miss G3; Wildcard 2 misses G2, by one day.
+
 ## What each option is for
 
 | | Rule |

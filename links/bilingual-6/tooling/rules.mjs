@@ -6,6 +6,8 @@
 
 import { assessFatigue } from '../../../engine/fatigue.js';
 import { bilingualRoster } from '../../../engine/today.js';
+import { leaveFor } from '../../../tools/leave.mjs';
+import { closingMeasures } from '../../../tools/closing.mjs';
 
 export const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 export const MON_SAT = DAYS.slice(1);
@@ -225,4 +227,19 @@ export function breaches(lines, kind, fatigueToo = true) {
     if (rest < 12 * 60) out.push(`shortest rest ${fmtHours(rest / 60)} hours, under 12`);
     if (run > 13) out.push(`${run} days in a row in the worst case, over 13`);
     return out;
+}
+
+/** The CEA link's aims, as a six-line link meets them (RULES.md, G1 to G5): what each one gives, and whether it is met. An aim
+ *  shapes a design and never rules one out, as on the CEA link, so `breaches` does not read these. */
+export function aims(lines) {
+    const p = Object.fromEntries(lines.map((l, i) => [String(i + 1), l])), fixed = lines.filter(l => !isCover(l));
+    const off = weekends(lines).off, most = fixed.length - fixed.filter(l => isDuty(l.sat)).length, lv = leaveFor(p, 28), c = closingMeasures(p);
+    const times = new Set(lines.flatMap(l => DAYS.map(d => l[d])).filter(isDuty)).size;
+    return [
+        { id: 'G1', aim: `${most} full weekends off in ${lines.length} weeks`, value: off, ok: off >= most },
+        { id: 'G2', aim: '28 days off for 14 days’ leave', value: lv.fewest, ok: lv.fewest <= 14 },
+        { id: 'G3', aim: 'no two closing weeks in a row', value: c.closeRun, ok: c.closeRun <= 1 },
+        { id: 'G4', aim: 'two rest days at every change between earlies and lates', value: c.swNoBreak, ok: c.swNoBreak === 0 },
+        { id: 'G5', aim: `no more than today’s ${TODAY_TIMES.size} shift times`, value: times, ok: times <= TODAY_TIMES.size },
+    ];
 }

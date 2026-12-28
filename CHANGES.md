@@ -12,6 +12,13 @@ found the same way.
 **What an entry says:** the rules, the figures, the tools and the records, each only if it changed. **Always say whether figures from before can still be put beside
 figures from after.** That is the line somebody will need later.
 
+## 1.08 · 28 December 2026: the bilingual designs follow the CEA link's aims
+
+- **Aims added, on the owner's word:** the CEA link's, all but the fit to the trains and the numbers on duty (`links/bilingual-6/RULES.md`, G1 to G5). None of the five designs changed.
+- **Leave is counted another way on the bilingual sheets:** how many days' leave it takes to get 28 days off in a row, not what 14 days buy. The CEA sheets count as before.
+- **Sheets:** all five bilingual proposals and the comparison are reprinted. A 06:20 or 07:00 start has no mark on them now, as on the CEA sheets.
+- **Figures:** a bilingual leave figure from before cannot be put beside one from after. Every other figure can.
+
 ## 1.07 · 28 December 2026: Wildcard 2 written over
 
 - **Design replaced, on the owner's word:** Wildcard 2 is now fingerprint `ad738799`: 1 Sunday in 3, each 9 hours, about 17 a year. The 1.06 draft, `73dfbc19`, had

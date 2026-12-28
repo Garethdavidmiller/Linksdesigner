@@ -137,7 +137,10 @@ draft alone, and went with it (next paragraph). Then: "Yes, add Wildcard 2 and p
 
 **28 Dec, later, Wildcard 2 again:** "26 sundays in a year is too many. Wildcard 2 needs reworking to 17 again", and, told the rework would have a new name, "Please write over wildcard 2".
 So the name now belongs to `ad738799`, with 1 Sunday in 3 of 9 hours, and the draft with 26 (`73dfbc19`) is retired. R5 stands for every design. Then: "Yes, push the new Wildcard 2 to main".
-Asked whether somebody must start at 07:00 every day, as now: "One out of the six lines. Yes". So one line starts at 07:00 each day, Monday to Saturday (R8).
+
+**28 Dec, what a bilingual design is for:** "We should be following similar rules to cea links like as many weekends off as possible", then "Follow the other cea rules apart from train
+fit. We need to do a different form of x amount of annual leave days off to get 28 days off as there are only 6 weeks on the roster." So the CEA aims stand for a bilingual design, and
+leave is measured as the days it takes to get 28 days off in a row. As numbers: `links/bilingual-6/RULES.md`, G1 to G5.
 
 ## 7. Once true, now replaced
 

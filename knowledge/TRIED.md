@@ -86,6 +86,8 @@ Proved, by arithmetic or by a solver that finished. **Each holds only under the 
 | Two 06:20 weeks never touching, on Crossover's duties | No | Five 06:20 starts a day and little to put between them | H:5711 |
 | **Bilingual, six lines:** more than two breaks of three days or more in six weeks, with two full weekends off | No, two at most, **with at most one week mixing earlies and lates** and no early next to a late | Every pattern gone through, 2,951,726 of them, 28 December. Option C has two | `links/bilingual-6/RULES.md`, The search |
 | **Bilingual, six lines:** four Sundays each in six weeks and two full weekends off | No, one at most | Counted: with the cover week, four Saturdays and five Sundays are then taken or may be, so only one weekend in six can be free. Three Sundays allow two, but that is 26 a year, and the owner found it too many (Wildcard 2's first draft, `73dfbc19`). 28 December | `knowledge/RULINGS.md`, section 6 |
+| **Bilingual, six lines:** more than two full weekends off in six weeks (17 a year) | No, with three on a Saturday (R5). **With two on a Saturday, three in six, about 26 a year** | Counted: 5 working lines less the Saturdays. With two, rotas were found that keep every other rule, 28 December; Saturday work falls from about 26 a year to 17. Not adopted | `links/bilingual-6/RULES.md`, G1 |
+| **Bilingual, six lines:** 28 days off in a row for fewer than 14 days' leave | No | Proved, 28 December. Today's 8-line link does it for 12 | `links/bilingual-6/RULES.md`, G2 |
 | The same, with no single rest day | No, one at least. Option C has one | The same search | the same |
 
 ## 4. Looked for and not found

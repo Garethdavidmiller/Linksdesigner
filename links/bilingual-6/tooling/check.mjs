@@ -3,7 +3,7 @@
 //   node docs/links-bilingual/tooling/check.mjs
 
 import { readFileSync } from 'node:fs';
-import { TODAY, measure, breaches, wildcardOf, fmtHours } from './rules.mjs';
+import { TODAY, measure, breaches, aims, wildcardOf, fmtHours } from './rules.mjs';
 
 const options = JSON.parse(readFileSync(new URL('./options.json', import.meta.url), 'utf8'));
 let failed = false;
@@ -21,6 +21,8 @@ row('Today', measure(TODAY));
 for (const [kind, lines] of Object.entries(options)) {
     row(`Option ${kind}`, measure(lines));
     for (const b of breaches(lines, kind)) { failed = true; console.log(`   BREAKS: ${b}`); }
+    const missed = aims(lines).filter(a => !a.ok);
+    console.log(`   aims (RULES.md, G1 to G5): ${missed.length ? `misses ${missed.map(a => `${a.id}, ${a.aim} (${a.value})`).join('; ')}` : 'all met'}`);
 }
 if (JSON.stringify(wildcardOf(options.B)) !== JSON.stringify(options.W)) {
     failed = true;
