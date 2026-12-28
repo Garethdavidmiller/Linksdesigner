@@ -23,8 +23,8 @@ rule there names its number here. The station's hours and the fatigue assessment
 | R1 | **4 days and 35 hours, Monday to Saturday, on every line.** Not an average: every week. The owner's view is that losing this would be the biggest reason to reject anything new. A Sunday is rest-day working on top. |
 | R2 | **6 lines: 5 with fixed duties and 1 cover week.** A cover week is four contracted duties, Monday to Saturday, placed by the roster clerk; its Sunday can be worked as overtime, and every worst case counts it as worked. |
 | R3 | **The quarter-hour rule.** Every duty starts and finishes on :00, :15, :30 or :45, unless it opens the station (06:20, or 07:15 on a Sunday) or closes it (23:55, or 23:25 on a Sunday). A duty that opens or closes keeps the station's own times at both ends, as the CEAs' 06:20–14:20 does. |
-| R4 | **Duty times.** A duty starts at 07:00 or later (the wildcard's openings at 06:20, W1). A weekday duty finishes by 23:30: bilingual duties do not close on a weekday. Saturday may close, at 23:55. A Sunday duty is 8 to 9 hours (`../cea-26/RULES.md`, S8) and finishes by the 23:25 close. |
-| R5 | **Weekends.** Each person works 1 Saturday in 2, as today, and 1 Sunday in 3: two bilingual colleagues on every Sunday, as today, one early and one late. With 6 people that is more Sundays each than today's 1 in 4, and the owner chose it over 1 in 6. |
+| R4 | **Duty times.** A duty starts at 07:00 or later (the wildcards' openings at 06:20, W1 and X1). A weekday duty finishes by 23:30: bilingual duties do not close on a weekday. Saturday may close, at 23:55. A Sunday duty is 8 to 9 hours (`../cea-26/RULES.md`, S8) and finishes by the 23:25 close. |
+| R5 | **Weekends.** Each person works 1 Saturday in 2, as today, and 1 Sunday in 3: two bilingual colleagues on every Sunday, as today, one early and one late. With 6 people that is more Sundays each than today's 1 in 4, and the owner chose it over 1 in 6. Wildcard 2 alone has more (X2). |
 | R6 | **Fatigue.** No fatigue risk factor present in the app's assessment (`link-designer-fatigue.js`, the CEA link's). At least 12 hours between duties, and no more than 13 days worked in a row in the worst case. |
 | R7 | **Cover through the day.** Every day from Monday to Saturday has an early and a bilingual colleague until at least 23:30, as today. Monday to Friday each has 3 or 4 on, not counting cover. |
 | R8 | **One of the six lines starts at 07:00 every day, Monday to Saturday**, as today, in every design after the November three (owner, 28 December 2026: "One out of the six lines. Yes"). Option A was set without this rule and has no 07:00 start on a Friday. |
@@ -40,6 +40,9 @@ rule there names its number here. The station's hours and the fatigue assessment
 | W1 | **The wildcard is Option B with every 07:00 start opening the station at 06:20 instead**, each duty its length kept. |
 | W2 | **As the incentive for the earlier starts, each Sunday is an hour longer**: 9 hours instead of 8. |
 | W3 | **The wildcard keeps every rule too.** Option B is accepted only when its wildcard does, so the two are a matched pair. |
+| X1 | **Wildcard 2 has one 06:20 start every day, Monday to Saturday, in place of the 07:00 start** (R8). |
+| X2 | **In return, each person works 1 Sunday in 2, not 1 in 3**: three of the six lines, 8 hours each, at least one early and one late. This design only (owner, 28 December 2026). Three is the most that keeps two full weekends off in six weeks: a fourth always takes one. |
+| X3 | **It is held to every other rule here.** It is not made from Option B, so W1 to W3 do not apply to it. |
 
 ## What the numbers count
 
@@ -62,6 +65,12 @@ times for the three early weeks with exactly one 07:00 start a day were measured
 chosen for 14h 55m of rest and whole weeks at one start time; the smallest change of start time among the sixteen was 3h 15m
 (Option C's is 3h 52m), with 13h 30m of rest and split-up weeks. Other times for the late weeks were not tried at that stage. The three
 scripts that did this are not kept here; the owner has them.
+
+**Wildcard 2 (28 December 2026)** was found the same way. Every pattern with three Sundays in six weeks and at most one week mixing earlies and
+lates was gone through: 1,558,662. The likeliest were fitted with shift times by trial. On the one that did best, 1,305,323 sets of times were
+measured, all of those with no more shifts over 8h 30m than the Wildcard and no more than eight shift times. Four were not beaten by another
+among those with 14h 20m of rest and 28 days off for 14 days' leave. This one has the fewest long shifts of the four, and its longest is 9h 30m, on
+one Saturday in six; two of the others stop at 9h 00m. Other patterns were not measured in full, so a slightly better one may exist.
 
 **Tried and set aside (27 November 2026):** both of Option B's working weekends in the daytime (`search.mjs B-daytime`).
 It keeps every rule but R5's late Sunday, and leaves nobody bilingual after 16:00 on a Sunday and one colleague on each

@@ -85,6 +85,7 @@ Proved, by arithmetic or by a solver that finished. **Each holds only under the 
 | Four weeks off for 13 days' leave, giving up two rostered Sundays or fewer in every 30-day stretch | No, **with four duties or more in every working week** | A week costs three days, not four, only when one of its four duties is the Sunday. 13 days needs three such weeks, so three Sundays. A rota with a three-duty week, as V6 has, is outside the proof | H:7458 |
 | Two 06:20 weeks never touching, on Crossover's duties | No | Five 06:20 starts a day and little to put between them | H:5711 |
 | **Bilingual, six lines:** more than two breaks of three days or more in six weeks, with two full weekends off | No, two at most, **with at most one week mixing earlies and lates** and no early next to a late | Every pattern gone through, 2,951,726 of them, 28 December. Option C has two | `links/bilingual-6/RULES.md`, The search |
+| **Bilingual, six lines:** four Sundays each in six weeks and two full weekends off | No, one at most | Counted: with the cover week, four Saturdays and five Sundays are then taken or may be, so only one weekend in six can be free. Three Sundays allow two, and Wildcard 2 has them. 28 December | `links/bilingual-6/RULES.md`, X2 |
 | The same, with no single rest day | No, one at least. Option C has one | The same search | the same |
 
 ## 4. Looked for and not found

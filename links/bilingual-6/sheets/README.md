@@ -3,7 +3,7 @@
     node links/bilingual-6/sheets/sheets.mjs                 the designs in designs.json
     node links/bilingual-6/sheets/sheets.mjs my-designs.json any other list
 
-Each design gets a six-page PDF and a plain table of its rota. Two to four designs also get a two-sided comparison. Everything lands in `out/`, which git ignores, or in a folder named after the list. **Copy the PDFs and tables to `../satin/` only when the owner says a design may be public;** until then keep the list and the output in `private/`.
+Each design gets a six-page PDF and a plain table of its rota. Two to five designs also get a two-sided comparison. Everything lands in `out/`, which git ignores, or in a folder named after the list. **Copy the PDFs and tables to `../satin/` only when the owner says a design may be public;** until then keep the list and the output in `private/`.
 
 **To add a design,** give it an entry in the list: `key`, `name`, `created`, `strap` (one plain line), `brief` (a few words for the comparison) and `rota`
 (six weeks, written as in `links/bilingual-6/tooling/options.json`). Leave `rota` out for a kept design, whose rota is in `options.json`. Write nothing else: every sentence is worked out from the rota.

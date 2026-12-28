@@ -130,6 +130,10 @@ functioning link, even if it is likely being phased out in the long run". The sh
 design never has fewer Sundays each than today's 1 in 4; two Sunday lines in six (R5) is 1 in 3 and keeps to it.
 The design that came of it is **Option C**, beside the three ("This is going to be option C?"), and the owner put it, all the sheets and their scripts in this
 repository: "Yes, add them all and push to main".
+
+**28 Dec, Wildcard 2:** asked for "a better version of the premise for wildcard, which was 6.20 starts (instead of the 7am ones) in return for a couple more Sunday
+shifts (which are all overtime paid at x1.5 rate)". Asked whether the Sunday rule could change for this design, from 1 Sunday in 3 to 1 in 2: "Please." It is for this
+design alone (`links/bilingual-6/RULES.md`, X1 to X3). R5 stands for every other. Then: "Yes, add Wildcard 2 and push to main".
 Asked whether somebody must start at 07:00 every day, as now: "One out of the six lines. Yes". So one line starts at 07:00 each day, Monday to Saturday (R8).
 
 ## 7. Once true, now replaced

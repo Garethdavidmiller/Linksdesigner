@@ -6,9 +6,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { DESIGNS, D, DAYS, isDuty } from '../links/bilingual-6/sheets/facts.mjs';
 
 const HERE = new URL('../links/bilingual-6/', import.meta.url), kept = JSON.parse(readFileSync(new URL('tooling/options.json', HERE), 'utf8'));
-const PRINTS = { A: '199eb106', B: '8646bcf4', C: '26278662', W: '07b5fecd' };   // on printouts people hold: a changed rota is a new design with a new name
+const PRINTS = { A: '199eb106', B: '8646bcf4', C: '26278662', W: '07b5fecd', X: '73dfbc19' };   // on printouts people hold: a changed rota is a new design with a new name
 
-test('the four bilingual designs are the ones that were printed, by fingerprint', () => {
+test('the five bilingual designs are the ones that were printed, by fingerprint', () => {
   assert.deepEqual(Object.fromEntries(DESIGNS.map(d => [d.key, D[d.key].fingerprint])), PRINTS);
   assert.deepEqual(Object.keys(kept).sort(), Object.keys(PRINTS).sort());
 });

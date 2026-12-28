@@ -26,5 +26,12 @@
   "created": "27 November 2026",
   "strap": "The earliest shifts start at 06:20, when the station opens, and each Sunday is 9 hours",
   "brief": "Earlier starts, longer Sundays"
+ },
+ {
+  "key": "X",
+  "name": "Wildcard 2",
+  "created": "28 December 2026",
+  "strap": "The earliest shifts start at 06:20, when the station opens, and there are more Sundays, as overtime",
+  "brief": "Earlier starts, more Sundays"
  }
 ]

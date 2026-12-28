@@ -75,9 +75,9 @@ def calc(R):
     for v in dawn+dawn: r=r+1 if v else 0; b=max(b,r)
     f['dawn']=(sum(dawn),b)
     return f
-names=['Option-A','Option-B','Option-C','Wildcard']; T=calc(TODAY); X={n:calc(load(n)) for n in names}; up=lambda p:str(p[0]) if p[0]==p[1] else f'{p[0]} (up to {p[1]})'
+names=['Option-A','Option-B','Option-C','Wildcard','Wildcard-2']; T=calc(TODAY); X={n:calc(load(n)) for n in names}; up=lambda p:str(p[0]) if p[0]==p[1] else f'{p[0]} (up to {p[1]})'
 def pay(f,o):
-    s=.25*(f['sh']-T['sh'])*21.49; u=1.5*(f['uh']-T['uh'])*21.49; v=rnd((s+(u if o else 0))/50)*50; return f'£{v:,} more'
+    s=.25*(f['sh']-T['sh'])*21.49; u=1.5*(f['uh']-T['uh'])*21.49; n=50 if o else 10; v=rnd((s+(u if o else 0))/n)*n; return f'£{v:,} more'
 bad=0; tot=0
 def txt(n,*a): return subprocess.run(['pdftotext',*a,f'{O}/bilingual-6_{n}.pdf','-'],capture_output=True,text=True).stdout.replace('\u2060','')
 def row(t,label,*want):

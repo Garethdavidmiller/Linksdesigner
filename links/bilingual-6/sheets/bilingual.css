@@ -10,3 +10,6 @@ table.dutyt td { padding-top: .58em !important; padding-bottom: .58em !important
 p.why { margin: 7px 0 0; font-size: calc(9.6px * var(--k)); line-height: 1.35; } p.why b { color: var(--navy); }
 .cards.pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; } .cards.pairs .card { display: block; margin: 0; } .cards.pairs .card h3 small { display: inline; margin-left: 6px; } .cards.pairs .card p { margin: 2px 0 0; }
 .five .print-grid.brief .shift-cell-btn { height: 2.12em; line-height: 1; } .five h2 { margin: calc(4px * var(--k)) 0 calc(1px * var(--k)); }
+/* five designs and today: each time on one line, so the type stays big enough to read */
+.six .print-grid.brief { border-spacing: 2px; } .six .print-grid.brief .shift-cell-btn { height: 1.75em; white-space: nowrap; } .six .print-grid.brief th { padding-bottom: 0; } .six .print-grid.brief th.col-pos { width: 5%; } .six .print-grid.brief th.col-total { width: 7.2%; } .six .print-grid.brief th.col-we { width: 9.4%; } .six h2 { margin: calc(4px * var(--k)) 0 0; } .six .legend { margin-top: 4px; } .six .notes { margin-top: 4px; }
+.sixup .cards.pairs { gap: 3px 5px; } .sixup .cards.pairs .card { padding-top: 2px; padding-bottom: 2px; } .sixup p.why { margin-top: 4px; } .sixup .notes { margin-top: 5px; }

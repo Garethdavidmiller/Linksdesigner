@@ -12,6 +12,13 @@ found the same way.
 **What an entry says:** the rules, the figures, the tools and the records, each only if it changed. **Always say whether figures from before can still be put beside
 figures from after.** That is the line somebody will need later.
 
+## 1.06 · 28 December 2026: Wildcard 2
+
+- **Design added:** Wildcard 2, fingerprint `73dfbc19`, a fifth six-line bilingual link. The other four are unchanged. A discussion draft: nothing is decided.
+- **Rule added, for this design only:** 1 Sunday in 2, in return for the 06:20 starts (`links/bilingual-6/RULES.md`, X1 to X3).
+- **Sheets:** its proposal and plain table are new, and the comparison now shows five designs. The other proposals say what they said.
+- **Figures:** none moved. Figures from before can be put beside figures from after.
+
 ## 1.05 · 28 December 2026: Option C, and sheets for all four bilingual designs
 
 - **Design added:** Option C, fingerprint `26278662`, a fourth six-line bilingual link beside Options A, B and the Wildcard, which are unchanged. A discussion

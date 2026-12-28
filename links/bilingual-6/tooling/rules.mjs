@@ -178,13 +178,13 @@ export function wildcardOf(lines) {
 
 /**
  * Every rule a 6-line option is held to (RULES.md), as a list of what it breaks; an empty list passes.
- * `kind` is 'A', 'B' or 'W' for the rules that belong to one option only. The fatigue rules are checked
+ * `kind` is 'A', 'B', 'W' or 'X' (Wildcard 2) for the rules that belong to one option only. The fatigue rules are checked
  * last, and only when `fatigueToo` is not false, because they cost far more than the rest (the search
  * asks for them only once a roster keeps every other rule).
  */
 export function breaches(lines, kind, fatigueToo = true) {
     const out = [];
-    const fixed = lines.filter(l => !isCover(l));
+    const fixed = lines.filter(l => !isCover(l)), wild = kind === 'W' || kind === 'X', sundayLines = kind === 'X' ? 3 : 2;   // X2: Wildcard 2 alone has three Sunday lines
     if (lines.length !== 6) out.push(`${lines.length} lines, not 6`);
     if (lines.length - fixed.length !== 1) out.push(`${lines.length - fixed.length} cover weeks, not 1`);
     lines.forEach((l, i) => {
@@ -196,15 +196,15 @@ export function breaches(lines, kind, fatigueToo = true) {
             const v = l[d];
             if (!isDuty(v)) continue;
             if (!onTheQuarter(d, v)) out.push(`${at} ${DAY_NAME[d]} ${v}: off the quarter hour`);
-            const earliest = kind === 'W' ? mins(OPENS.other) : 7 * 60;
-            if (d !== 'sun' && startOf(v) < earliest) out.push(`${at} ${DAY_NAME[d]} ${v}: starts before ${kind === 'W' ? '06:20' : '07:00'}`);
+            const earliest = wild ? mins(OPENS.other) : 7 * 60;
+            if (d !== 'sun' && startOf(v) < earliest) out.push(`${at} ${DAY_NAME[d]} ${v}: starts before ${wild ? '06:20' : '07:00'}`);
             if (d !== 'sun' && d !== 'sat' && endOf(v) > 23 * 60 + 30) out.push(`${at} ${DAY_NAME[d]} ${v}: a weekday duty past 23:30`);
             if (d === 'sun' && (hours(v) < 8 || hours(v) > 9 || endOf(v) > mins(CLOSES.sun))) out.push(`${at} Sun ${v}: a Sunday is 8 to 9 hours and finishes by 23:25`);
         }
     });
     const sats = fixed.filter(l => isDuty(l.sat)).length, suns = fixed.filter(l => isDuty(l.sun)).length;
     if (sats !== 3) out.push(`${sats} Saturday lines, not 3 (1 Saturday in 2, counting the cover week)`);
-    if (suns !== 2) out.push(`${suns} Sunday lines, not 2 (two bilingual colleagues every Sunday)`);
+    if (suns !== sundayLines) out.push(`${suns} Sunday lines, not ${sundayLines} (${kind === 'X' ? 'X2' : 'two bilingual colleagues every Sunday'})`);
     const sunStarts = fixed.filter(l => isDuty(l.sun)).map(l => startOf(l.sun));
     if (!(sunStarts.some(s => s < 11 * 60) && sunStarts.some(s => s >= 11 * 60))) out.push('Sunday has no early and late pair');
     for (const d of MON_SAT) {
@@ -212,9 +212,10 @@ export function breaches(lines, kind, fatigueToo = true) {
         if (!on.some(l => startOf(l[d]) < 11 * 60)) out.push(`${DAY_NAME[d]}: no early`);
         if (!on.some(l => endOf(l[d]) >= 23 * 60 + 30)) out.push(`${DAY_NAME[d]}: nobody until 23:30`);
         if (d !== 'sat' && (on.length < 3 || on.length > 4)) out.push(`${DAY_NAME[d]}: ${on.length} on, not 3 or 4`);
-        // B2, and R8 for every design after the November three: Option A was set without it, and the wildcard opens at 06:20 instead
-        if (kind !== 'A' && kind !== 'W' && !on.some(l => l[d].startsWith('07:00'))) out.push(`${DAY_NAME[d]}: no 07:00 start`);
-        if (kind === 'W' && !on.some(l => opens(d, l[d]))) out.push(`${DAY_NAME[d]}: nobody opens the station`);
+        // B2, and R8 for every design after the November three: Option A was set without it, and the wildcards open at 06:20 instead
+        if (kind !== 'A' && !wild && !on.some(l => l[d].startsWith('07:00'))) out.push(`${DAY_NAME[d]}: no 07:00 start`);
+        if (wild && !on.some(l => opens(d, l[d]))) out.push(`${DAY_NAME[d]}: nobody opens the station`);
+        if (kind === 'X' && on.filter(l => l[d].startsWith('06:20')).length > 1) out.push(`${DAY_NAME[d]}: more than one 06:20 start`);
     }
     if (!fatigueToo) return out;
     const f = fatigue(lines);
