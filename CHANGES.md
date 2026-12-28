@@ -12,6 +12,14 @@ found the same way.
 **What an entry says:** the rules, the figures, the tools and the records, each only if it changed. **Always say whether figures from before can still be put beside
 figures from after.** That is the line somebody will need later.
 
+## 1.04 · 28 December 2026: a weekend after a cover week, with its Sunday worked, is counted
+
+- **Mistake put right:** on the bilingual link, a cover week followed by a worked Sunday was put down as "depends", as if that weekend could be free. It never
+  can, so it now counts as a weekend with one day worked, as a worked Saturday before a cover week always has. The sum is in
+  `links/bilingual-6/tooling/rules.mjs`, the words in `links/bilingual-6/RULES.md`, and a test holds both sides.
+- **Figures from before and after can be compared:** none changed for today's link or the three options, because none of them has such a weekend. Only a new
+  design can.
+
 ## 1.03 · 28 December 2026: a new bilingual design starts at 07:00 every day
 
 - **Rule added:** in any bilingual design after the November three, one of the six lines starts at 07:00 every day from Monday to Saturday (R8 in

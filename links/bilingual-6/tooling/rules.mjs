@@ -52,13 +52,15 @@ export function week(line) {
 
 /** Every weekend is a line's Saturday and the NEXT line's Sunday, because the roster week starts on a
  *  Sunday. Counted as the CEA sheets count (owner, 25 Dec 2026: "Cea way"): a weekend is off only when both
- *  days are rest days, so one that touches a cover week depends on what that week is given, its Sunday included. */
+ *  days are rest days, so one that touches a cover week depends on what that week is given, its Sunday included.
+ *  Where the day outside the cover week is a duty, on either side of it, the weekend is never free: it counts as one
+ *  day worked, whatever the cover week brings. */
 export function weekends(lines) {
     const n = lines.length, out = { off: 0, one: 0, both: 0, depends: 0, each: [] };
     lines.forEach((l, i) => {
         const next = lines[(i + 1) % n];
         let kind;
-        if (isCover(l)) kind = 'depends';
+        if (isCover(l)) kind = !isCover(next) && isDuty(next.sun) ? 'one' : 'depends';
         else {
             const sat = isDuty(l.sat), sun = !isCover(next) && isDuty(next.sun);
             kind = sat && sun ? 'both' : sat || sun ? 'one' : isCover(next) ? 'depends' : 'off';
