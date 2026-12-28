@@ -184,7 +184,7 @@ export function wildcardOf(lines) {
  */
 export function breaches(lines, kind, fatigueToo = true) {
     const out = [];
-    const fixed = lines.filter(l => !isCover(l)), wild = kind === 'W' || kind === 'X', sundayLines = kind === 'X' ? 3 : 2;   // X2: Wildcard 2 alone has three Sunday lines
+    const fixed = lines.filter(l => !isCover(l)), wild = kind === 'W' || kind === 'X';
     if (lines.length !== 6) out.push(`${lines.length} lines, not 6`);
     if (lines.length - fixed.length !== 1) out.push(`${lines.length - fixed.length} cover weeks, not 1`);
     lines.forEach((l, i) => {
@@ -204,7 +204,8 @@ export function breaches(lines, kind, fatigueToo = true) {
     });
     const sats = fixed.filter(l => isDuty(l.sat)).length, suns = fixed.filter(l => isDuty(l.sun)).length;
     if (sats !== 3) out.push(`${sats} Saturday lines, not 3 (1 Saturday in 2, counting the cover week)`);
-    if (suns !== sundayLines) out.push(`${suns} Sunday lines, not ${sundayLines} (${kind === 'X' ? 'X2' : 'two bilingual colleagues every Sunday'})`);
+    if (suns !== 2) out.push(`${suns} Sunday lines, not 2 (two bilingual colleagues every Sunday)`);
+    if (kind === 'X' && fixed.some(l => isDuty(l.sun) && hours(l.sun) !== 9)) out.push('a Sunday that is not 9 hours (X2)');
     const sunStarts = fixed.filter(l => isDuty(l.sun)).map(l => startOf(l.sun));
     if (!(sunStarts.some(s => s < 11 * 60) && sunStarts.some(s => s >= 11 * 60))) out.push('Sunday has no early and late pair');
     for (const d of MON_SAT) {

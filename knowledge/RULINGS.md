@@ -132,8 +132,11 @@ The design that came of it is **Option C**, beside the three ("This is going to 
 repository: "Yes, add them all and push to main".
 
 **28 Dec, Wildcard 2:** asked for "a better version of the premise for wildcard, which was 6.20 starts (instead of the 7am ones) in return for a couple more Sunday
-shifts (which are all overtime paid at x1.5 rate)". Asked whether the Sunday rule could change for this design, from 1 Sunday in 3 to 1 in 2: "Please." It is for this
-design alone (`links/bilingual-6/RULES.md`, X1 to X3). R5 stands for every other. Then: "Yes, add Wildcard 2 and push to main".
+shifts (which are all overtime paid at x1.5 rate)". Asked whether the Sunday rule could change for this design, from 1 Sunday in 3 to 1 in 2: "Please." It was for that
+draft alone, and went with it (next paragraph). Then: "Yes, add Wildcard 2 and push to main".
+
+**28 Dec, later, Wildcard 2 again:** "26 sundays in a year is too many. Wildcard 2 needs reworking to 17 again", and, told the rework would have a new name, "Please write over wildcard 2".
+So the name now belongs to `ad738799`, with 1 Sunday in 3 of 9 hours, and the draft with 26 (`73dfbc19`) is retired. R5 stands for every design. Then: "Yes, push the new Wildcard 2 to main".
 Asked whether somebody must start at 07:00 every day, as now: "One out of the six lines. Yes". So one line starts at 07:00 each day, Monday to Saturday (R8).
 
 ## 7. Once true, now replaced

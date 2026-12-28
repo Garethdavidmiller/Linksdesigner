@@ -13,7 +13,7 @@ each rota as a plain table. Dated 28 December 2026.
 | Option B | `8646bcf4` |
 | Option C | `26278662`. An earlier draft, `ad1f09cc`, had this name for part of a day and no 07:00 start: go by the fingerprint |
 | Wildcard | `07b5fecd` |
-| Wildcard 2 | `73dfbc19` |
+| Wildcard 2 | `ad738799`. An earlier draft, `73dfbc19`, had this name for part of a day and 1 Sunday in 2: go by the fingerprint |
 
 **Patterns only.** Never a colleague's name beside a line or a shift. The sheets name the person to ask, as the CEA sheets do.
 

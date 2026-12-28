@@ -12,6 +12,14 @@ found the same way.
 **What an entry says:** the rules, the figures, the tools and the records, each only if it changed. **Always say whether figures from before can still be put beside
 figures from after.** That is the line somebody will need later.
 
+## 1.07 · 28 December 2026: Wildcard 2 written over
+
+- **Design replaced, on the owner's word:** Wildcard 2 is now fingerprint `ad738799`: 1 Sunday in 3, each 9 hours, about 17 a year. The 1.06 draft, `73dfbc19`, had
+  26, which was too many. A printout with the old fingerprint is of the old draft.
+- **Rule removed:** the 1 Sunday in 2 that only that draft had. Every bilingual design keeps 1 in 3 again (`links/bilingual-6/RULES.md`, R5).
+- **Sheets:** Wildcard 2's proposal and table, and the comparison, are new. The other four designs and their proposals are unchanged.
+- **Figures:** Wildcard 2's from 1.06 are the old draft's and cannot be used for the new one. No other design's moved.
+
 ## 1.06 · 28 December 2026: Wildcard 2
 
 - **Design added:** Wildcard 2, fingerprint `73dfbc19`, a fifth six-line bilingual link. The other four are unchanged. A discussion draft: nothing is decided.
