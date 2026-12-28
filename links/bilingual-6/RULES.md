@@ -27,6 +27,7 @@ rule there names its number here. The station's hours and the fatigue assessment
 | R5 | **Weekends.** Each person works 1 Saturday in 2, as today, and 1 Sunday in 3: two bilingual colleagues on every Sunday, as today, one early and one late. With 6 people that is more Sundays each than today's 1 in 4, and the owner chose it over 1 in 6. |
 | R6 | **Fatigue.** No fatigue risk factor present in the app's assessment (`link-designer-fatigue.js`, the CEA link's). At least 12 hours between duties, and no more than 13 days worked in a row in the worst case. |
 | R7 | **Cover through the day.** Every day from Monday to Saturday has an early and a bilingual colleague until at least 23:30, as today. Monday to Friday each has 3 or 4 on, not counting cover. |
+| R8 | **One of the six lines starts at 07:00 every day, Monday to Saturday**, as today, in every design after the November three (owner, 28 December 2026: "One out of the six lines. Yes"). Option A was set without this rule and has no 07:00 start on a Friday. |
 
 ## The three options
 

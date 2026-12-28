@@ -210,7 +210,8 @@ export function breaches(lines, kind, fatigueToo = true) {
         if (!on.some(l => startOf(l[d]) < 11 * 60)) out.push(`${DAY_NAME[d]}: no early`);
         if (!on.some(l => endOf(l[d]) >= 23 * 60 + 30)) out.push(`${DAY_NAME[d]}: nobody until 23:30`);
         if (d !== 'sat' && (on.length < 3 || on.length > 4)) out.push(`${DAY_NAME[d]}: ${on.length} on, not 3 or 4`);
-        if (kind === 'B' && !on.some(l => l[d].startsWith('07:00'))) out.push(`${DAY_NAME[d]}: no 07:00 start`);
+        // B2, and R8 for every design after the November three: Option A was set without it, and the wildcard opens at 06:20 instead
+        if (kind !== 'A' && kind !== 'W' && !on.some(l => l[d].startsWith('07:00'))) out.push(`${DAY_NAME[d]}: no 07:00 start`);
         if (kind === 'W' && !on.some(l => opens(d, l[d]))) out.push(`${DAY_NAME[d]}: nobody opens the station`);
     }
     if (!fatigueToo) return out;

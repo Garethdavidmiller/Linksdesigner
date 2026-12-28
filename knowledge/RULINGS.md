@@ -128,6 +128,7 @@ functioning link, even if it is likely being phased out in the long run". The sh
 
 **28 Dec, Sundays:** asked for something better than the three options, the owner said "Extra Sundays is fine" and "Can't have less Sunday's than now though". So a new
 design never has fewer Sundays each than today's 1 in 4; two Sunday lines in six (R5) is 1 in 3 and keeps to it.
+Asked whether somebody must start at 07:00 every day, as now: "One out of the six lines. Yes". So one line starts at 07:00 each day, Monday to Saturday (R8).
 
 ## 7. Once true, now replaced
 

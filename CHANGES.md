@@ -12,6 +12,13 @@ found the same way.
 **What an entry says:** the rules, the figures, the tools and the records, each only if it changed. **Always say whether figures from before can still be put beside
 figures from after.** That is the line somebody will need later.
 
+## 1.03 · 28 December 2026: a new bilingual design starts at 07:00 every day
+
+- **Rule added:** in any bilingual design after the November three, one of the six lines starts at 07:00 every day from Monday to Saturday (R8 in
+  `links/bilingual-6/RULES.md`). The owner's words: "One out of the six lines. Yes". The three options are not held to it.
+- **Also ruled:** a new design may have more Sundays each than today, never fewer (`knowledge/RULINGS.md`, section 6).
+- **Figures from before and after can be compared:** none changed.
+
 ## 1.02 · 25 December 2026: the bilingual link counts weekends as the CEA sheets do
 
 - **Rule changed:** on the bilingual link, a weekend that ends on a cover week's Sunday is no longer counted as off, nor is a Friday-to-Sunday break. The
