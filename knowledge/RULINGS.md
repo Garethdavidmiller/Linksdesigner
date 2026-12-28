@@ -126,6 +126,9 @@ three days, are counted as the CEA sheets count them, so one that ends on a cove
 **25 Dec, the cover rules stay** (R5, R7), asked whether new designs could drop them: "Leave the cover rules. Explain the roster needs to be in place like a
 functioning link, even if it is likely being phased out in the long run". The sheets say so in one sentence and still show no cover figures.
 
+**28 Dec, Sundays:** asked for something better than the three options, the owner said "Extra Sundays is fine" and "Can't have less Sunday's than now though". So a new
+design never has fewer Sundays each than today's 1 in 4; two Sunday lines in six (R5) is 1 in 3 and keeps to it.
+
 ## 7. Once true, now replaced
 
 The history states each of these plainly. None is true now.
