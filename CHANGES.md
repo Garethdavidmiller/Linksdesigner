@@ -12,6 +12,15 @@ found the same way.
 **What an entry says:** the rules, the figures, the tools and the records, each only if it changed. **Always say whether figures from before can still be put beside
 figures from after.** That is the line somebody will need later.
 
+## 1.05 · 28 December 2026: Option C, and sheets for all four bilingual designs
+
+- **Design added:** Option C, fingerprint `26278662`, a fourth six-line bilingual link beside Options A, B and the Wildcard, which are unchanged. A discussion
+  draft: nothing is decided.
+- **Sheets added:** a six-page proposal for each and a two-sided comparison, in `links/bilingual-6/satin/`. The November PDF stays as it was.
+- **Tools added:** the scripts that make them, in `links/bilingual-6/sheets/`, with a recount that shares none of their code, and a test that ties each printed
+  table to its rota. The tests on the Satin look now cover these sheets too.
+- **Figures from before and after can be compared:** no rota, rule or count changed.
+
 ## 1.04 · 28 December 2026: a weekend after a cover week, with its Sunday worked, is counted
 
 - **Mistake put right:** on the bilingual link, a cover week followed by a worked Sunday was put down as "depends", as if that weekend could be free. It never

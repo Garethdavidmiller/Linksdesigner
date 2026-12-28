@@ -1,12 +1,22 @@
 # Links — a shorter bilingual link
 
-**Where it stands (27 November 2026).** A discussion draft, not a proposal: three ways to work the bilingual link in
-6 lines instead of today's 8, each beside today's, shared for comment. Nothing is decided. The bilingual contract is
-being phased out (`RULES.md` → Facts), which is why a shorter link is being looked at.
+**Where it stands (28 December 2026).** Four discussion drafts: ways to work the bilingual link in 6 lines instead of
+today's 8. Options A, B and the Wildcard are from 27 November; Option C was added on 28 December. Nothing is decided. The
+bilingual contract is being phased out (`RULES.md` → Facts), which is why a shorter link is being looked at.
 
-**Patterns only.** Nothing here may name a colleague: the rosters are patterns, which the app already publishes.
+**Look in `satin/` first:** a six-page proposal for each, the two-sided comparison of all four beside today's link, and
+each rota as a plain table. Dated 28 December 2026.
 
-**The PDF counts weekends the old way.** Since 25 December 2026 a weekend that ends on a cover week's Sunday is no longer
+| | Fingerprint |
+|---|---|
+| Option A | `199eb106` |
+| Option B | `8646bcf4` |
+| Option C | `26278662`. An earlier draft, `ad1f09cc`, had this name for part of a day and no 07:00 start: go by the fingerprint |
+| Wildcard | `07b5fecd` |
+
+**Patterns only.** Never a colleague's name beside a line or a shift. The sheets name the person to ask, as the CEA sheets do.
+
+**The November PDF counts weekends the old way.** Since 25 December 2026 a weekend that ends on a cover week's Sunday is no longer
 counted as off (`RULES.md` → Facts). The PDF was shared before that and stays as it was, so its 7 for today and 9 for
 Option A are now none; Option B and the wildcard keep their 17. Do not rebuild it for this
 alone: its sentences were written for the old figures.
@@ -15,18 +25,23 @@ alone: its sentences were written for the old figures.
 
 | | What it is |
 |---|---|
-| `bilingual-6-line-options.pdf` | the sheet: today's link and Options A, B and the wildcard as rosters, then the numbers for one person over a year and each option's gains and costs, on three A4 pages |
-| `RULES.md` | the rules every option keeps, and what the three options are each for |
-| `tooling/options.json` | the three options' rosters, line by line — the one source the sheet is built from |
+| `satin/` | **the sheets as they print now**, in Satin 1.1: four proposals, the comparison and the plain tables |
+| `sheets/` | the scripts that make them; `sheets/README.md` says how, and what is fixed |
+| `bilingual-6-line-options.pdf` | the November sheet, before Option C: today's link and Options A, B and the wildcard as rosters, then the numbers for one person over a year and each option's gains and costs, on three A4 pages |
+| `RULES.md` | the rules every option keeps, and what each option is for |
+| `tooling/options.json` | all four options' rosters, line by line — the one source every sheet is built from |
 | `tooling/rules.mjs` | the rules and measures as arithmetic, shared by the three scripts below |
 | `tooling/check.mjs` | checks every option against every rule, prints the numbers, and fails on a breach |
 | `tooling/search.mjs` | looks for options inside the rules |
-| `tooling/sheet.mjs`, `tooling/sheet.css` | build the PDF from `options.json`, every figure worked out, none typed |
+| `tooling/sheet.mjs`, `tooling/sheet.css` | build the November PDF, Options A, B and the wildcard only, from `options.json`, every figure worked out, none typed |
 
 Today's link is read from `today/today.json`, a copy of the app's rotas with its date in it (`asOf`). Refresh it before
 quoting a comparison (`today/README.md`).
 
 ## Changing an option
+
+**All four have been printed, so a changed rota is a new design with a new name** (`test/bilingual-sheets.test.mjs` holds their
+fingerprints). To print a new one, see `sheets/README.md`. The steps below are how the November sheet was made.
 
 1. Edit its rows in `tooling/options.json`. **Change Option B and the wildcard together**: the wildcard must stay Option B
    with every 07:00 start at 06:20 and each Sunday an hour longer, and `check.mjs` fails if it does not.
@@ -36,7 +51,8 @@ quoting a comparison (`today/README.md`).
    the sentences do not.
 4. Commit the PDF with the change.
 
-**The PDF needs Chromium.** `tools/print.mjs` finds the cloud image's; `PLAYWRIGHT_CHROMIUM` names another.
+**The PDFs need Chromium.** `tools/print.mjs` finds the cloud image's; `PLAYWRIGHT_CHROMIUM` names another.
+
 ## Searching again
 
 `node links/bilingual-6/tooling/search.mjs <A|B|B-daytime> [seconds]` prints the best rosters it found, each with its

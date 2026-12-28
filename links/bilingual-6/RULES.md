@@ -29,13 +29,14 @@ rule there names its number here. The station's hours and the fatigue assessment
 | R7 | **Cover through the day.** Every day from Monday to Saturday has an early and a bilingual colleague until at least 23:30, as today. Monday to Friday each has 3 or 4 on, not counting cover. |
 | R8 | **One of the six lines starts at 07:00 every day, Monday to Saturday**, as today, in every design after the November three (owner, 28 December 2026: "One out of the six lines. Yes"). Option A was set without this rule and has no 07:00 start on a Friday. |
 
-## The three options
+## What each option is for
 
 | | Rule |
 |---|---|
 | A1 | **Option A stays as close to today as it can.** Today's lines 2 and 4 are kept unchanged, and the rest are built from today's duties. |
 | B1 | **Option B gives whole weekends off without losing weekend work.** The same Saturdays and Sundays as Option A, the working ones paired into two weekends of both days. |
 | B2 | **Option B has a 07:00 start every day, Monday to Saturday**, as today has. |
+| C1 | **Option C gives whole weekends off and fewer single rest days, and keeps some breaks of three days or more.** It is held to R1 to R8 (28 December 2026). |
 | W1 | **The wildcard is Option B with every 07:00 start opening the station at 06:20 instead**, each duty its length kept. |
 | W2 | **As the incentive for the earlier starts, each Sunday is an hour longer**: 9 hours instead of 8. |
 | W3 | **The wildcard keeps every rule too.** Option B is accepted only when its wildcard does, so the two are a matched pair. |
@@ -53,6 +54,14 @@ rule there names its number here. The station's hours and the fatigue assessment
 on today's roster, fewer distinct times, no lone rest day between two working days, steady weeks (no line mixing
 earlies and lates more than four hours apart), more shifts' rest from the 13-shift limit, and Friday-to-Sunday breaks.
 For Option A it also prefers cells equal to today's; for Option B, no more 07:00 starts than one a day.
+
+**Option C was found another way (28 December 2026).** First every pattern of early, late and rest days inside the rules was gone
+through, with at most one week mixing earlies and lates, before any times were chosen; the two answers that gave are in
+`knowledge/TRIED.md`, section 3. Shift times were then fitted by trial. Last, with the late weeks left as they were, all 24,002 sets of
+times for the three early weeks with exactly one 07:00 start a day were measured. Sixteen were not beaten by another. This one was
+chosen for 14h 55m of rest and whole weeks at one start time; the smallest change of start time among the sixteen was 3h 15m
+(Option C's is 3h 52m), with 13h 30m of rest and split-up weeks. Other times for the late weeks were not tried at that stage. The three
+scripts that did this are not kept here; the owner has them.
 
 **Tried and set aside (27 November 2026):** both of Option B's working weekends in the daytime (`search.mjs B-daytime`).
 It keeps every rule but R5's late Sunday, and leaves nobody bilingual after 16:00 on a Sunday and one colleague on each

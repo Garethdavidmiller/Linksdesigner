@@ -84,6 +84,8 @@ Proved, by arithmetic or by a solver that finished. **Each holds only under the 
 | 19 weeks on one shift time with closing weeks apart | Not on V8's or Even Step's rest days with their early and late weeks kept: 18. (Move V8's too and 19 exists, at a 2h 52m change of start.) On Short Run's, 19 but not 20. On Level Crossing's rest days 19 costs a change of start of at least 2h 00m, against its 1h 34m | | H:7023, H:6937, H:5707 |
 | Four weeks off for 13 days' leave, giving up two rostered Sundays or fewer in every 30-day stretch | No, **with four duties or more in every working week** | A week costs three days, not four, only when one of its four duties is the Sunday. 13 days needs three such weeks, so three Sundays. A rota with a three-duty week, as V6 has, is outside the proof | H:7458 |
 | Two 06:20 weeks never touching, on Crossover's duties | No | Five 06:20 starts a day and little to put between them | H:5711 |
+| **Bilingual, six lines:** more than two breaks of three days or more in six weeks, with two full weekends off | No, two at most, **with at most one week mixing earlies and lates** and no early next to a late | Every pattern gone through, 2,951,726 of them, 28 December. Option C has two | `links/bilingual-6/RULES.md`, The search |
+| The same, with no single rest day | No, one at least. Option C has one | The same search | the same |
 
 ## 4. Looked for and not found
 

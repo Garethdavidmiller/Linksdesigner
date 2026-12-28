@@ -1,0 +1,30 @@
+[
+ {
+  "key": "A",
+  "name": "Option A",
+  "created": "27 November 2026",
+  "strap": "As close to today’s link as six lines allow: lines 2 and 4 are today’s lines 2 and 4, unchanged",
+  "brief": "The nearest to today"
+ },
+ {
+  "key": "B",
+  "name": "Option B",
+  "created": "27 November 2026",
+  "strap": "Weekend work is brought together, so that more weekends are completely free",
+  "brief": "Weekends brought together"
+ },
+ {
+  "key": "C",
+  "name": "Option C",
+  "created": "28 December 2026",
+  "strap": "More weekends completely free, and fewer single rest days",
+  "brief": "Free weekends, fewer single rest days"
+ },
+ {
+  "key": "W",
+  "name": "Wildcard",
+  "created": "27 November 2026",
+  "strap": "The earliest shifts start at 06:20, when the station opens, and each Sunday is 9 hours",
+  "brief": "Earlier starts, longer Sundays"
+ }
+]

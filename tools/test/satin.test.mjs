@@ -3,10 +3,13 @@
 import { test } from 'node:test'; import assert from 'node:assert/strict'; import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { fileURLToPath } from 'node:url';
 import { execFile, execFileSync } from 'node:child_process'; import { promisify } from 'node:util'; import { browser, fitPages, keepSent } from '../print.mjs'; import { SHARED, sheetOf } from '../satin-copies.mjs';
 const ROOT = fileURLToPath(new URL('../../', import.meta.url)), SHEETS = readdirSync(`${ROOT}links`).map(l => `${ROOT}links/${l}/sheets`).filter(existsSync), read = f => readFileSync(f, 'utf8');
-const files = (dir, re) => readdirSync(dir).filter(f => re.test(f)).map(f => join(dir, f)), code = d => files(d, /\.(mjs|py)$/), styles = d => files(`${d}/styles`, /\.css$/), name = f => f.slice(ROOT.length);
+const files = (dir, re) => readdirSync(dir).filter(f => re.test(f)).map(f => join(dir, f)), code = d => files(d, /\.(mjs|py)$/), styles = d => files(existsSync(`${d}/styles`) ? `${d}/styles` : d, /\.css$/), name = f => f.slice(ROOT.length);
+// A link with its own styles/ carries the whole look; one without (the bilingual link) borrows the CEA sheets' and keeps its few extra lines beside its
+// scripts. Both kinds are held to every check below; only the checks on the look's own stylesheets are for the first kind alone.
+const LENDER = SHEETS.find(d => d.includes('cea-26')), OWN = SHEETS.filter(d => existsSync(`${d}/styles`));
 
 test('satin: no page, slide or stylesheet states a colour of its own: every one is a Satin token', () => {
-  assert.ok(SHEETS.length); const bad = [];
+  assert.ok(OWN.includes(LENDER) && SHEETS.every(d => styles(d).length)); const bad = [];
   for (const d of SHEETS) for (const f of [...code(d), ...styles(d)]) { const s = read(f).replace(/^\s*(\/\/|#).*$/gm, '');
     for (const m of s.matchAll(/(?<![&\w/])#[0-9a-f]{3,8}\b|\brgba?\(\s*\d|\bhsla?\(|(?<=['"])[0-9A-F]{6}(?=['"])/gi)) if (m[0] !== 'FFFFFF') bad.push(`${name(f)}: ${m[0]}`); }
   assert.deepEqual(bad, []);
@@ -16,7 +19,7 @@ test('satin: every colour is the app\'s own, value for value', () => {
   const app = JSON.parse(read(`${ROOT}record/roster-app/satin/colours.json`)).colours, num = v => v.match(/oklch\(([\d.]+)% ([\d.]+) ?([\d.]+)?/)?.slice(1).map(n => +(n ?? 0)).join(' ');
   const own = new Set(Object.values(app).map(num)); own.add(num('oklch(86% 0 0)'));   // the hairline, §6.12's own
   const red = num(app['--error-red']).split(' ').map(Number); own.add([Math.round(red[0] * 8.2) / 10, red[1], red[2]].join(' '));   // --error-text: the red, 18% black
-  for (const d of SHEETS) { const t = [...read(`${d}/styles/satin.css`).matchAll(/(--[\w-]+): (oklch\([^)]+\))/g)]; assert.ok(t.length > 12); assert.deepEqual(t.filter(([, , v]) => !own.has(num(v))).map(m => m[1]), [], name(d)); }
+  for (const d of OWN) { const t = [...read(`${d}/styles/satin.css`).matchAll(/(--[\w-]+): (oklch\([^)]+\))/g)]; assert.ok(t.length > 12); assert.deepEqual(t.filter(([, , v]) => !own.has(num(v))).map(m => m[1]), [], name(d)); }
 });
 test('satin: three weights, no blended colour, no capitals, and a day in the printed recipe', () => {
   const bad = []; for (const d of SHEETS) for (const f of [...styles(d), ...code(d)]) { const s = read(f).replace(/\/\*[^]*?\*\//g, '');
@@ -24,14 +27,14 @@ test('satin: three weights, no blended colour, no capitals, and a day in the pri
     if (/text-transform:\s*uppercase/.test(s)) bad.push(`${name(f)}: capitals`);
     for (const [g] of s.matchAll(/linear-gradient\((?:[^()]|\([^()]*\))*\)/g)) { const n = (g.match(/\d+% *\d+%|\) \d+%/g) ?? []).length; if (n < 2) bad.push(`${name(f)}: ${g.slice(0, 60)}`); } }
   assert.deepEqual(bad, []);
-  for (const d of SHEETS) { const s = read(`${d}/styles/proposal.css`); assert.match(s, /\.lg-cover \{ background: color-mix\(in oklab, var\(--c\) 14%, white\); border-color: color-mix\(in oklab, var\(--c\) 58%, white\)/, name(d)); }
+  for (const d of OWN) { const s = read(`${d}/styles/proposal.css`); assert.match(s, /\.lg-cover \{ background: color-mix\(in oklab, var\(--c\) 14%, white\); border-color: color-mix\(in oklab, var\(--c\) 58%, white\)/, name(d)); }
 });
 test('satin: every kept design has its Satin copy, by fingerprint, and nothing else is in the folder', () => {
   const at = `${ROOT}links/cea-26/`, have = readdirSync(`${at}satin`).filter(f => f !== 'README.md'), kept = Object.entries(JSON.parse(read(`${at}known.json`))).filter(([n]) => n !== 'today').map(([n, d]) => [n, sheetOf(have, d)]);
   assert.deepEqual(kept.filter(([, f]) => !f).map(([n]) => n), []); assert.deepEqual(have.filter(f => !SHARED.includes(f) && !kept.some(k => k[1] === f)), []); assert.deepEqual(SHARED.filter(f => !have.includes(f)), []);
 });
 test('satin: every token a page uses is defined, so nothing falls back to no colour at all', () => {
-  for (const d of SHEETS) { const css = styles(d).map(read).join(''), has = new Set([...css.matchAll(/(--[\w-]+)\s*:/g)].map(m => m[1]));
+  for (const d of SHEETS) { const css = [...styles(d), ...OWN.includes(d) ? [] : styles(LENDER)].map(read).join(''), has = new Set([...css.matchAll(/(--[\w-]+)\s*:/g)].map(m => m[1]));
     for (const f of [...code(d), ...styles(d)]) { const s = read(f), own = new Set([...s.matchAll(/(--[\w-]+)\s*:/g)].map(m => m[1])); for (const [, v] of s.matchAll(/var\((--[\w-]+)(?!,|[\w-])/g)) assert.ok(has.has(v) || own.has(v) || new RegExp(`var\\(${v},`).test(s), `${name(f)}: ${v} is nobody's`); } }
 });
 test('satin: every page that is printed stands on satin.css, first, and is fitted to its paper', () => {
@@ -56,7 +59,7 @@ test('satin: the sheet of the link says it is the link, and any other says what 
 });
 // The app's Link Designer page went on 23 Dec 2026, and every sheet still signed itself with it. fresh.mjs quotes the old words to replace them.
 test('satin: no printed page names the page that has gone from the app', () => {
-  for (const f of ['plain', 'rules-sheet', 'summary-sheet', 'side-by-side', 'draft', 'deck']) assert.doesNotMatch(read(join(SHEETS[0], `${f}.mjs`)), /Link Designer|checked again by the app/, f);
+  for (const f of ['plain', 'rules-sheet', 'summary-sheet', 'side-by-side', 'draft', 'deck']) assert.doesNotMatch(read(join(LENDER, `${f}.mjs`)), /Link Designer|checked again by the app/, f);
 });
 
 test('satin: a sheet already sent is never printed over, and a new one is stored', () => {

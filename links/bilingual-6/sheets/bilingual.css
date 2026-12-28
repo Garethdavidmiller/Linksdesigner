@@ -1,0 +1,12 @@
+/* THE BILINGUAL SHEETS (25 Dec 2026), over satin.css and proposal.css, or beside.css: only what a six-line link needs and 26 lines did not. */
+/* the weekend column, which the CEA grid has no need of; everything else about the grid is proposal.css's own */
+.print-grid .wk { font-weight: 600; color: var(--mid); white-space: nowrap; } .print-grid .wk.off { color: var(--good-ink); font-weight: 700; } .print-grid .wk.both { color: var(--cost-ink); font-weight: 700; }
+.print-grid:not(.brief) .shift-cell-btn { height: 2.6em; line-height: 1.12; } .print-grid:not(.brief) th.col-pos { width: 7.4%; } .print-grid:not(.brief) th.col-total { width: 8.6%; } .print-grid:not(.brief) th.col-turns { width: 7.4%; } .print-grid:not(.brief) th.col-we { width: 9.6%; } .print-grid th .col-total-sub { white-space: nowrap; }
+.print-grid.brief { border-collapse: separate; table-layout: fixed; font-variant-numeric: tabular-nums; } .print-grid.brief .shift-cell-btn { height: 2.5em; line-height: 1.08; } .print-grid.brief th.col-total { width: 9%; } .four h2 { margin: calc(6px * var(--k)) 0 calc(3px * var(--k)); }
+.bit { white-space: nowrap; } h2 { white-space: nowrap; } h2 small { white-space: normal; } i.doc { font-style: italic; font-weight: 400; margin: 0; font-size: 1em; }
+.pcaveat, .ptakes { margin-bottom: 0; } .fsrc { margin: .4em 0 0; } .fnone { margin: .4em 0; } .p3sum { margin: .4em 0 .5em; } table.p4shape td .p4nw { white-space: nowrap; }
+.shared .fig b { min-width: calc(74px * var(--k)); }
+table.dutyt td { padding-top: .58em !important; padding-bottom: .58em !important; } table.p4shape td { padding-top: .6em; padding-bottom: .6em; } .p4shape2 p { margin-top: 0; }
+p.why { margin: 7px 0 0; font-size: calc(9.6px * var(--k)); line-height: 1.35; } p.why b { color: var(--navy); }
+.cards.pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; } .cards.pairs .card { display: block; margin: 0; } .cards.pairs .card h3 small { display: inline; margin-left: 6px; } .cards.pairs .card p { margin: 2px 0 0; }
+.five .print-grid.brief .shift-cell-btn { height: 2.12em; line-height: 1; } .five h2 { margin: calc(4px * var(--k)) 0 calc(1px * var(--k)); }
