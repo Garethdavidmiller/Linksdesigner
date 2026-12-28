@@ -12,6 +12,13 @@ found the same way.
 **What an entry says:** the rules, the figures, the tools and the records, each only if it changed. **Always say whether figures from before can still be put beside
 figures from after.** That is the line somebody will need later.
 
+## 1.09 · 28 December 2026: a clearer look for the bilingual sheets
+
+- **Sheets:** all five bilingual proposals and the comparison are reprinted: fuller pages, even rows and boxes, and shorter plain words. Page 5 gives each
+  fatigue check's code without the guidance's category name. The plain tables, the rotas and the CEA sheets are unchanged.
+- **Tools:** the bilingual sheets' separate recount now reads the whole of each shift-time row on page 4, not its first part.
+- **Figures:** none moved. Figures from before can be put beside figures from after.
+
 ## 1.08 · 28 December 2026: the bilingual designs follow the CEA link's aims
 
 - **Aims added, on the owner's word:** the CEA link's, all but the fit to the trains and the numbers on duty (`links/bilingual-6/RULES.md`, G1 to G5). None of the five designs changed.

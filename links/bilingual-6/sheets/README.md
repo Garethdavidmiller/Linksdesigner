@@ -13,7 +13,7 @@ A rota that breaks a rule in `links/bilingual-6/RULES.md` is refused, and the me
 
 1. **Pages, in the main CEA sheet's order:** on one page, against today, the rota, shift times, limits and fatigue checks, can I trust these numbers.
 2. **The rota is the CEA grid.** Its stylesheet draws it. The count of people on duty is left out and the weekend is added.
-3. **Page 2 marks what the CEA page 2 marks:** a limit, the fatigue guidance or a plain gain. Everything else is unshaded. The comparison marks every row that can be better or worse, as the CEA comparison does.
+3. **Page 2 marks what the CEA page 2 marks:** a limit, the fatigue guidance or a plain gain. Everything else is unshaded. The comparison marks every row that can be better or worse, as the CEA comparison does, except starts at 06:20 and at 07:00 or earlier.
 4. **Nothing about demand:** no trains, staffing levels or count of people on duty. Every sheet does say, in one fixed sentence (`PURPOSE`), why the link is still a full one.
 5. **Plain words.** Say what a thing means where it is used. "Up to" is always the worst a cover week could do.
 6. **Pay** is the change from today at the CEA rate, by the CEA sheets' own sum, and is never marked as a gain.

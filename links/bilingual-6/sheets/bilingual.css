@@ -14,3 +14,21 @@ p.why { margin: 7px 0 0; font-size: calc(9.6px * var(--k)); line-height: 1.35; }
 .six .print-grid.brief { border-spacing: 2px; } .six .print-grid.brief .shift-cell-btn { height: 1.75em; white-space: nowrap; } .six .print-grid.brief th { padding-bottom: 0; } .six .print-grid.brief th.col-pos { width: 5%; } .six .print-grid.brief th.col-total { width: 7.2%; } .six .print-grid.brief th.col-we { width: 9.4%; } .six h2 { margin: calc(4px * var(--k)) 0 0; } .six .legend { margin-top: 4px; } .six .notes { margin-top: 4px; }
 .sixup .cards.pairs { gap: 3px 5px; } .sixup .cards.pairs .card { padding-top: 2px; padding-bottom: 2px; } .sixup p.why { margin-top: 4px; } .sixup .notes { margin-top: 5px; }
 .pcard { break-inside: avoid; }   /* page 6: an answer stays with its heading */
+
+/* THREE PASSES OVER THE LOOK (28 Dec 2026). A key or a run of facts is spaced, not dotted, so nothing hangs at a line's end */
+.fact { display: block; } .keys { display: flex; flex-wrap: wrap; gap: .1em 1.6em; } .page .keys { margin: .3em 0; } .mast .keys { margin: 0; } .fact + .fact { margin-top: .3em; }
+.p3sum { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .8em; margin: .4em 0 .7em; font-size: .9em; white-space: nowrap; } .pnext:first-of-type { margin-top: .9em; }
+/* page 2: the plain words have the room to stay on one line, so the rows and their tiles are one height */
+table.pcmp th:nth-child(1) { width: 29.5%; } table.pcmp th:nth-child(2) { width: 14%; } table.pcmp th:nth-child(3) { width: 18.5%; } table.pcmp td.muted { padding-right: 0; } table.pcmp td:first-child { padding-right: .2em; } table.pcmp td, table.pcmp td.num { padding-top: .4em; padding-bottom: .42em; } table.pcmp .fact { white-space: nowrap; margin: 0 -.3em; font-size: .94em; } .ident-strap, .card p { text-wrap: balance; }
+/* page 3: one rule over the averages, not eleven */
+.print-grid tfoot td.pos-num, .print-grid tfoot td.tot-avg { border-top: 0; position: relative; padding-top: .25em; } .print-grid tfoot td::before { content: ''; position: absolute; top: 0; left: -1px; right: -1px; border-top: 1.5px solid var(--navy); }
+/* page 4 */
+table.dutyt tr.grp th:first-child { width: 40%; } .p4note { margin-top: .5em; } table.p4shape th:nth-child(1) { width: 40%; } table.p4shape td .p4nw { display: inline; white-space: nowrap; } table.p4shape td { vertical-align: middle; } table.p4shape th:nth-child(2) { border-bottom: 3px solid var(--now) !important; padding-bottom: calc(.35em - 1.5px) !important; } table.p4shape th:nth-child(3) { border-bottom: 3px solid var(--links) !important; padding-bottom: calc(.35em - 1.5px) !important; }
+/* page 5 */
+.hl-cards { grid-template-columns: repeat(3, 1fr) !important; } table.ff:not(.t) th:nth-child(1) { width: 40%; } table.ff:not(.t) th:nth-child(2) { width: 30%; } table.ff:not(.t) th:nth-child(3) { width: 30%; } .ff-alt { font-size: .86em; } table.ff td.ff-st { padding-top: .45em; padding-bottom: .45em; }
+/* page 6 */
+.pcards { column-gap: 30px; } .pcard { padding-bottom: 1.7em; } .tboxes + h2 { margin-top: calc(14px * var(--k)); }
+/* the comparison: a last card on its own takes the row */
+.cards.pairs .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+/* Inter's tabular figures stretch the hyphen too ("two - day"), so only cells of figures have them */
+table.t td:first-child, table.t td.muted, table.ff td, .p4shape td, .pimport .tt { font-variant-numeric: normal; } .sixup .tile i { left: 5px; } .sixup .fig b { min-width: 0; } .sixup .fig { padding: calc(3px * var(--k)) 8px; }
