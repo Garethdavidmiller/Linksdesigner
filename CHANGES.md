@@ -12,6 +12,12 @@ found the same way.
 **What an entry says:** the rules, the figures, the tools and the records, each only if it changed. **Always say whether figures from before can still be put beside
 figures from after.** That is the line somebody will need later.
 
+## 1.13 · 29 December 2026: the bilingual shortlist at a glance
+
+- **Sheets:** one side of A4 with today's bilingual rota and the three on the shortlist, each with its selling point and its trade-off. No other sheet is reprinted.
+- **Tools:** the bilingual sheet maker prints that page from `links/bilingual-6/sheets/shortlist.json`, and refuses a sentence the figures do not bear out. The separate recount reads it too.
+- **Figures:** none moved. Figures from before can be put beside figures from after.
+
 ## 1.12 · 29 December 2026: the bilingual shortlist
 
 - **Records:** the bilingual shortlist is Option C, Option D and Wildcard 4, on the owner's word. The other six are kept. Nothing is chosen between the three.

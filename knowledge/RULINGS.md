@@ -150,6 +150,8 @@ and push to main the answer was "Yes". Read as both. Option C stays. Nothing is 
 
 **29 Dec, a shortlist:** told that nine is a lot to put in front of colleagues, the owner said "There will be a shortlist. The same as with the ceas". The CEA link's was three designs, shown evenly, A to Z, each
 with its gain and its price, and nothing recommended (section 3 and the 5 and 8 November lines above). The bilingual shortlist is **Option C, Option D and Wildcard 4** ("That set please. Then do a 2 sided comparison sheet please"). The other six are kept.
+Its one-page sheet, "one side of a4 with today's roster and the shortlist one by one, explaining the selling point of each one in a short sentence", has each trade-off beside the selling point, by the standing rule: shown, and
+"Yes, add it and push to main".
 
 ## 7. Once true, now replaced
 

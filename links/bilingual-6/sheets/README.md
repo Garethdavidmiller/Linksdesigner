@@ -1,6 +1,7 @@
 # The bilingual proposal sheets: how to make them, and what is fixed
 
     node links/bilingual-6/sheets/sheets.mjs                 the designs in designs.json
+    node links/bilingual-6/sheets/sheets.mjs links/bilingual-6/sheets/shortlist.json out/shortlist   the shortlist's two sheets
     node links/bilingual-6/sheets/sheets.mjs my-designs.json any other list
 
 Each design gets a six-page PDF and a plain table of its rota. Two to ten designs also get a comparison: two sides, three when there are more than five, or four when there are more than seven, so the rotas stay big enough to read. With two or three designs the comparison names them, at the top and in its file name, as the CEA side-by-side does; to recount that one, give `recount.py` the folder and then their names (`Option-C Option-D Wildcard-4`).
@@ -8,7 +9,7 @@ Each design gets a six-page PDF and a plain table of its rota. Two to ten design
 **The shortlist at a glance** is one side: today's rota and each design's, with its selling point and its trade-off. It is made when two or three designs each have `sell` and `cost` in the list, one short sentence each, with a figure written as `{its name}`. `sellBest` and `costWorst` name the measures the sentences rest on, and nothing prints if another design in the list beats them. Everything lands in `out/`, which git ignores, or in a folder named after the list. **Copy the PDFs and tables to `../satin/` only when the owner says a design may be public;** until then keep the list and the output in `private/`.
 
 **To add a design,** give it an entry in the list: `key`, `name`, `created`, `strap` (one plain line), `brief` (a few words for the comparison) and `rota`
-(six weeks, written as in `links/bilingual-6/tooling/options.json`). Leave `rota` out for a kept design, whose rota is in `options.json`. Write nothing else: every sentence is worked out from the rota. **No two entries may share a `key`**, even in a trial list, or both print the last one.
+(six weeks, written as in `links/bilingual-6/tooling/options.json`). For a kept design the `key` is enough: its rota is in `options.json` and its words in `designs.json`. Write nothing else: every sentence is worked out from the rota. **No two entries may share a `key`**, even in a trial list, or both print the last one.
 A rota that breaks a rule in `links/bilingual-6/RULES.md` is refused, and the message says which rule.
 
 ## What is fixed

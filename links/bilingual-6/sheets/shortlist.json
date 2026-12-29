@@ -1,0 +1,23 @@
+[
+ {
+  "key": "C",
+  "sell": "The most long breaks of the three: about {long} a year of three days or more.",
+  "sellBest": ["long"],
+  "cost": "the biggest changes of start time of the three, about {step} from week to week.",
+  "costWorst": ["step"]
+ },
+ {
+  "key": "D",
+  "sell": "No single rest days, and smaller changes of start time than today.",
+  "sellBest": ["single"],
+  "cost": "the longest runs of early or late weeks: {block} in a row, or {blockWorst} if a cover week falls badly.",
+  "costWorst": ["block"]
+ },
+ {
+  "key": "Z",
+  "sell": "Weekend work is mostly kept together, and full weekends off are never more than {wait} weeks apart.",
+  "sellBest": ["wait"],
+  "cost": "about {both} weekends a year working both days, and no breaks of three days or more.",
+  "costWorst": ["both", "long"]
+ }
+]

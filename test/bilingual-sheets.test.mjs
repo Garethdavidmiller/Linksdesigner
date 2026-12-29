@@ -43,3 +43,8 @@ test('Wildcards 3 and 4: the weekend work is kept together, and the checker refu
 test('Options D and E: no single rest days, for one of Option C’s two breaks of three days or more', () => {
   const y = (k, f) => Math.round(D[k][f]); assert.deepEqual(['C', 'D', 'E'].map(k => [y(k, 'off'), y(k, 'both'), y(k, 'single'), y(k, 'long'), y(k, 'mixed'), Math.round(D[k].step)]), [[17, 9, 9, 17, 0, 232], [17, 9, 0, 9, 0, 123], [17, 9, 0, 9, 9, 237]]);
 });
+
+test('the shortlist is Option C, Option D and Wildcard 4, each with its trade-off beside its selling point', () => {
+  const list = JSON.parse(readFileSync(new URL('sheets/shortlist.json', HERE), 'utf8')); assert.deepEqual(list.map(d => d.key), ['C', 'D', 'Z']);
+  for (const d of list) assert.ok(d.sell && d.cost && d.sellBest.length && d.costWorst.length, d.key);
+});
