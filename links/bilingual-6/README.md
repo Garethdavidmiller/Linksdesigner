@@ -4,6 +4,9 @@
 today's 8. Options A, B and the Wildcard are from 27 November; Option C and Wildcard 2 were added on 28 December, and Wildcards 3 and 4 and Options D and E on 29 December. Nothing is decided. The
 bilingual contract is being phased out (`RULES.md` → Facts), which is why a shorter link is being looked at.
 
+**The shortlist is Option C, Option D and Wildcard 4** (29 December 2026). Their two-sided comparison is
+`satin/bilingual-6_side-by-side_Option-C_Option-D_Wildcard-4.pdf`. The other six are kept.
+
 **Look in `satin/` first:** a six-page proposal for each, the four-sided comparison of all nine beside today's link, and
 each rota as a plain table. The comparison, Options D and E and Wildcards 3 and 4 are dated 29 December 2026, the rest 28 December.
 
@@ -30,7 +33,7 @@ alone: its sentences were written for the old figures.
 
 | | What it is |
 |---|---|
-| `satin/` | **the sheets as they print now**, in Satin 1.1: nine proposals, the comparison and the plain tables |
+| `satin/` | **the sheets as they print now**, in Satin 1.1: nine proposals, the comparison of all nine, the shortlist's, and the plain tables |
 | `sheets/` | the scripts that make them; `sheets/README.md` says how, and what is fixed |
 | `bilingual-6-line-options.pdf` | the November sheet, before Option C: today's link and Options A, B and the wildcard as rosters, then the numbers for one person over a year and each option's gains and costs, on three A4 pages |
 | `RULES.md` | the rules every option keeps, and what each option is for |

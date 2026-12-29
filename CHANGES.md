@@ -12,6 +12,13 @@ found the same way.
 **What an entry says:** the rules, the figures, the tools and the records, each only if it changed. **Always say whether figures from before can still be put beside
 figures from after.** That is the line somebody will need later.
 
+## 1.12 · 29 December 2026: the bilingual shortlist
+
+- **Records:** the bilingual shortlist is Option C, Option D and Wildcard 4, on the owner's word. The other six are kept. Nothing is chosen between the three.
+- **Sheets:** a two-sided comparison of the three beside today's link, laid out as the CEA side-by-side. No other sheet is reprinted.
+- **Tools:** a bilingual comparison of two or three designs names them. The separate recount now reads every box and rota on a comparison as well as its table.
+- **Figures:** none moved. Figures from before can be put beside figures from after.
+
 ## 1.11 · 29 December 2026: Options D and E
 
 - **Designs added, on the owner's word:** Option D (`f662cc8f`) and Option E (`9bf49040`), an eighth and a ninth six-line bilingual link. Both start at 07:00, as Option C does, and have no single
