@@ -11,6 +11,7 @@ export { DAYS, TODAY, TODAY_TIMES, isDuty, isCover, startOf, endOf };
 /** The designs to print: designs.json, or the file named on the command line. A kept option's rota is in options.json, under its key; a new design carries its own `rota` here until it is kept. */
 const KEPT = JSON.parse(readFileSync(new URL('links/bilingual-6/tooling/options.json', ROOT), 'utf8'));
 export const DESIGNS = JSON.parse(readFileSync(process.argv[2]?.endsWith('.json') ? process.argv[2] : new URL('./designs.json', import.meta.url), 'utf8')).map(d => ({ ...d, rota: d.rota ?? KEPT[d.key] }));
+if (new Set(DESIGNS.map(d => d.key)).size !== DESIGNS.length) throw new Error('two designs share a key: both would print the last one');
 export const OPTIONS = Object.fromEntries(DESIGNS.map(d => [d.key, d.rota]));
 export const hm = m => `${Math.floor(Math.round(m) / 60)}h ${String(Math.round(m) % 60).padStart(2, '0')}m`;
 const asRota = l => Object.fromEntries(l.map((w, i) => [String(i + 1), Object.fromEntries(DAYS.map(d => [d, w[d] === 'OFF' ? 'RD' : w[d]]))]));

@@ -41,7 +41,7 @@ three late weeks in a row. The sheet says so.
 | `links/cea-26/` | the new CEA link: settings, rules, 18 designs, sheets, decks |
 | `links/cea-26/satin/` | **every design as it prints now**, in Satin 1.1: look here first. The papers people were handed are in `designs/`, `pdf/` and `presentations/`, in their old look |
 | `links/cea-26/film/` | the two-minute film of Balanced V6 beside today's link, and its credit |
-| `links/bilingual-6/` | a six-line bilingual link: five discussion drafts, Options A, B and C and two Wildcards, with their sheets. Nothing decided |
+| `links/bilingual-6/` | a six-line bilingual link: seven discussion drafts, Options A, B and C and four Wildcards, with their sheets. Nothing decided |
 | `links/_example-28/` | settings for a 28-line link, to copy |
 | `today/` | the rotas worked now, copied from the app. **Check `asOf`** |
 | `knowledge/` | what is known, in short pages |

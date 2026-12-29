@@ -33,5 +33,19 @@
   "created": "28 December 2026",
   "strap": "Starts at 06:20, when the station opens, and 9-hour Sundays, as in the Wildcard, but no single rest days",
   "brief": "Earlier starts, no single rest days"
+ },
+ {
+  "key": "Y",
+  "name": "Wildcard 3",
+  "created": "29 December 2026",
+  "strap": "06:20 starts and 9-hour Sundays, with the weekend work kept together and no single rest days",
+  "brief": "Weekends together, no single rest days"
+ },
+ {
+  "key": "Z",
+  "name": "Wildcard 4",
+  "created": "29 December 2026",
+  "strap": "06:20 starts and 9-hour Sundays, with the weekend work kept together and small changes of start time",
+  "brief": "Weekends together, small time changes"
  }
 ]

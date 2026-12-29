@@ -32,3 +32,5 @@ table.dutyt tr.grp th:first-child { width: 40%; } .p4note { margin-top: .5em; } 
 .cards.pairs .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 /* Inter's tabular figures stretch the hyphen too ("two - day"), so only cells of figures have them */
 table.t td:first-child, table.t td.muted, table.ff td, .p4shape td, .pimport .tt { font-variant-numeric: normal; } .sixup .tile i { left: 5px; } .sixup .fig b { min-width: 0; } .sixup .fig { padding: calc(3px * var(--k)) 8px; }
+/* more than five designs: narrower tiles, the type no smaller; what sets each apart goes under the last rotas */
+.eightup .tile { padding-left: 11px; padding-right: 1px; } .eightup .tile i { left: 2px; font-size: .85em; } .eightup table.t td.v { padding-left: 1px; padding-right: 1px; } .eightup table.t th { white-space: nowrap; } .apart .cards.pairs { gap: 4px 5px; } .apart .legend { margin-bottom: 6px; }

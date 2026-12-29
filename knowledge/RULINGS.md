@@ -142,6 +142,9 @@ So the name now belongs to `ad738799`, with 1 Sunday in 3 of 9 hours, and the dr
 fit. We need to do a different form of x amount of annual leave days off to get 28 days off as there are only 6 weeks on the roster." So the CEA aims stand for a bilingual design, and
 leave is measured as the days it takes to get 28 days off in a row. As numbers: `links/bilingual-6/RULES.md`, G1 to G5.
 
+**29 Dec, Wildcards 3 and 4:** "Try and make a version of wildcard 2 but with the weekend work together. Check every possibility". Two were shown, and the answer was "Keep both, add them and
+push to main". Nothing is chosen between any of the seven.
+
 ## 7. Once true, now replaced
 
 The history states each of these plainly. None is true now.

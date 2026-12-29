@@ -1,11 +1,11 @@
 # Links — a shorter bilingual link
 
-**Where it stands (28 December 2026).** Five discussion drafts: ways to work the bilingual link in 6 lines instead of
-today's 8. Options A, B and the Wildcard are from 27 November; Option C and Wildcard 2 were added on 28 December. Nothing is decided. The
+**Where it stands (29 December 2026).** Seven discussion drafts: ways to work the bilingual link in 6 lines instead of
+today's 8. Options A, B and the Wildcard are from 27 November; Option C and Wildcard 2 were added on 28 December, and Wildcards 3 and 4 on 29 December. Nothing is decided. The
 bilingual contract is being phased out (`RULES.md` → Facts), which is why a shorter link is being looked at.
 
-**Look in `satin/` first:** a six-page proposal for each, the two-sided comparison of all five beside today's link, and
-each rota as a plain table. Dated 28 December 2026.
+**Look in `satin/` first:** a six-page proposal for each, the three-sided comparison of all seven beside today's link, and
+each rota as a plain table. The comparison and Wildcards 3 and 4 are dated 29 December 2026, the rest 28 December.
 
 | | Fingerprint |
 |---|---|
@@ -14,6 +14,8 @@ each rota as a plain table. Dated 28 December 2026.
 | Option C | `26278662`. An earlier draft, `ad1f09cc`, had this name for part of a day and no 07:00 start: go by the fingerprint |
 | Wildcard | `07b5fecd` |
 | Wildcard 2 | `ad738799`. An earlier draft, `73dfbc19`, had this name for part of a day and 1 Sunday in 2: go by the fingerprint |
+| Wildcard 3 | `b516485e` |
+| Wildcard 4 | `f54d6baf` |
 
 **Patterns only.** Never a colleague's name beside a line or a shift. The sheets name the person to ask, as the CEA sheets do.
 
@@ -26,11 +28,11 @@ alone: its sentences were written for the old figures.
 
 | | What it is |
 |---|---|
-| `satin/` | **the sheets as they print now**, in Satin 1.1: five proposals, the comparison and the plain tables |
+| `satin/` | **the sheets as they print now**, in Satin 1.1: seven proposals, the comparison and the plain tables |
 | `sheets/` | the scripts that make them; `sheets/README.md` says how, and what is fixed |
 | `bilingual-6-line-options.pdf` | the November sheet, before Option C: today's link and Options A, B and the wildcard as rosters, then the numbers for one person over a year and each option's gains and costs, on three A4 pages |
 | `RULES.md` | the rules every option keeps, and what each option is for |
-| `tooling/options.json` | all five options' rosters, line by line — the one source every sheet is built from |
+| `tooling/options.json` | all seven options' rosters, line by line — the one source every sheet is built from |
 | `tooling/rules.mjs` | the rules and measures as arithmetic, shared by the three scripts below |
 | `tooling/check.mjs` | checks every option against every rule, prints the numbers, and fails on a breach |
 | `tooling/search.mjs` | looks for options inside the rules |
@@ -41,7 +43,7 @@ quoting a comparison (`today/README.md`).
 
 ## Changing an option
 
-**All five have been printed, so a changed rota is a new design with a new name** (`test/bilingual-sheets.test.mjs` holds their
+**All seven have been printed, so a changed rota is a new design with a new name** (`test/bilingual-sheets.test.mjs` holds their
 fingerprints). To print a new one, see `sheets/README.md`. The steps below are how the November sheet was made.
 
 1. Edit its rows in `tooling/options.json`. **Change Option B and the wildcard together**: the wildcard must stay Option B

@@ -75,7 +75,7 @@ def calc(R):
     for v in dawn+dawn: r=r+1 if v else 0; b=max(b,r)
     f['dawn']=(sum(dawn),b)
     return f
-names=['Option-A','Option-B','Option-C','Wildcard','Wildcard-2']; T=calc(TODAY); X={n:calc(load(n)) for n in names}; up=lambda p:str(p[0]) if p[0]==p[1] else f'{p[0]} (up to {p[1]})'
+names=['Option-A','Option-B','Option-C','Wildcard','Wildcard-2','Wildcard-3','Wildcard-4']; T=calc(TODAY); X={n:calc(load(n)) for n in names}; up=lambda p:str(p[0]) if p[0]==p[1] else f'{p[0]} (up to {p[1]})'
 def pay(f,o):
     s=.25*(f['sh']-T['sh'])*21.49; u=1.5*(f['uh']-T['uh'])*21.49; n=50 if o else 10; v=rnd((s+(u if o else 0))/n)*n; return f'£{v:,} more'
 bad=0; tot=0
@@ -84,6 +84,10 @@ def row(t,label,*want):
     global bad,tot
     hits=[re.sub(r'[✓▲●⚠]',' ',l) for l in t.split('\n') if l.strip().startswith(label)]; tot+=1
     ok=any(re.sub(r'\s+',' ',h.strip()[len(label):]).strip().startswith(' '.join(want)) for h in hits)
+    if not hits:   # a label over two lines: its figures are on one of them, or on a line of their own between, and must be all the figures there
+        L=t.split('\n'); at=[i for i,l in enumerate(L) if len(l.strip())>12 and label.startswith(re.split(r'\s{2,}',l.strip())[0])]
+        hits=[re.sub(r'[✓▲●⚠]',' ',l) for i in at[:1] for l in L[max(0,i-1):i+3]]; norm=lambda x:re.sub(r'\s+',' ',x).strip()
+        ok=any(norm(h)==norm(' '.join(want)) or any(norm(h)==norm(label[a:b]+' '+' '.join(want)) for a in (0,) for b in range(8,len(label))) or any(norm(h)==norm(label[a:]+' '+' '.join(want)) for a in range(8,len(label))) for h in hits)
     if not ok: bad+=1; print('   DIFFERS',label,'| counted:',*want,'| printed:',[re.sub(r'\s+',' ',h.strip())[:110] for h in hits][:2])
 span=lambda a:f'{hm(min(a))}–{hm(max(a))}'
 for n in names:
@@ -112,8 +116,9 @@ for n in names:
     for w in (f"{f['breaks'][0]} of {f['breaks'][1]}",f"{T['breaks'][0]} of {T['breaks'][1]}",f"{f['sunw'][0]} of {f['sunw'][1]}"):
         tot+=1
         if w not in t4: bad+=1; print('   DIFFERS page 4 shape',w)
+short=lambda p:'+'+p[:-5] if len(names)>5 else p   # with more than five designs a cell reads +£1,750 and 17 × 9h
 t=txt('side-by-side','-layout','-l','1'); print('side by side'); ALL=[T]+[X[n] for n in names]
-for lab,fn in [('Full weekends off, a year',lambda g:none(g['off'])),('Longest wait between full weekends, in weeks',lambda g:str(g['wait'] or '—')),('Weekends working both days, a year',lambda g:none(g['both'])),('Weekends working one day, a year',lambda g:none(g['one'])),('Leave for 28 days off in a row, at best',lambda g:f"{g['leave'][0]} days"),('Breaks of three days or more, a year',lambda g:none(g['long'])),('Single rest days, a year',lambda g:none(g['single'])),('Shortest rest between shifts',lambda g:hm(g['rest'])),('Finishes at 23:00 or later, a year',lambda g:none(g['late'])),('Starts at 06:20, a year',lambda g:none(g['open'])),('Longest shift, any day',lambda g:hm(g['longest'])),('Shifts over 8h 30m, Mon–Sat, a year',lambda g:none(g['over'])),('Weeks on one shift time, a year',lambda g:none(g['oneTime'])),('Weeks mixing earlies and lates, a year',lambda g:none(g['mixed'])),('Weeks of earlies, or of lates, in a row',lambda g:up(g['blk'])),('Change of start time, week to week',lambda g:hm(g['step'])),('New shift times to learn',lambda g:none(len(g['times']-T['times']))),('Most days in a row',lambda g:str(g['run'][1])),('Most hours in any seven days',lambda g:hm(g['s7'][1])),('Most shifts without a two-day break',lambda g:str(g['ff11'][1])),('Most starts before 07:00 in a row',lambda g:none(g['dawn'][1])),('Sundays worked, a year',lambda g:f"{g['sun']} × {min(g['sunlen'])} hours"),('Your pay, about, with your Sundays',lambda g:'—' if g is T else pay(g,1)),('Your pay, about, with no overtime',lambda g:'—' if g is T else pay(g,0))]: row(t,lab,*map(fn,ALL))
+for lab,fn in [('Full weekends off, a year',lambda g:none(g['off'])),('Longest wait between full weekends, in weeks',lambda g:str(g['wait'] or '—')),('Weekends working both days, a year',lambda g:none(g['both'])),('Weekends working one day, a year',lambda g:none(g['one'])),('Leave for 28 days off in a row, at best',lambda g:f"{g['leave'][0]} days"),('Breaks of three days or more, a year',lambda g:none(g['long'])),('Single rest days, a year',lambda g:none(g['single'])),('Shortest rest between shifts',lambda g:hm(g['rest'])),('Finishes at 23:00 or later, a year',lambda g:none(g['late'])),('Starts at 06:20, a year',lambda g:none(g['open'])),('Longest shift, any day',lambda g:hm(g['longest'])),('Shifts over 8h 30m, Mon–Sat, a year',lambda g:none(g['over'])),('Weeks on one shift time, a year',lambda g:none(g['oneTime'])),('Weeks mixing earlies and lates, a year',lambda g:none(g['mixed'])),('Weeks of earlies, or of lates, in a row',lambda g:up(g['blk'])),('Change of start time, week to week',lambda g:hm(g['step'])),('New shift times to learn',lambda g:none(len(g['times']-T['times']))),('Most days in a row',lambda g:str(g['run'][1])),('Most hours in any seven days',lambda g:hm(g['s7'][1])),('Most shifts without a two-day break',lambda g:str(g['ff11'][1])),('Most starts before 07:00 in a row',lambda g:none(g['dawn'][1])),('Sundays worked, a year',lambda g:f"{g['sun']} × {min(g['sunlen'])}{'h' if len(names)>5 else ' hours'}"),('Your pay, about, with your Sundays',lambda g:'—' if g is T else short(pay(g,1))),('Your pay, about, with no overtime',lambda g:'—' if g is T else short(pay(g,0)))]: row(t,lab,*map(fn,ALL))
 tot+=1; flat=re.sub(r'\s+',' ',t); av={g['leave'][1] for g in ALL[1:]}
 if len(av)!=1 or f'{av.copy().pop()} days' not in flat: bad+=1; print('   DIFFERS leave on average',av)
 print(f'{tot} printed figures or rows checked, {bad} differ')

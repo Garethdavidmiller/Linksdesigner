@@ -23,7 +23,7 @@ rule there names its number here. The station's hours and the fatigue assessment
 | R1 | **4 days and 35 hours, Monday to Saturday, on every line.** Not an average: every week. The owner's view is that losing this would be the biggest reason to reject anything new. A Sunday is rest-day working on top. |
 | R2 | **6 lines: 5 with fixed duties and 1 cover week.** A cover week is four contracted duties, Monday to Saturday, placed by the roster clerk; its Sunday can be worked as overtime, and every worst case counts it as worked. |
 | R3 | **The quarter-hour rule.** Every duty starts and finishes on :00, :15, :30 or :45, unless it opens the station (06:20, or 07:15 on a Sunday) or closes it (23:55, or 23:25 on a Sunday). A duty that opens or closes keeps the station's own times at both ends, as the CEAs' 06:20–14:20 does. |
-| R4 | **Duty times.** A duty starts at 07:00 or later (the wildcards' openings at 06:20, W1 and X1). A weekday duty finishes by 23:30: bilingual duties do not close on a weekday. Saturday may close, at 23:55. A Sunday duty is 8 to 9 hours (`../cea-26/RULES.md`, S8) and finishes by the 23:25 close. |
+| R4 | **Duty times.** A duty starts at 07:00 or later (the wildcards' openings at 06:20, W1, X1 and Y2). A weekday duty finishes by 23:30: bilingual duties do not close on a weekday. Saturday may close, at 23:55. A Sunday duty is 8 to 9 hours (`../cea-26/RULES.md`, S8) and finishes by the 23:25 close. |
 | R5 | **Weekends.** Each person works 1 Saturday in 2, as today, and 1 Sunday in 3: two bilingual colleagues on every Sunday, as today, one early and one late. With 6 people that is more Sundays each than today's 1 in 4, and the owner chose it over 1 in 6. |
 | R6 | **Fatigue.** No fatigue risk factor present in the app's assessment (`link-designer-fatigue.js`, the CEA link's). At least 12 hours between duties, and no more than 13 days worked in a row in the worst case. |
 | R7 | **Cover through the day.** Every day from Monday to Saturday has an early and a bilingual colleague until at least 23:30, as today. Monday to Friday each has 3 or 4 on, not counting cover. |
@@ -46,7 +46,7 @@ The CEA link's hard limits are in R1 and R6 already, its Sunday length in R4, an
 on one shift time, few shift times, no long run of one kind of week, shorter earlies. **A 06:20 start is neither a gain nor a cost on a sheet**, and a small gain in a league, as there.
 Its numbers on duty, its ticket office and its fit to the trains do not apply: bilingual colleagues are extra to that link.
 
-**Option C is the only one of the five that meets all of G1 to G5.** Option A misses G1 and G4; Option B and the Wildcard miss G3; Wildcard 2 misses G2, by one day.
+**Option C, Wildcard 3 and Wildcard 4 meet all of G1 to G5.** Option A misses G1 and G4; Option B and the Wildcard miss G3; Wildcard 2 misses G2, by one day.
 
 ## What each option is for
 
@@ -62,6 +62,9 @@ Its numbers on duty, its ticket office and its fit to the trains do not apply: b
 | X1 | **Wildcard 2 has one 06:20 start every day, Monday to Saturday, in place of the 07:00 start** (R8). |
 | X2 | **As the incentive for the earlier starts, each Sunday is 9 hours**, as in the Wildcard (W2). It has 1 Sunday in 3 (R5): its first draft had 1 in 2, which the owner found too many. |
 | X3 | **It is held to every other rule here.** It is not made from Option B, so W1 to W3 do not apply to it. |
+| Y1 | **Wildcards 3 and 4 keep the weekend work together**: two weekends in six weeks worked both days, as in the Wildcard, where Wildcard 2 has one (owner, 29 December 2026: "Try and make a version of wildcard 2 but with the weekend work together"). |
+| Y2 | **They keep Wildcard 2's one 06:20 start every day and its 9-hour Sundays** (X1, X2), and every other rule here. |
+| Y3 | **They differ in what they give up.** Wildcard 3 has no single rest days, but start times move further from week to week. Wildcard 4 keeps those changes small, for one single rest day in six weeks and no break of three days. |
 
 ## What the numbers count
 
@@ -92,6 +95,13 @@ start a day, no more shifts over 8h 30m than today and, by group, no more than f
 over 8h 30m of those with no shift over 9h 00m, the fewest late finishes and at least 14h 20m of rest, and then the smallest change of start time. What it gives up is
 weeks on one shift time: it has none. Other patterns were not measured in full, so a slightly better one may exist. **Its first draft, `73dfbc19`, with three
 Sundays in six weeks, had this name for part of a day**: the owner had it written over.
+
+**Wildcards 3 and 4 (29 December 2026)** came from a fuller search, in three steps. First, every pattern of days on and off that keeps the rules and the weekend
+work together: 5,363. Two of them have no single rest day and 24 have one. Second, every way of making each shift on those 26 an early or a late, about 3.1 million; those that
+another beat were dropped, and 178 layouts could take shift times. Third, the times, from 8 to 9 hours: on the 14 layouts with no single rest day, every set of up to five different
+Monday-to-Saturday times, and of six where each is 8h 30m, 8h 45m or 9h; on the other 164, every set of up to five of those three lengths. All with at least 14 hours of rest, no more shifts over
+8h 30m than today, and Sundays at 08:00–17:00 and 14:25–23:25. That left 156 rotas with no single rest day and 772 with one, of which these two were shown to the owner, who kept both.
+**Not tried:** patterns with two or more single rest days, or more shift times than that. The scripts are not kept here; the owner has them.
 
 **Tried and set aside (27 November 2026):** both of Option B's working weekends in the daytime (`search.mjs B-daytime`).
 It keeps every rule but R5's late Sunday, and leaves nobody bilingual after 16:00 on a Sunday and one colleague on each
