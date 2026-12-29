@@ -144,4 +144,17 @@ seen=[x for x in re.findall(r'\d\d:\d\d',re.sub(r'at \d\d:\d\d|\d\d:\d\d or','',
 if sorted(seen)!=sorted(starts+ends): bad+=1; print('   DIFFERS the rotas: the times printed are not the times in the tables')
 sp=len(re.findall(r'\bSP\b',back)); rd=len(re.findall(r'\bRD\b',back))
 if (sp,rd)!=(sum(v=='SP' for w in want for v in w),sum(v=='RD' for w in want for v in w)): bad+=1; print('   DIFFERS the rotas: cover or rest days',sp,rd)
+if Path(f'{O}/bilingual-6_at-a-glance.pdf').exists() and len(names)<4:   # the shortlist on one side: its rotas, and every figure in its sentences
+    g=re.sub(r'\s+',' ',txt('at-a-glance')); q=re.findall(r'\d\d:\d\d–\d\d:\d\d|\bRD\b|\bSP\b',txt('at-a-glance')); tot+=1
+    if sorted(q)!=sorted([v.replace('-','–') for w in want for v in w]): bad+=1; print('   DIFFERS at a glance: the rotas')
+    P=[X[n] for n in names]; one=lambda k:{str(p[k]) for p in P}; say=[f"{T['leave'][0]} days’ leave can give 28 days off",f"about {'/'.join(one('off'))} full weekends off (today {none(T['off'])}) and {'/'.join(one('sun'))} Sundays (today {T['sun']})"]
+    for n,p in zip(names,P):
+        low=lambda k:p[k]==min(o[k] for o in P); top=lambda k:p[k]==max(o[k] for o in P); say+=[f"Earliest start {min(v for v in p['times'])[:5]}, Sundays {min(p['sunlen'])} hours"]
+        if n=='Option-C': say+=[f"about {p['long']} a year of three days or more"]*top('long')+[f"about {hm(p['step'])} from week to week"]*top('step')
+        if n=='Option-D': say+=['No single rest days, and smaller changes of start time than today']*(p['single']==0 and p['step']<T['step'])+[f"{p['blk'][0]} in a row, or {p['blk'][1]} if a cover week falls badly"]*top('blk')
+        if n=='Wildcard-4': say+=[f"never more than {p['wait']} weeks apart"]*low('wait')+[f"about {p['both']} weekends a year working both days, and no breaks of three days or more"]*(top('both') and p['long']==0)
+    if T['leave'][0]>=min(p['leave'][0] for p in P) or T['off'] or len(say)!=11: bad+=1; print('   DIFFERS at a glance: a sentence is not true')
+    for w in say:
+        tot+=1
+        if w not in g: bad+=1; print('   DIFFERS at a glance lacks:',w)
 print(f'{tot} printed figures or rows checked, {bad} differ')

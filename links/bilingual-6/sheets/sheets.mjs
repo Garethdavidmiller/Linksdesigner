@@ -215,7 +215,21 @@ ${X.length > 5 ? '' : APART}
   return html('The bilingual options, side by side', link('styles/beside.css', SHEETS) + link(`./${process.argv[3] ?? 'out'}/grid.css`) + link('./bilingual.css'), s1 + backs.join(''));
 }
 
+// ---------------------------------------------------------------- the shortlist at a glance: one side, today's rota and each design's, with its selling point and its trade-off (owner, 29 Dec 2026)
+/** The sentences are in the list of designs, `sell` and `cost`, with a figure as {its name}. `sellBest` and `costWorst` name the measures they rest on: if another design here beats it on one, or is worse, nothing prints. */
+function glance() {
+  const X = DESIGNS.map(d => D[d.key]), fill = (s, x) => s.replace(/\{(\w+)\}/g, (_, k) => { if (x[k] === undefined || x[k] === null) throw new Error(`${x.name}: no figure called ${k}`); return k === 'step' ? hm(x[k]) : r(x[k]); });
+  for (const d of DESIGNS) { const x = D[d.key]; for (const [ks, w] of [[d.sellBest, 'better'], [d.costWorst, 'worse']]) for (const k of ks) if (X.some(o => o !== x && against(MS[k], x, o, T) === w)) throw new Error(`${d.name}: its sentence says it is the ${w === 'better' ? 'best' : 'worst'} here on “${MS[k].label}”, and it is not`);
+    if (/smaller changes of start time than today/.test(d.sell) && verdict(MS.step, x) !== 'better' || /No single rest days/.test(d.sell) && x.single || /no breaks of three days/.test(d.cost) && x.long) throw new Error(`${d.name}: its sentence is not true`); }
+  if (!X.every(x => T.leave.fewest < x.leave.fewest && x.off && r(x.off) === r(X[0].off) && r(x.sun) === r(X[0].sun)) || T.off) throw new Error('what the page says of today’s link, or of all the designs, is not true');
+  const block = (x, name, sell, cost) => `<h2><span class="nm">${name}</span> <span class="sell">${sell}</span></h2><p class="cost"><span><b>The trade-off:</b> ${cost}</span><span>Earliest start ${String(Math.floor(x.first / 60)).padStart(2, '0')}:${String(x.first % 60).padStart(2, '0')}, Sundays ${x.sunLen / 60} hours</span></p>${roster(x, true, true)}`;
+  return html('The bilingual shortlist at a glance', link('styles/beside.css', SHEETS) + link(`./${process.argv[3] ?? 'out'}/grid.css`) + link('./bilingual.css'), page('Marylebone Roster · Bilingual link', 'The shortlist at a glance', `Today’s bilingual link and ${word(X.length)} shorter ones. This is a discussion draft: nothing is decided`, `
+<p class="allsame"><b>All ${word(X.length)} new links</b> have ${X[0].L} lines (today ${T.L}), ${X[0].days[0]} days and ${hm(X[0].hours[0] * 60).replace(' 00m', '')} every week, and a year of about ${r(X[0].off)} full weekends off (today none) and ${r(X[0].sun)} Sundays (today ${r(T.sun)}).</p>
+${block(T, 'Today', `Long leave goes furthest: ${T.leave.fewest} days’ leave can give 28 days off in a row.`, 'no full weekend off is certain, and the hours change from week to week.')}${X.map((x, i) => block(x, x.name, fill(DESIGNS[i].sell, x), fill(DESIGNS[i].cost, x))).join('')}${legend(true)}
+<div class="notes"><p>You work one line a week, then move down to the next. After the last line you go back to line 1. Yearly figures are averages, and leave cover weeks out.</p><p>Every figure, better and worse, is on the side-by-side sheet. <b>Questions or worries:</b> speak to ${CONTACT}.</p></div>`, ['At a glance', X.map(x => `<span class="bit">${x.name} ${x.fingerprint}</span>`).join(' · ')], { right: `Prepared ${DATE}`, cls: 'four glance' }));
+}
+
 const b = await browser(); try {
-  await Promise.all([...DESIGNS.map(d => [d.name.replace(/ /g, '-'), () => proposal(D[d.key]), {}]), ...(DESIGNS.length > 1 && DESIGNS.length < 11 ? [[SIDE, comparison, { most: 1.12, least: .84, clear: 6 }]] : [])].map(async ([n, f, o]) => {
+  await Promise.all([...DESIGNS.map(d => [d.name.replace(/ /g, '-'), () => proposal(D[d.key]), {}]), ...(DESIGNS.length > 1 && DESIGNS.length < 11 ? [[SIDE, comparison, { most: 1.12, least: .84, clear: 6 }]] : []), ...(DESIGNS.length > 1 && DESIGNS.length < 4 && DESIGNS.every(d => d.sell) ? [['at-a-glance', glance, { most: 1.12, least: .84, clear: 6 }]] : [])].map(async ([n, f, o]) => {
     const file = join(OUT, `bilingual-6_${n}.html`); writeFileSync(file, f()); const pg = await b.newPage(); await pg.goto(`file://${file}`); const k = await fitPages(pg, n, o); await pg.pdf({ path: file.replace('.html', '.pdf'), format: 'A4', printBackground: true, preferCSSPageSize: true }); console.log(`${n}: ${k.map(x => `${r(x * 100)}%`).join(' ')}`); }));
 } finally { await b.close(); }
