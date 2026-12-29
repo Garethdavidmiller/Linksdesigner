@@ -7,9 +7,9 @@ import { DESIGNS, D, T, DAYS, isDuty } from '../links/bilingual-6/sheets/facts.m
 import { aims, breaches } from '../links/bilingual-6/tooling/rules.mjs';
 
 const HERE = new URL('../links/bilingual-6/', import.meta.url), kept = JSON.parse(readFileSync(new URL('tooling/options.json', HERE), 'utf8'));
-const PRINTS = { A: '199eb106', B: '8646bcf4', C: '26278662', W: '07b5fecd', X: 'ad738799', Y: 'b516485e', Z: 'f54d6baf' };   // on printouts people hold: a changed rota is a new design with a new name
+const PRINTS = { A: '199eb106', B: '8646bcf4', C: '26278662', D: 'f662cc8f', E: '9bf49040', W: '07b5fecd', X: 'ad738799', Y: 'b516485e', Z: 'f54d6baf' };   // on printouts people hold: a changed rota is a new design with a new name
 
-test('the seven bilingual designs are the ones that were printed, by fingerprint', () => {
+test('the nine bilingual designs are the ones that were printed, by fingerprint', () => {
   assert.deepEqual(Object.fromEntries(DESIGNS.map(d => [d.key, D[d.key].fingerprint])), PRINTS);
   assert.deepEqual(Object.keys(kept).sort(), Object.keys(PRINTS).sort());
 });
@@ -27,15 +27,19 @@ test('Option C: 17 full weekends off a year, and the weekend after its cover wee
 });
 
 test('leave for 28 days off in a row: today 12, and 14 is the fewest on six lines', () => {
-  assert.deepEqual(Object.fromEntries(Object.entries({ T, ...D }).map(([k, x]) => [k, [x.leave.fewest, x.leave.most]])), { T: [12, 20], A: [14, 18], B: [14, 18], C: [14, 18], W: [14, 18], X: [15, 18], Y: [14, 18], Z: [14, 18] });
+  assert.deepEqual(Object.fromEntries(Object.entries({ T, ...D }).map(([k, x]) => [k, [x.leave.fewest, x.leave.most]])), { T: [12, 20], A: [14, 18], B: [14, 18], C: [14, 18], D: [14, 18], E: [14, 18], W: [14, 18], X: [15, 18], Y: [14, 18], Z: [14, 18] });
 });
 
-test('the CEA link’s aims: Option C and Wildcards 3 and 4 meet them all, and each other design misses what RULES.md says', () => {
-  assert.deepEqual(Object.fromEntries(Object.entries(kept).map(([k, l]) => [k, aims(l).filter(a => !a.ok).map(a => a.id).join()])), { A: 'G1,G4', B: 'G3', C: '', W: 'G3', X: 'G2', Y: '', Z: '' });
+test('the CEA link’s aims: Options C, D and E and Wildcards 3 and 4 meet them all, and each other design misses what RULES.md says', () => {
+  assert.deepEqual(Object.fromEntries(Object.entries(kept).map(([k, l]) => [k, aims(l).filter(a => !a.ok).map(a => a.id).join()])), { A: 'G1,G4', B: 'G3', C: '', D: '', E: '', W: 'G3', X: 'G2', Y: '', Z: '' });
 });
 
 test('Wildcards 3 and 4: the weekend work is kept together, and the checker refuses one that splits it', () => {
   const y = (k, f) => Math.round(D[k][f]); for (const k of ['Y', 'Z']) assert.deepEqual([y(k, 'off'), y(k, 'both'), y(k, 'one')], [17, 17, 9], k);
   assert.deepEqual([y('Y', 'long'), y('Y', 'single'), y('Z', 'long'), y('Z', 'single')], [9, 0, 0, 9]);
   for (const k of ['Y', 'Z']) assert.ok(breaches(kept.X, k).some(b => b.includes('(Y1)')), 'Wildcard 2 splits its weekends');
+});
+
+test('Options D and E: no single rest days, for one of Option C’s two breaks of three days or more', () => {
+  const y = (k, f) => Math.round(D[k][f]); assert.deepEqual(['C', 'D', 'E'].map(k => [y(k, 'off'), y(k, 'both'), y(k, 'single'), y(k, 'long'), y(k, 'mixed'), Math.round(D[k].step)]), [[17, 9, 9, 17, 0, 232], [17, 9, 0, 9, 0, 123], [17, 9, 0, 9, 9, 237]]);
 });

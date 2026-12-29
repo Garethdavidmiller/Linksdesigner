@@ -21,6 +21,20 @@
   "brief": "Free weekends, fewer single rest days"
  },
  {
+  "key": "D",
+  "name": "Option D",
+  "created": "29 December 2026",
+  "strap": "More weekends completely free, no single rest days and small changes of start time",
+  "brief": "No single rest days, small time changes"
+ },
+ {
+  "key": "E",
+  "name": "Option E",
+  "created": "29 December 2026",
+  "strap": "More weekends completely free, no single rest days and shorter runs of early or late weeks",
+  "brief": "No single rest days, shorter runs"
+ },
+ {
   "key": "W",
   "name": "Wildcard",
   "created": "27 November 2026",

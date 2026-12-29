@@ -12,6 +12,15 @@ found the same way.
 **What an entry says:** the rules, the figures, the tools and the records, each only if it changed. **Always say whether figures from before can still be put beside
 figures from after.** That is the line somebody will need later.
 
+## 1.11 · 29 December 2026: Options D and E
+
+- **Designs added, on the owner's word:** Option D (`f662cc8f`) and Option E (`9bf49040`), an eighth and a ninth six-line bilingual link. Both start at 07:00, as Option C does, and have no single
+  rest days. The other seven are unchanged. Discussion drafts: nothing is decided.
+- **Rules:** none changed. `links/bilingual-6/RULES.md`, D1 and D2, says what the two are for.
+- **Sheets:** a proposal and a plain table for each, and the comparison, now of all nine on four sides. The other seven proposals are not reprinted.
+- **Tools:** the bilingual sheet maker compares up to ten designs.
+- **Figures:** none moved. Figures from before can be put beside figures from after.
+
 ## 1.10 · 29 December 2026: Wildcards 3 and 4
 
 - **Designs added, on the owner's word:** Wildcard 3 (`b516485e`) and Wildcard 4 (`f54d6baf`), a sixth and a seventh six-line bilingual link. Both are Wildcard 2 with the weekend work kept

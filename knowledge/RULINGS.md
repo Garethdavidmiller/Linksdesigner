@@ -143,7 +143,10 @@ fit. We need to do a different form of x amount of annual leave days off to get 
 leave is measured as the days it takes to get 28 days off in a row. As numbers: `links/bilingual-6/RULES.md`, G1 to G5.
 
 **29 Dec, Wildcards 3 and 4:** "Try and make a version of wildcard 2 but with the weekend work together. Check every possibility". Two were shown, and the answer was "Keep both, add them and
-push to main". Nothing is chosen between any of the seven.
+push to main". Nothing was chosen between the seven.
+
+**29 Dec, Options D and E:** "Can you improve on option c based on what you know now? Try every option". Two were shown, neither better than Option C on every count, and to the question whether to add "Option D, Option E or both"
+and push to main the answer was "Yes". Read as both. Option C stays. Nothing is chosen between any of the nine.
 
 ## 7. Once true, now replaced
 

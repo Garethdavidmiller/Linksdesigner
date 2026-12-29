@@ -46,7 +46,7 @@ The CEA link's hard limits are in R1 and R6 already, its Sunday length in R4, an
 on one shift time, few shift times, no long run of one kind of week, shorter earlies. **A 06:20 start is neither a gain nor a cost on a sheet**, and a small gain in a league, as there.
 Its numbers on duty, its ticket office and its fit to the trains do not apply: bilingual colleagues are extra to that link.
 
-**Option C, Wildcard 3 and Wildcard 4 meet all of G1 to G5.** Option A misses G1 and G4; Option B and the Wildcard miss G3; Wildcard 2 misses G2, by one day.
+**Options C, D and E and Wildcards 3 and 4 meet all of G1 to G5.** Option A misses G1 and G4; Option B and the Wildcard miss G3; Wildcard 2 misses G2, by one day.
 
 ## What each option is for
 
@@ -56,6 +56,8 @@ Its numbers on duty, its ticket office and its fit to the trains do not apply: b
 | B1 | **Option B gives whole weekends off without losing weekend work.** The same Saturdays and Sundays as Option A, the working ones paired into two weekends of both days. |
 | B2 | **Option B has a 07:00 start every day, Monday to Saturday**, as today has. |
 | C1 | **Option C gives whole weekends off and fewer single rest days, and keeps some breaks of three days or more.** It is held to R1 to R8 (28 December 2026). |
+| D1 | **Options D and E are Option C's idea with no single rest days** (owner, 29 December 2026: "Can you improve on option c based on what you know now? Try every option"). Each keeps R1 to R8, and gives up one of Option C's two breaks of three days or more in six weeks. |
+| D2 | **They differ in what comes with it.** Option D nearly halves the change of start time from week to week and has no week mixing earlies and lates. Option E has shorter runs of early or late weeks and fewer long earlies, for one mixed week in six and start times that move as far as Option C's. |
 | W1 | **The wildcard is Option B with every 07:00 start opening the station at 06:20 instead**, each duty its length kept. |
 | W2 | **As the incentive for the earlier starts, each Sunday is an hour longer**: 9 hours instead of 8. |
 | W3 | **The wildcard keeps every rule too.** Option B is accepted only when its wildcard does, so the two are a matched pair. |
@@ -102,6 +104,12 @@ another beat were dropped, and 178 layouts could take shift times. Third, the ti
 Monday-to-Saturday times, and of six where each is 8h 30m, 8h 45m or 9h; on the other 164, every set of up to five of those three lengths. All with at least 14 hours of rest, no more shifts over
 8h 30m than today, and Sundays at 08:00–17:00 and 14:25–23:25. That left 156 rotas with no single rest day and 772 with one, of which these two were shown to the owner, who kept both.
 **Not tried:** patterns with two or more single rest days, or more shift times than that. The scripts are not kept here; the owner has them.
+
+**Options D and E (29 December 2026)** came from the same kind of search, for the 07:00 start. First, every pattern of days on and off with two full weekends off in six weeks: 14,870 keep the day rules, and 88
+of those have at most one single rest day. Second, every early or late layout of those 88 with at most one mixed week and two rest days at every change: 532. Third, on each layout, every set of up to four early and up to four late
+Monday-to-Saturday times, of 8h to 9h and Saturday's 14:25–23:55, with at least 14 hours of rest, no more shifts over 8h 30m than today and Sundays at 08:00–16:00 and 15:25–23:25. Week orders that another
+order of the same week matched or beat were dropped. About 3 billion rotas were laid and 105,779 kept, those that did best on each layout and those no other beat; all of them pass every rule. **None is as good as Option C on every count.** The nearest has a change of start time 11 minutes
+smaller, and about 87 starts at 07:00 a year where Option C has 52. **Not tried:** two or more single rest days, more times than that, or fewer than two rest days at a change. The scripts are not kept here; the owner has them.
 
 **Tried and set aside (27 November 2026):** both of Option B's working weekends in the daytime (`search.mjs B-daytime`).
 It keeps every rule but R5's late Sunday, and leaves nobody bilingual after 16:00 on a Sunday and one colleague on each

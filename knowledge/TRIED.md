@@ -90,6 +90,8 @@ Proved, by arithmetic or by a solver that finished. **Each holds only under the 
 | **Bilingual, six lines:** 28 days off in a row for fewer than 14 days' leave | No | Proved, 28 December. Today's 8-line link does it for 12 | `links/bilingual-6/RULES.md`, G2 |
 | **Bilingual, six lines:** the weekend work kept together, two full weekends off, no single rest days, and more than one break of three days or more | No, one at most | Every pattern of days on and off gone through, 5,363 inside the rules, 29 December. Two have no single rest day and one such break. With one single rest day, six have two such breaks | `links/bilingual-6/RULES.md`, The search |
 | **Bilingual, six lines:** the same, and no week mixing earlies and lates, with two rest days at every change between them | No, one or the other. **With one single rest day in six weeks, both** | Every arrangement of earlies and lates on those two patterns gone through, 29 December. Wildcard 3 has one mixed week | `links/bilingual-6/RULES.md`, The search |
+| **Bilingual, six lines:** Option C's one weekend worked both days, one single rest day and two breaks of three days or more, on another pattern of days | No, its own is the only one | Every pattern with two full weekends off gone through, 14,870 inside the day rules, 29 December | `links/bilingual-6/RULES.md`, The search |
+| **Bilingual, six lines:** two full weekends off, no single rest day and two breaks of three days or more | No, one such break at most. Options D and E have it | The same 14,870 patterns | the same |
 | The same, with no single rest day | No, one at least. Option C has one | The same search | the same |
 
 ## 4. Looked for and not found
