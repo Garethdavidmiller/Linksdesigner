@@ -75,7 +75,7 @@ def calc(R):
     for v in dawn+dawn: r=r+1 if v else 0; b=max(b,r)
     f['dawn']=(sum(dawn),b)
     return f
-names=['Option-A','Option-B','Option-C','Option-D','Option-E','Wildcard','Wildcard-2','Wildcard-3','Wildcard-4']; T=calc(TODAY); X={n:calc(load(n)) for n in names}; up=lambda p:str(p[0]) if p[0]==p[1] else f'{p[0]} (up to {p[1]})'
+names=sys.argv[2:] or ['Option-A','Option-B','Option-C','Option-D','Option-E','Wildcard','Wildcard-2','Wildcard-3','Wildcard-4']; T=calc(TODAY); X={n:calc(load(n)) for n in names}; up=lambda p:str(p[0]) if p[0]==p[1] else f'{p[0]} (up to {p[1]})'
 def pay(f,o):
     s=.25*(f['sh']-T['sh'])*21.49; u=1.5*(f['uh']-T['uh'])*21.49; n=50 if o else 10; v=rnd((s+(u if o else 0))/n)*n; return f'£{v:,} more'
 bad=0; tot=0
@@ -118,8 +118,30 @@ for n in names:
         if w not in t4: bad+=1; print('   DIFFERS page 4 shape',w)
 short=lambda p:'+'+p[:-5] if len(names)>5 else p   # with more than five designs a cell reads +£1,750 and 17 × 9h; with more than seven, 2 to 4 for 2 (up to 4)
 upto=lambda p:re.sub(r' \(up to (\d+)\)',r' to \1',up(p)) if len(names)>7 else up(p)
-t=txt('side-by-side','-layout','-l','1'); print('side by side'); ALL=[T]+[X[n] for n in names]
-for lab,fn in [('Full weekends off, a year',lambda g:none(g['off'])),('Longest wait between full weekends, in weeks',lambda g:str(g['wait'] or '—')),('Weekends working both days, a year',lambda g:none(g['both'])),('Weekends working one day, a year',lambda g:none(g['one'])),('Leave for 28 days off in a row, at best',lambda g:f"{g['leave'][0]} days"),('Breaks of three days or more, a year',lambda g:none(g['long'])),('Single rest days, a year',lambda g:none(g['single'])),('Shortest rest between shifts',lambda g:hm(g['rest'])),('Finishes at 23:00 or later, a year',lambda g:none(g['late'])),('Starts at 06:20, a year',lambda g:none(g['open'])),('Longest shift, any day',lambda g:hm(g['longest'])),('Shifts over 8h 30m, Mon–Sat, a year',lambda g:none(g['over'])),('Weeks on one shift time, a year',lambda g:none(g['oneTime'])),('Weeks mixing earlies and lates, a year',lambda g:none(g['mixed'])),('Weeks of earlies, or of lates, in a row',lambda g:upto(g['blk'])),('Change of start time, week to week',lambda g:hm(g['step'])),('New shift times to learn',lambda g:none(len(g['times']-T['times']))),('Most days in a row',lambda g:str(g['run'][1])),('Most hours in any seven days',lambda g:hm(g['s7'][1])),('Most shifts without a two-day break',lambda g:str(g['ff11'][1])),('Most starts before 07:00 in a row',lambda g:none(g['dawn'][1])),('Sundays worked, a year',lambda g:f"{g['sun']} × {min(g['sunlen'])}{'h' if len(names)>5 else ' hours'}"),('Your pay, about, with your Sundays',lambda g:'—' if g is T else short(pay(g,1))),('Your pay, about, with no overtime',lambda g:'—' if g is T else short(pay(g,0)))]: row(t,lab,*map(fn,ALL))
+SIDE='_'.join(['side-by-side']+(names if len(names)<4 else [])); t=txt(SIDE,'-layout','-l','1'); print('side by side'); ALL=[T]+[X[n] for n in names]
+# the boxes are read by where their words stand on the paper: a label, the lines under it, and the figure to its left
+WORDS=[(float(a),float(b),w.replace('\u2060','')) for a,b,w in re.findall(r'<word xMin="([\d.]+)" yMin="([\d.]+)"[^>]*>([^<]*)</word>',subprocess.run(['pdftotext','-bbox','-l','1',f'{O}/bilingual-6_{SIDE}.pdf','-'],capture_output=True,text=True).stdout)]
+low=max(y for x,y,w in WORDS if w=='same' and any(v=='The' and abs(b-y)<3 for a,b,v in WORDS)); WORDS=[z for z in WORDS if z[1]>low+8]
+flow=lambda ws:' '.join(w for x,y,w in sorted(ws,key=lambda z:(round(z[1]/3),z[0])))
+def boxes():
+    for x0,y0,w0 in WORDS:
+        text=flow([z for z in WORDS if x0-1<=z[0]<x0+115 and y0-1<=z[1]<y0+26]); left=' '.join(z[2] for z in sorted(z for z in WORDS if x0-95<z[0]<x0-2 and y0-7<z[1]<y0+17 and not re.search('[✓▲]',z[2]))); yield left,text
+BOXES=list(boxes())
+def box(lab,v,now):   # a figure the same on every design is in a box under the table: its figure, its label, then today's
+    global bad,tot
+    tot+=1; ok=any((l==v or l.endswith(' '+v)) and x.startswith(f'{lab} '+('as today' if v==now else f'today {now}')) for l,x in BOXES)
+    if not ok: bad+=1; print('   DIFFERS box',lab,'| counted:',v,'| today:',now)
+def side(lab,fn):
+    c=list(map(fn,ALL)); row(t,lab,*c) if len(set(c[1:]))>1 else box(lab,c[1],c[0])
+for lab,fn in [('Full weekends off, a year',lambda g:none(g['off'])),('Longest wait between full weekends, in weeks',lambda g:str(g['wait'] or '—')),('Weekends working both days, a year',lambda g:none(g['both'])),('Weekends working one day, a year',lambda g:none(g['one'])),('Leave for 28 days off in a row, at best',lambda g:f"{g['leave'][0]} days"),('Breaks of three days or more, a year',lambda g:none(g['long'])),('Single rest days, a year',lambda g:none(g['single'])),('Shortest rest between shifts',lambda g:hm(g['rest'])),('Finishes at 23:00 or later, a year',lambda g:none(g['late'])),('Starts at 06:20, a year',lambda g:none(g['open'])),('Longest shift, any day',lambda g:hm(g['longest'])),('Shifts over 8h 30m, Mon–Sat, a year',lambda g:none(g['over'])),('Weeks on one shift time, a year',lambda g:none(g['oneTime'])),('Weeks mixing earlies and lates, a year',lambda g:none(g['mixed'])),('Weeks of earlies, or of lates, in a row',lambda g:upto(g['blk'])),('Change of start time, week to week',lambda g:hm(g['step'])),('New shift times to learn',lambda g:none(len(g['times']-T['times']))),('Most days in a row',lambda g:str(g['run'][1])),('Most hours in any seven days',lambda g:hm(g['s7'][1])),('Most shifts without a two-day break',lambda g:str(g['ff11'][1])),('Most starts before 07:00 in a row',lambda g:none(g['dawn'][1])),('Sundays worked, a year',lambda g:f"{g['sun']} × {min(g['sunlen'])}{'h' if len(names)>5 else ' hours'}"),('Your pay, about, with your Sundays',lambda g:'—' if g is T else short(pay(g,1))),('Your pay, about, with no overtime',lambda g:'—' if g is T else short(pay(g,0)))]: side(lab,fn)
+for lab,k in [('Six-day weeks, a year','six'),('Saturdays worked, a year','sat'),('Cover weeks, a year','cover')]: side(lab,lambda g:none(g[k]))
 tot+=1; flat=re.sub(r'\s+',' ',t); av={g['leave'][1] for g in ALL[1:]}
 if len(av)!=1 or f'{av.copy().pop()} days' not in flat: bad+=1; print('   DIFFERS leave on average',av)
+# the rotas on the other sides: every shift, rest day and cover day, counted
+back=txt(SIDE,'-layout','-f','2'); want=[w for g in [TODAY]+[load(n) for n in names] for w in g]
+starts=[v.split('-')[0] for w in want for v in w if D(v)]; ends=[v.split('-')[1] for w in want for v in w if D(v)]
+seen=[x for x in re.findall(r'\d\d:\d\d',re.sub(r'at \d\d:\d\d|\d\d:\d\d or','',back))]; tot+=len(want)   # not the “at 23:00 or later” of what sets each apart
+if sorted(seen)!=sorted(starts+ends): bad+=1; print('   DIFFERS the rotas: the times printed are not the times in the tables')
+sp=len(re.findall(r'\bSP\b',back)); rd=len(re.findall(r'\bRD\b',back))
+if (sp,rd)!=(sum(v=='SP' for w in want for v in w),sum(v=='RD' for w in want for v in w)): bad+=1; print('   DIFFERS the rotas: cover or rest days',sp,rd)
 print(f'{tot} printed figures or rows checked, {bad} differ')

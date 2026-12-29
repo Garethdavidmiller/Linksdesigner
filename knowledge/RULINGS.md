@@ -149,7 +149,7 @@ push to main". Nothing was chosen between the seven.
 and push to main the answer was "Yes". Read as both. Option C stays. Nothing is chosen between any of the nine.
 
 **29 Dec, a shortlist:** told that nine is a lot to put in front of colleagues, the owner said "There will be a shortlist. The same as with the ceas". The CEA link's was three designs, shown evenly, A to Z, each
-with its gain and its price, and nothing recommended (section 3 and the 5 and 8 November lines above). Which bilingual designs go on it is not yet said.
+with its gain and its price, and nothing recommended (section 3 and the 5 and 8 November lines above). The bilingual shortlist is **Option C, Option D and Wildcard 4** ("That set please. Then do a 2 sided comparison sheet please"). The other six are kept.
 
 ## 7. Once true, now replaced
 
